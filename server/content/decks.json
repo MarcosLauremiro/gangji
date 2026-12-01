@@ -166,5 +166,19 @@
     "status": "em-breve",
     "notice": "Desafios de força e equilíbrio: só faça se estiver bem e tiver espaço. Pode passar quando quiser.",
     "sortOrder": 85
+  },
+  {
+    "id": "na-cama",
+    "name": "Na cama",
+    "description": "Posições novas e coisas que vocês ainda não tentaram",
+    "color": "#FF6FAE",
+    "audience": "casal",
+    "intensity": "quente",
+    "isFree": false,
+    "priceCents": 690,
+    "storeProductId": "vira.baralho.na_cama",
+    "status": "em-breve",
+    "notice": "Combinem antes o que vale. Qualquer um dos dois pode vetar uma carta, sem explicar.",
+    "sortOrder": 105
   }
 ]
