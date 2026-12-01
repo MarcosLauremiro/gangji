@@ -60,9 +60,18 @@ describe("baralhos oficiais", () => {
     assert.equal(byId.basico.unlocked, true);
     assert.equal(byId["nao-julgamos"].unlocked, true);
     assert.equal(byId.esquentando.unlocked, false);
+    assert.equal(byId["quem-e-mais-provavel"].unlocked, true);
+    assert.equal(byId["quem-e-mais-provavel"].cardCount, 40);
     assert.equal(byId.basico.cardCount, 46);
     assert.equal(byId["relacionamento-aberto"].status, "em-breve");
     assert.equal(byId["relacionamento-aberto"].unlocked, false);
+  });
+
+  test("cartas de votação vêm com o tipo certo", async () => {
+    const r = await call("GET", "/v1/decks/quem-e-mais-provavel/cards");
+    assert.equal(r.status, 200);
+    assert.equal(r.json.cards.length, 40);
+    assert.ok(r.json.cards.every((c: Json) => c.kind === "votacao"));
   });
 
   test("cartas de baralho grátis sem login", async () => {
@@ -204,6 +213,6 @@ describe("administração", () => {
     const r = await call("GET", "/v1/admin/stats", admin);
     assert.equal(r.status, 200);
     assert.ok(r.json.users.total > 0);
-    assert.equal(r.json.content.approvedCards, 111);
+    assert.equal(r.json.content.approvedCards, 151);
   });
 });

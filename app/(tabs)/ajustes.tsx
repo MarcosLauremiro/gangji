@@ -1,0 +1,89 @@
+import Constants from "expo-constants";
+import { Linking, Pressable, ScrollView, Switch, Text, View } from "react-native";
+import { TAB_BAR_SPACE } from "../../components/FloatingTabBar";
+import { Mascot } from "../../components/Mascot";
+import { ScreenView } from "../../components/ScreenView";
+import { useGame } from "../../context/GameContext";
+import { colors, fonts } from "../../theme";
+
+const IDEA_FORM_URL = "https://tally.so/r/lbAQ1v";
+const FEEDBACK_FORM_URL = "https://tally.so/r/obBZlM";
+
+function Row({ children }: { children: React.ReactNode }) {
+  return (
+    <View style={{ backgroundColor: colors.branco, borderRadius: 24, paddingHorizontal: 18, paddingVertical: 16, flexDirection: "row", alignItems: "center", gap: 14 }}>
+      {children}
+    </View>
+  );
+}
+
+function ToggleRow({ title, text, value, onChange }: { title: string; text: string; value: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <Row>
+      <View style={{ flex: 1 }}>
+        <Text style={{ fontFamily: fonts.display, fontSize: 20, lineHeight: 25, color: colors.preto }}>{title}</Text>
+        <Text style={{ fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: colors.pretoSuave }}>{text}</Text>
+      </View>
+      <Switch
+        value={value}
+        onValueChange={onChange}
+        trackColor={{ false: "rgba(17,17,17,0.2)", true: colors.preto }}
+        thumbColor={colors.branco}
+        accessibilityLabel={title}
+      />
+    </Row>
+  );
+}
+
+function LinkRow({ title, url }: { title: string; url: string }) {
+  return (
+    <Pressable onPress={() => Linking.openURL(url)} accessibilityRole="link">
+      {({ pressed }) => (
+        <View style={{ opacity: pressed ? 0.7 : 1 }}>
+          <Row>
+            <Text style={{ flex: 1, fontFamily: fonts.display, fontSize: 20, lineHeight: 25, color: colors.preto }}>{title}</Text>
+            <Text style={{ fontFamily: fonts.display, fontSize: 22, color: colors.preto }}>›</Text>
+          </Row>
+        </View>
+      )}
+    </Pressable>
+  );
+}
+
+/** Aba Ajustes: som, música e contato. */
+export default function SettingsTab() {
+  const { settings, setSettings } = useGame();
+  const version = Constants.expoConfig?.version ?? "";
+
+  return (
+    <ScreenView background={colors.amarelo}>
+      <ScrollView contentContainerStyle={{ paddingHorizontal: 22, paddingTop: 10, paddingBottom: TAB_BAR_SPACE + 10, gap: 12 }}>
+        <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
+          <Text style={{ fontFamily: fonts.display, fontSize: 36, lineHeight: 42, color: colors.preto }} accessibilityRole="header">
+            Ajustes
+          </Text>
+          <Mascot color={colors.lima} face="uau" arms="cima" size={40} rotate={-6} />
+        </View>
+
+        <ToggleRow
+          title="Música de fundo"
+          text="Bem baixinha, pra dar clima."
+          value={settings.music}
+          onChange={(v) => setSettings({ ...settings, music: v })}
+        />
+        <ToggleRow
+          title="Som das cartas"
+          text="Barulhinho ao passar a vez. Respeita o modo silencioso."
+          value={settings.sound}
+          onChange={(v) => setSettings({ ...settings, sound: v })}
+        />
+        <LinkRow title="Mandar ideia de carta" url={IDEA_FORM_URL} />
+        <LinkRow title="Contar o que achou do jogo" url={FEEDBACK_FORM_URL} />
+
+        <Text style={{ fontFamily: fonts.body, fontSize: 13, color: colors.pretoSuave, textAlign: "center", marginTop: 10 }}>
+          Vira!, versão beta {version}
+        </Text>
+      </ScrollView>
+    </ScreenView>
+  );
+}

@@ -26,7 +26,7 @@ function CornerIndex({ value, unit, accent, flipped }: { value: number; unit: st
           : { top: 14, left: 16 }),
       }}
     >
-      <Text style={{ fontFamily: fonts.slab, fontSize: 34, lineHeight: 38, color: accent }}>{value}</Text>
+      <Text style={{ fontFamily: fonts.display, fontSize: 34, lineHeight: 38, color: accent }}>{value}</Text>
       <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 12, color: accent, marginTop: -2 }}>{unit}</Text>
     </View>
   );
@@ -62,7 +62,7 @@ export function CardFace({ title, text, points, doses, accent, credit, style }: 
         <CornerIndex value={points} unit="pts" accent={accent} flipped />
       )}
 
-      <Text style={{ fontFamily: fonts.slab, fontSize: 30, lineHeight: 36, color: colors.tinta, marginBottom: 16 }}>
+      <Text style={{ fontFamily: fonts.display, fontSize: 30, lineHeight: 36, color: colors.tinta, marginBottom: 16 }}>
         {title}
       </Text>
       <Text style={{ fontFamily: fonts.bodyBold, fontSize: 22, lineHeight: 31, color: colors.tinta }}>{text}</Text>
@@ -129,7 +129,7 @@ export function CardBack({
             }}
           />
         ))}
-        <Text style={{ fontFamily: fonts.slab, fontSize: tiny ? 15 : small ? 30 : 72, color: colors.louca }}>V</Text>
+        <Text style={{ fontFamily: fonts.display, fontSize: tiny ? 15 : small ? 30 : 72, color: colors.louca }}>V</Text>
       </View>
     </View>
   );

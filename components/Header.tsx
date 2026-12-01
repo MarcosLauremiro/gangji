@@ -21,7 +21,7 @@ export function Header({ title, subtitle, backLabel = "Voltar", ink = colors.tin
       >
         <Text style={{ fontFamily: fonts.bodyBold, fontSize: 16, color: ink }}>‹ {backLabel}</Text>
       </Pressable>
-      <Text style={{ fontFamily: fonts.slab, fontSize: 34, lineHeight: 40, color: ink, marginTop: 10 }}>{title}</Text>
+      <Text style={{ fontFamily: fonts.display, fontSize: 34, lineHeight: 42, color: ink, marginTop: 10 }}>{title}</Text>
       {subtitle ? (
         <Text style={{ fontFamily: fonts.body, fontSize: 16, lineHeight: 22, color: ink, opacity: 0.75, marginTop: 4 }}>
           {subtitle}

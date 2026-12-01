@@ -1,19 +1,19 @@
 import { Pressable, StyleProp, Text, View, ViewStyle } from "react-native";
 import { colors, fonts } from "../theme";
 
-type Variant = "lata" | "mesa" | "louca" | "contorno" | "contorno-claro";
+type Variant = "preto" | "branco" | "contorno" | "contorno-claro" | "vidro";
 
-const VARIANTS: Record<Variant, { bg: string; edge: string; ink: string; border?: string }> = {
-  lata: { bg: colors.lata, edge: "#8E1610", ink: colors.louca },
-  mesa: { bg: colors.mesa, edge: "#A87A00", ink: colors.tinta },
-  louca: { bg: colors.louca, edge: "#B9B1A6", ink: colors.tinta },
-  contorno: { bg: "transparent", edge: "transparent", ink: colors.tinta, border: colors.tinta },
-  "contorno-claro": { bg: "transparent", edge: "transparent", ink: colors.louca, border: "rgba(251,250,247,0.55)" },
+const VARIANTS: Record<Variant, { bg: string; ink: string; border?: string }> = {
+  preto: { bg: colors.preto, ink: colors.branco },
+  branco: { bg: colors.branco, ink: colors.preto },
+  contorno: { bg: "transparent", ink: colors.preto, border: colors.preto },
+  "contorno-claro": { bg: "transparent", ink: colors.branco, border: "rgba(255,255,255,0.7)" },
+  vidro: { bg: colors.vidro, ink: colors.branco },
 };
 
 type ButtonProps = {
   label: string;
-  /** Texto menor ao lado do rótulo, ex.: "+5 pts" */
+  /** Texto menor ao lado do rótulo, ex.: "+5" */
   detail?: string;
   onPress: () => void;
   variant?: Variant;
@@ -25,14 +25,10 @@ type ButtonProps = {
   testID?: string;
 };
 
-/**
- * Botão com "borda de baixo" grossa, o mesmo relevo do logo.
- * Ao pressionar, ele afunda: a borda some e o botão desce.
- */
-export function Button({ label, detail, onPress, variant = "lata", size = "md", disabled, raised, style, testID }: ButtonProps) {
+/** Botão em pílula. Ao pressionar, encolhe um pouquinho. */
+export function Button({ label, detail, onPress, variant = "preto", size = "md", disabled, raised, style, testID }: ButtonProps) {
   const v = VARIANTS[variant];
-  const height = size === "lg" ? 64 : 54;
-  const edge = v.border ? 0 : 5;
+  const height = size === "lg" ? 62 : 54;
 
   return (
     <Pressable
@@ -42,14 +38,13 @@ export function Button({ label, detail, onPress, variant = "lata", size = "md", 
       accessibilityRole="button"
       accessibilityState={{ disabled }}
       style={[
-        { opacity: disabled ? 0.45 : 1 },
+        { opacity: disabled ? 0.4 : 1, borderRadius: 999 },
         raised && {
-          shadowColor: colors.tinta,
-          shadowOpacity: 0.45,
-          shadowRadius: 8,
-          shadowOffset: { width: 0, height: -4 },
+          shadowColor: colors.preto,
+          shadowOpacity: 0.35,
+          shadowRadius: 10,
+          shadowOffset: { width: 0, height: -3 },
           elevation: 10,
-          borderRadius: 16,
         },
         style,
       ]}
@@ -57,31 +52,27 @@ export function Button({ label, detail, onPress, variant = "lata", size = "md", 
       {({ pressed }) => (
         <View
           style={{
-            height: height + edge,
-            borderRadius: 16,
-            backgroundColor: v.edge,
-            paddingTop: pressed && !disabled ? edge : 0,
+            height,
+            borderRadius: 999,
+            backgroundColor: v.bg,
+            borderWidth: v.border ? 2.5 : 0,
+            borderColor: v.border,
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "center",
+            paddingHorizontal: 18,
+            gap: 8,
+            transform: [{ scale: pressed && !disabled ? 0.97 : 1 }],
           }}
         >
-          <View
-            style={{
-              height,
-              borderRadius: 16,
-              backgroundColor: v.bg,
-              borderWidth: v.border ? 2 : 0,
-              borderColor: v.border,
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent: "center",
-              paddingHorizontal: 12,
-              gap: 8,
-            }}
-          >
-            <Text style={{ fontFamily: fonts.slab, fontSize: size === "lg" ? 22 : 18, color: v.ink }}>{label}</Text>
-            {detail ? (
-              <Text numberOfLines={1} style={{ fontFamily: fonts.bodyBlack, fontSize: 14, color: v.ink, opacity: 0.75 }}>{detail}</Text>
-            ) : null}
-          </View>
+          <Text style={{ fontFamily: fonts.display, fontSize: size === "lg" ? 22 : 19, lineHeight: size === "lg" ? 30 : 26, color: v.ink }}>
+            {label}
+          </Text>
+          {detail ? (
+            <Text numberOfLines={1} style={{ fontFamily: fonts.bodyBlack, fontSize: 14, color: v.ink, opacity: 0.75 }}>
+              {detail}
+            </Text>
+          ) : null}
         </View>
       )}
     </Pressable>

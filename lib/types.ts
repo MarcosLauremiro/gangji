@@ -60,3 +60,12 @@ export const EXTRA_DECK_PRICE_CENTS = 490;
 
 export const formatPrice = (cents: number | null) =>
   cents === null ? "" : (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+/** Baralho de votação ("Quem é mais provável"), usado também pra misturar votações */
+export const VOTE_DECK_ID = "quem-e-mais-provavel";
+export const isVoteCard = (card: GameCard) => card.kind === "votacao";
+
+/** Junta votações num baralho: mais ou menos 1 a cada 5 cartas */
+export function voteShare(total: number) {
+  return total >= 4 ? Math.max(1, Math.round(total / 5)) : 0;
+}

@@ -99,7 +99,7 @@ function CardComposer({
 
   return (
     <View style={{ backgroundColor: colors.louca, borderRadius: 22, padding: 18, gap: 12, borderTopWidth: 6, borderTopColor: accent }}>
-      <Text style={{ fontFamily: fonts.slab, fontSize: 20, color: colors.tinta }}>{initial ? "Editar carta" : "Nova carta"}</Text>
+      <Text style={{ fontFamily: fonts.display, fontSize: 20, color: colors.tinta }}>{initial ? "Editar carta" : "Nova carta"}</Text>
       <TextInput
         value={title}
         onChangeText={setTitle}
@@ -145,7 +145,7 @@ export default function CustomDeckEditor() {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
-  if (!deck) return <Redirect href="/baralhos" />;
+  if (!deck) return <Redirect href="/" />;
 
   const full = deck.cards.length >= quota.maxCardsPerDeck;
 
@@ -157,7 +157,7 @@ export default function CustomDeckEditor() {
 
   const removeDeck = async () => {
     const r = await deleteDeck(deck.id);
-    if (r.ok) router.replace("/baralhos");
+    if (r.ok) router.replace("/grupo");
     else setMessage(r.message);
   };
 
@@ -185,7 +185,7 @@ export default function CustomDeckEditor() {
           <View style={{ marginTop: 24 }}>
             {full ? (
               <View style={{ backgroundColor: colors.louca, borderRadius: 22, padding: 18 }}>
-                <Text style={{ fontFamily: fonts.slab, fontSize: 20, color: colors.tinta }}>Baralho cheio</Text>
+                <Text style={{ fontFamily: fonts.display, fontSize: 20, color: colors.tinta }}>Baralho cheio</Text>
                 <Text style={{ fontFamily: fonts.body, fontSize: 15, lineHeight: 21, color: colors.tinta, marginTop: 6 }}>
                   Cada baralho do grupo tem até {quota.maxCardsPerDeck} cartas. Pra escrever mais, crie um baralho extra.
                 </Text>
@@ -201,7 +201,7 @@ export default function CustomDeckEditor() {
             )}
           </View>
 
-          <Text style={{ fontFamily: fonts.slab, fontSize: 22, color: colors.tinta, marginTop: 28, marginBottom: 6 }}>Cartas</Text>
+          <Text style={{ fontFamily: fonts.display, fontSize: 22, color: colors.tinta, marginTop: 28, marginBottom: 6 }}>Cartas</Text>
           {deck.cards.length === 0 ? (
             <Text style={{ fontFamily: fonts.body, fontSize: 15, color: colors.tintaSuave }}>Nenhuma carta ainda.</Text>
           ) : null}
@@ -225,7 +225,7 @@ export default function CustomDeckEditor() {
                 key={card.id}
                 style={{ paddingVertical: 14, borderTopWidth: i === 0 ? 0 : 1, borderTopColor: "rgba(26,20,16,0.15)", gap: 4 }}
               >
-                <Text style={{ fontFamily: fonts.slab, fontSize: 18, color: colors.tinta }}>{card.title}</Text>
+                <Text style={{ fontFamily: fonts.display, fontSize: 18, color: colors.tinta }}>{card.title}</Text>
                 <Text style={{ fontFamily: fonts.body, fontSize: 15, lineHeight: 21, color: colors.tinta }}>{card.text}</Text>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 16, marginTop: 4 }}>
                   <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 13, color: deck.color, flex: 1 }}>
@@ -254,7 +254,7 @@ export default function CustomDeckEditor() {
           <View style={{ marginTop: 32, gap: 12 }}>
             {editingDeck ? (
               <View style={{ backgroundColor: colors.louca, borderRadius: 22, padding: 18, gap: 12 }}>
-                <Text style={{ fontFamily: fonts.slab, fontSize: 20, color: colors.tinta }}>Nome e cor</Text>
+                <Text style={{ fontFamily: fonts.display, fontSize: 20, color: colors.tinta }}>Nome e cor</Text>
                 <TextInput
                   value={deckName}
                   onChangeText={setDeckName}

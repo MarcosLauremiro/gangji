@@ -8,10 +8,11 @@ import { ScreenView } from "../../../components/ScreenView";
 import { CardSlider } from "../../../components/CardSlider";
 import { useGame } from "../../../context/GameContext";
 import { useContent, useDeckCards } from "../../../context/ContentContext";
+import { VOTE_DECK_ID } from "../../../lib/types";
 import { colors, fonts } from "../../../theme";
 
 function SectionTitle({ children }: { children: string }) {
-  return <Text style={{ fontFamily: fonts.slab, fontSize: 20, color: colors.tinta, marginBottom: 10 }}>{children}</Text>;
+  return <Text style={{ fontFamily: fonts.display, fontSize: 21, lineHeight: 27, color: colors.tinta, marginBottom: 8 }}>{children}</Text>;
 }
 
 export default function GameSetup() {
@@ -33,7 +34,7 @@ export default function GameSetup() {
     if (deckCards.status === "ready" && total > 0 && cards !== settings.rounds) setSettings({ ...settings, rounds: cards });
   }, [deckCards.status, total, cards, settings, setSettings]);
 
-  if (!deck) return <Redirect href="/baralhos" />;
+  if (!deck) return <Redirect href="/" />;
 
   const perPlayer = players.length ? Math.floor(cards / players.length) : 0;
 
@@ -45,7 +46,7 @@ export default function GameSetup() {
         <View style={{ marginBottom: 28 }}>
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" }}>
             <SectionTitle>Quantas cartas</SectionTitle>
-            <Text style={{ fontFamily: fonts.slab, fontSize: 30, color: colors.tinta }}>
+            <Text style={{ fontFamily: fonts.display, fontSize: 30, color: colors.tinta }}>
               {deckCards.status === "ready" ? cards : "–"}
               <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15 }}> cartas</Text>
             </Text>
@@ -93,12 +94,33 @@ export default function GameSetup() {
             <Switch
               value={settings.withDrinks}
               onValueChange={(v) => setSettings({ ...settings, withDrinks: v })}
-              trackColor={{ false: "rgba(26,20,16,0.25)", true: colors.lata }}
-              thumbColor={colors.louca}
+              trackColor={{ false: "rgba(17,17,17,0.2)", true: colors.preto }}
+              thumbColor={colors.branco}
               accessibilityLabel="Jogar com bebida"
             />
           </View>
         </View>
+
+        {id !== VOTE_DECK_ID ? (
+          <View style={{ marginBottom: 28 }}>
+            <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
+              <View style={{ flex: 1 }}>
+                <SectionTitle>Misturar votações</SectionTitle>
+                <Text style={{ fontFamily: fonts.body, fontSize: 15, lineHeight: 21, color: colors.tinta, marginTop: -4 }}>
+                  Entram cartas de “Quem é mais provável” no meio do baralho, mais ou menos 1 a cada 5.
+                </Text>
+              </View>
+              <Switch
+                value={settings.mixVotes}
+                onValueChange={(v) => setSettings({ ...settings, mixVotes: v })}
+                trackColor={{ false: "rgba(17,17,17,0.2)", true: colors.preto }}
+                thumbColor={colors.branco}
+                accessibilityLabel="Misturar votações"
+                testID="misturar-votacoes"
+              />
+            </View>
+          </View>
+        ) : null}
 
         <View style={{ marginBottom: 28 }}>
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
@@ -111,8 +133,8 @@ export default function GameSetup() {
             <Switch
               value={settings.sound}
               onValueChange={(v) => setSettings({ ...settings, sound: v })}
-              trackColor={{ false: "rgba(26,20,16,0.25)", true: colors.lata }}
-              thumbColor={colors.louca}
+              trackColor={{ false: "rgba(17,17,17,0.2)", true: colors.preto }}
+              thumbColor={colors.branco}
               accessibilityLabel="Som das cartas"
             />
           </View>
@@ -129,8 +151,8 @@ export default function GameSetup() {
             <Switch
               value={settings.music}
               onValueChange={(v) => setSettings({ ...settings, music: v })}
-              trackColor={{ false: "rgba(26,20,16,0.25)", true: colors.lata }}
-              thumbColor={colors.louca}
+              trackColor={{ false: "rgba(17,17,17,0.2)", true: colors.preto }}
+              thumbColor={colors.branco}
               accessibilityLabel="Música de fundo"
             />
           </View>

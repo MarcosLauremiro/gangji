@@ -41,7 +41,7 @@ export function PurchaseSheet({ visible, onClose, title, description, detail, co
             <CardBack color={color} small />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={{ fontFamily: fonts.slab, fontSize: 24, lineHeight: 29, color: colors.tinta }}>{title}</Text>
+            <Text style={{ fontFamily: fonts.display, fontSize: 24, lineHeight: 29, color: colors.tinta }}>{title}</Text>
             <Text style={{ fontFamily: fonts.body, fontSize: 15, lineHeight: 21, color: colors.tintaSuave, marginTop: 4 }}>{description}</Text>
             {detail ? <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 14, color, marginTop: 6 }}>{detail}</Text> : null}
           </View>

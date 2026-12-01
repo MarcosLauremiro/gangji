@@ -48,12 +48,12 @@ export default function NewCustomDeck() {
             <View style={{ width: 120, height: 166, transform: [{ rotate: "-4deg" }] }}>
               <CardBack color={color} small />
             </View>
-            <Text style={{ fontFamily: fonts.slab, fontSize: 22, color: colors.tinta, marginTop: 14, textAlign: "center" }} numberOfLines={1}>
+            <Text style={{ fontFamily: fonts.display, fontSize: 22, color: colors.tinta, marginTop: 14, textAlign: "center" }} numberOfLines={1}>
               {name.trim() || "Nome do baralho"}
             </Text>
           </View>
 
-          <Text style={{ fontFamily: fonts.slab, fontSize: 20, color: colors.tinta, marginTop: 14, marginBottom: 10 }}>Nome</Text>
+          <Text style={{ fontFamily: fonts.display, fontSize: 20, color: colors.tinta, marginTop: 14, marginBottom: 10 }}>Nome</Text>
           <TextInput
             value={name}
             onChangeText={(t) => {
@@ -77,7 +77,7 @@ export default function NewCustomDeck() {
             }}
           />
 
-          <Text style={{ fontFamily: fonts.slab, fontSize: 20, color: colors.tinta, marginTop: 24, marginBottom: 12 }}>Cor do verso</Text>
+          <Text style={{ fontFamily: fonts.display, fontSize: 20, color: colors.tinta, marginTop: 24, marginBottom: 12 }}>Cor do verso</Text>
           <ColorPicker value={color} onChange={setColor} />
 
           {error ? <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, color: colors.lata, marginTop: 18 }}>{error}</Text> : null}

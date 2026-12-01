@@ -43,7 +43,7 @@ export function Chip({ color, label, size = 44, active }: ChipProps) {
           opacity: 0.35,
         }}
       />
-      <Text style={{ fontFamily: fonts.slab, fontSize: size * 0.38, color: ink }}>{label}</Text>
+      <Text style={{ fontFamily: fonts.display, fontSize: size * 0.38, color: ink }}>{label}</Text>
     </View>
   );
 }

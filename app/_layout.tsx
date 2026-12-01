@@ -1,4 +1,4 @@
-import { AlfaSlabOne_400Regular } from "@expo-google-fonts/alfa-slab-one";
+import { Baloo2_800ExtraBold } from "@expo-google-fonts/baloo-2";
 import {
   Figtree_500Medium,
   Figtree_700Bold,
@@ -17,7 +17,7 @@ SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
-    AlfaSlabOne_400Regular,
+    Baloo2_800ExtraBold,
     Figtree_500Medium,
     Figtree_700Bold,
     Figtree_800ExtraBold,

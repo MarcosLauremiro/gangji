@@ -50,7 +50,7 @@ function Stamp({ label, side, bg, ink }: { label: string; side: "left" | "right"
         paddingVertical: 6,
       }}
     >
-      <Text style={{ fontFamily: fonts.slab, fontSize: 24, color: ink }}>{label}</Text>
+      <Text style={{ fontFamily: fonts.display, fontSize: 24, color: ink }}>{label}</Text>
     </View>
   );
 }

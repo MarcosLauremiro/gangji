@@ -1,11 +1,11 @@
 {
- "generatedAt": "2026-12-01T15:16:00.669Z",
+ "generatedAt": "2026-12-01T16:50:32.065Z",
  "decks": [
   {
    "id": "basico",
    "name": "Básico",
    "description": "Pra se divertir sem passar do limite",
-   "color": "#1D4E9E",
+   "color": "#3B7BFF",
    "audience": "amigos",
    "intensity": "leve",
    "status": "publicado",
@@ -15,13 +15,13 @@
    "storeProductId": null,
    "cardCount": 46,
    "unlocked": true,
-   "updatedAt": "2026-12-01T15:16:00.669Z"
+   "updatedAt": "2026-12-01T16:50:32.065Z"
   },
   {
    "id": "esquentando",
    "name": "Esquentando as coisas",
    "description": "Pra esquentar a roda, com quem topar",
-   "color": "#D7261E",
+   "color": "#E8332A",
    "audience": "encontro",
    "intensity": "quente",
    "status": "publicado",
@@ -31,13 +31,29 @@
    "storeProductId": "vira.baralho.esquentando",
    "cardCount": 23,
    "unlocked": false,
-   "updatedAt": "2026-12-01T15:16:00.669Z"
+   "updatedAt": "2026-12-01T16:50:32.065Z"
+  },
+  {
+   "id": "quem-e-mais-provavel",
+   "name": "Quem é mais provável",
+   "description": "A roda vota em quem combina com cada pergunta",
+   "color": "#FF6FAE",
+   "audience": "amigos",
+   "intensity": "leve",
+   "status": "publicado",
+   "notice": "Cartas de votação: contem até 3 e todo mundo aponta pra alguém ao mesmo tempo.",
+   "isFree": true,
+   "priceCents": null,
+   "storeProductId": null,
+   "cardCount": 40,
+   "unlocked": true,
+   "updatedAt": "2026-12-01T16:50:32.065Z"
   },
   {
    "id": "na-mesa-do-bar",
    "name": "Na mesa do bar",
    "description": "Coisas para fazer na mesa e se divertir",
-   "color": "#7A4E2D",
+   "color": "#FF7A1A",
    "audience": "amigos",
    "intensity": "media",
    "status": "em-breve",
@@ -47,13 +63,13 @@
    "storeProductId": "vira.baralho.na_mesa_do_bar",
    "cardCount": 2,
    "unlocked": false,
-   "updatedAt": "2026-12-01T15:16:00.669Z"
+   "updatedAt": "2026-12-01T16:50:32.065Z"
   },
   {
    "id": "nao-julgamos",
    "name": "Não julgamos",
    "description": "Perguntas que só podem ser respondidas com a verdade",
-   "color": "#5B2A6E",
+   "color": "#7B4DFF",
    "audience": "amigos",
    "intensity": "media",
    "status": "publicado",
@@ -63,13 +79,13 @@
    "storeProductId": null,
    "cardCount": 40,
    "unlocked": true,
-   "updatedAt": "2026-12-01T15:16:00.669Z"
+   "updatedAt": "2026-12-01T16:50:32.065Z"
   },
   {
    "id": "relacionamento-aberto",
    "name": "Relacionamento Aberto",
    "description": "Vamos nos divertir abertamente",
-   "color": "#8A6F3A",
+   "color": "#E8332A",
    "audience": "casal",
    "intensity": "quente",
    "status": "em-breve",
@@ -79,13 +95,13 @@
    "storeProductId": "vira.baralho.relacionamento_aberto",
    "cardCount": 0,
    "unlocked": false,
-   "updatedAt": "2026-12-01T15:16:00.669Z"
+   "updatedAt": "2026-12-01T16:50:32.065Z"
   },
   {
    "id": "se-conhecendo",
    "name": "Se conhecendo",
    "description": "Vamos nos conhecer melhor para casais, amigos ou inimigos",
-   "color": "#2F6F73",
+   "color": "#9BEA3B",
    "audience": "quebra-gelo",
    "intensity": "leve",
    "status": "em-breve",
@@ -95,13 +111,13 @@
    "storeProductId": "vira.baralho.se_conhecendo",
    "cardCount": 0,
    "unlocked": false,
-   "updatedAt": "2026-12-01T15:16:00.669Z"
+   "updatedAt": "2026-12-01T16:50:32.065Z"
   },
   {
    "id": "amizade-colorida",
    "name": "Amizade colorida",
    "description": "Vamos colocar mais cor na nossa relação",
-   "color": "#B5446E",
+   "color": "#FF6FAE",
    "audience": "encontro",
    "intensity": "quente",
    "status": "em-breve",
@@ -111,13 +127,13 @@
    "storeProductId": "vira.baralho.amizade_colorida",
    "cardCount": 0,
    "unlocked": false,
-   "updatedAt": "2026-12-01T15:16:00.669Z"
+   "updatedAt": "2026-12-01T16:50:32.065Z"
   },
   {
    "id": "vai-pegar-fogo",
    "name": "Vai pegar fogo",
    "description": "Vamos aumentar a temperatura aqui",
-   "color": "#9C3D10",
+   "color": "#FF7A1A",
    "audience": "casal",
    "intensity": "quente",
    "status": "em-breve",
@@ -127,13 +143,13 @@
    "storeProductId": "vira.baralho.vai_pegar_fogo",
    "cardCount": 0,
    "unlocked": false,
-   "updatedAt": "2026-12-01T15:16:00.669Z"
+   "updatedAt": "2026-12-01T16:50:32.065Z"
   },
   {
    "id": "voce-nao-vai-aguentar",
    "name": "Você não vai aguentar",
    "description": "Vamos ver até onde você aguenta",
-   "color": "#3A3A3A",
+   "color": "#111111",
    "audience": "amigos",
    "intensity": "quente",
    "status": "em-breve",
@@ -143,13 +159,13 @@
    "storeProductId": "vira.baralho.voce_nao_vai_aguentar",
    "cardCount": 0,
    "unlocked": false,
-   "updatedAt": "2026-12-01T15:16:00.669Z"
+   "updatedAt": "2026-12-01T16:50:32.065Z"
   },
   {
    "id": "sem-filtro",
    "name": "💦",
    "description": "🥵",
-   "color": "#C7531B",
+   "color": "#7B4DFF",
    "audience": "casal",
    "intensity": "quente",
    "status": "em-breve",
@@ -159,7 +175,7 @@
    "storeProductId": "vira.baralho.sem_filtro",
    "cardCount": 0,
    "unlocked": false,
-   "updatedAt": "2026-12-01T15:16:00.669Z"
+   "updatedAt": "2026-12-01T16:50:32.065Z"
   }
  ],
  "cards": {
@@ -668,6 +684,448 @@
     "intensity": "leve",
     "points": 3,
     "doses": 3,
+    "credit": null
+   }
+  ],
+  "quem-e-mais-provavel": [
+   {
+    "id": "quem-e-mais-provavel-001",
+    "code": "quem-e-mais-provavel-001",
+    "title": "Aniversário esquecido",
+    "text": "esquecer o aniversário do melhor amigo?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-002",
+    "code": "quem-e-mais-provavel-002",
+    "title": "Karaokê emocionado",
+    "text": "chorar no karaokê?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-003",
+    "code": "quem-e-mais-provavel-003",
+    "title": "Recaída",
+    "text": "mandar mensagem pro ex hoje à noite?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 2,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-004",
+    "code": "quem-e-mais-provavel-004",
+    "title": "Bela adormecida",
+    "text": "dormir primeiro na festa?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-005",
+    "code": "quem-e-mais-provavel-005",
+    "title": "Viral",
+    "text": "ficar famoso na internet?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-006",
+    "code": "quem-e-mais-provavel-006",
+    "title": "GPS humano",
+    "text": "se perder voltando pra casa?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-007",
+    "code": "quem-e-mais-provavel-007",
+    "title": "Altar",
+    "text": "casar primeiro?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-008",
+    "code": "quem-e-mais-provavel-008",
+    "title": "Meme oficial",
+    "text": "virar meme do grupo?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-009",
+    "code": "quem-e-mais-provavel-009",
+    "title": "Saideira",
+    "text": "pedir a última rodada?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-010",
+    "code": "quem-e-mais-provavel-010",
+    "title": "Saída à francesa",
+    "text": "sumir da festa sem avisar?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 2,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-011",
+    "code": "quem-e-mais-provavel-011",
+    "title": "Podcast",
+    "text": "responder um áudio com outro de cinco minutos?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-012",
+    "code": "quem-e-mais-provavel-012",
+    "title": "Gateiro",
+    "text": "adotar dez gatos?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-013",
+    "code": "quem-e-mais-provavel-013",
+    "title": "Palco improvisado",
+    "text": "dançar em cima da mesa?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 2,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-014",
+    "code": "quem-e-mais-provavel-014",
+    "title": "Cadê o celular",
+    "text": "esquecer o celular no bar?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-015",
+    "code": "quem-e-mais-provavel-015",
+    "title": "Atrasildo",
+    "text": "chegar atrasado no próprio casamento?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-016",
+    "code": "quem-e-mais-provavel-016",
+    "title": "Eterno 25",
+    "text": "mentir a idade?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-017",
+    "code": "quem-e-mais-provavel-017",
+    "title": "Milionário relâmpago",
+    "text": "ganhar na loteria e gastar tudo em um mês?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-018",
+    "code": "quem-e-mais-provavel-018",
+    "title": "Treta familiar",
+    "text": "começar uma briga no grupo da família?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 2,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-019",
+    "code": "quem-e-mais-provavel-019",
+    "title": "Ladrão de marmita",
+    "text": "comer a comida dos outros na geladeira?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-020",
+    "code": "quem-e-mais-provavel-020",
+    "title": "Romance de férias",
+    "text": "se apaixonar numa viagem?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-021",
+    "code": "quem-e-mais-provavel-021",
+    "title": "Coach",
+    "text": "virar coach?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-022",
+    "code": "quem-e-mais-provavel-022",
+    "title": "Riso nervoso",
+    "text": "rir num momento sério?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-023",
+    "code": "quem-e-mais-provavel-023",
+    "title": "Detetive",
+    "text": "ver as fotos do crush de dez anos atrás?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 2,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-024",
+    "code": "quem-e-mais-provavel-024",
+    "title": "Amigo do motorista",
+    "text": "fazer amizade com o motorista do aplicativo?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-025",
+    "code": "quem-e-mais-provavel-025",
+    "title": "Compra das 3h",
+    "text": "comprar algo inútil de madrugada pela internet?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-026",
+    "code": "quem-e-mais-provavel-026",
+    "title": "Conselheiro",
+    "text": "dar o melhor conselho e não seguir?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-027",
+    "code": "quem-e-mais-provavel-027",
+    "title": "Penetra",
+    "text": "aparecer numa festa sem ser convidado?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-028",
+    "code": "quem-e-mais-provavel-028",
+    "title": "Coração mole",
+    "text": "chorar vendo filme de animação?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-029",
+    "code": "quem-e-mais-provavel-029",
+    "title": "Memória de peixe",
+    "text": "esquecer o nome de alguém logo depois de conhecer?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-030",
+    "code": "quem-e-mais-provavel-030",
+    "title": "Relações públicas",
+    "text": "fazer amizade com o segurança da balada?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-031",
+    "code": "quem-e-mais-provavel-031",
+    "title": "Fichado",
+    "text": "ser preso por um motivo muito bobo?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 2,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-032",
+    "code": "quem-e-mais-provavel-032",
+    "title": "Agente de viagens",
+    "text": "organizar a próxima viagem do grupo?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-033",
+    "code": "quem-e-mais-provavel-033",
+    "title": "Campeão do reality",
+    "text": "ganhar um reality show?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-034",
+    "code": "quem-e-mais-provavel-034",
+    "title": "Torcedor",
+    "text": "perder a voz de tanto gritar num jogo?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-035",
+    "code": "quem-e-mais-provavel-035",
+    "title": "Larica",
+    "text": "pedir comida às quatro da manhã?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-036",
+    "code": "quem-e-mais-provavel-036",
+    "title": "Vácuo",
+    "text": "deixar o grupo no vácuo por uma semana?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 2,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-037",
+    "code": "quem-e-mais-provavel-037",
+    "title": "Pai do ano",
+    "text": "ser o pai ou a mãe mais coruja da turma?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-038",
+    "code": "quem-e-mais-provavel-038",
+    "title": "Cabelo novo",
+    "text": "mudar o cabelo depois de um término?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-039",
+    "code": "quem-e-mais-provavel-039",
+    "title": "Sobrevivente",
+    "text": "sobreviver a um apocalipse zumbi?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null
+   },
+   {
+    "id": "quem-e-mais-provavel-040",
+    "code": "quem-e-mais-provavel-040",
+    "title": "Jardineiro carinhoso",
+    "text": "conversar com as plantas de casa?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
     "credit": null
    }
   ],

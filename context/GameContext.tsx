@@ -1,4 +1,5 @@
-import { createContext, ReactNode, useContext, useMemo, useState } from "react";
+import { createContext, ReactNode, useContext, useEffect, useMemo, useState } from "react";
+import { readJson, writeJson } from "../lib/storage";
 
 export interface Player {
   id: string;
@@ -12,12 +13,16 @@ export interface GameSettings {
   rounds: number;
   /** Som de carta ao passar a vez */
   sound: boolean;
+  /** Misturar cartas de votação no baralho escolhido */
+  mixVotes: boolean;
   /** Música de fundo, bem baixinha */
   music: boolean;
 }
 
 interface GameContextValue {
-  /** Confirmação de maioridade, válida enquanto o app estiver aberto */
+  /** Já leu o que guardou no aparelho (boas-vindas vistas etc.) */
+  hydrated: boolean;
+  /** Passou pelas boas-vindas e confirmou ter 18 anos ou mais (fica salvo no aparelho) */
   isAdultConfirmed: boolean;
   confirmAdult: () => void;
   players: Player[];
@@ -30,19 +35,31 @@ const GameContext = createContext<GameContextValue | null>(null);
 
 export function GameProvider({ children }: { children: ReactNode }) {
   const [isAdultConfirmed, setAdultConfirmed] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    readJson<boolean>("boas-vindas-ok").then((ok) => {
+      setAdultConfirmed(!!ok);
+      setHydrated(true);
+    });
+  }, []);
   const [players, setPlayers] = useState<Player[]>([]);
-  const [settings, setSettings] = useState<GameSettings>({ withDrinks: true, rounds: 20, sound: true, music: true });
+  const [settings, setSettings] = useState<GameSettings>({ withDrinks: true, rounds: 20, sound: true, music: true, mixVotes: false });
 
   const value = useMemo(
     () => ({
+      hydrated,
       isAdultConfirmed,
-      confirmAdult: () => setAdultConfirmed(true),
+      confirmAdult: () => {
+        setAdultConfirmed(true);
+        writeJson("boas-vindas-ok", true);
+      },
       players,
       setPlayers,
       settings,
       setSettings,
     }),
-    [isAdultConfirmed, players, settings]
+    [hydrated, isAdultConfirmed, players, settings]
   );
 
   return <GameContext.Provider value={value}>{children}</GameContext.Provider>;
