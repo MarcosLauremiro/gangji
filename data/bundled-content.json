@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-01T16:50:32.065Z",
+ "generatedAt": "2026-12-01T17:32:10.481Z",
  "decks": [
   {
    "id": "basico",
@@ -13,9 +13,9 @@
    "isFree": true,
    "priceCents": null,
    "storeProductId": null,
-   "cardCount": 46,
+   "cardCount": 30,
    "unlocked": true,
-   "updatedAt": "2026-12-01T16:50:32.065Z"
+   "updatedAt": "2026-12-01T17:32:10.481Z"
   },
   {
    "id": "esquentando",
@@ -31,7 +31,7 @@
    "storeProductId": "vira.baralho.esquentando",
    "cardCount": 23,
    "unlocked": false,
-   "updatedAt": "2026-12-01T16:50:32.065Z"
+   "updatedAt": "2026-12-01T17:32:10.481Z"
   },
   {
    "id": "quem-e-mais-provavel",
@@ -47,7 +47,7 @@
    "storeProductId": null,
    "cardCount": 40,
    "unlocked": true,
-   "updatedAt": "2026-12-01T16:50:32.065Z"
+   "updatedAt": "2026-12-01T17:32:10.481Z"
   },
   {
    "id": "na-mesa-do-bar",
@@ -63,7 +63,7 @@
    "storeProductId": "vira.baralho.na_mesa_do_bar",
    "cardCount": 2,
    "unlocked": false,
-   "updatedAt": "2026-12-01T16:50:32.065Z"
+   "updatedAt": "2026-12-01T17:32:10.481Z"
   },
   {
    "id": "nao-julgamos",
@@ -77,9 +77,9 @@
    "isFree": true,
    "priceCents": null,
    "storeProductId": null,
-   "cardCount": 40,
+   "cardCount": 25,
    "unlocked": true,
-   "updatedAt": "2026-12-01T16:50:32.065Z"
+   "updatedAt": "2026-12-01T17:32:10.481Z"
   },
   {
    "id": "relacionamento-aberto",
@@ -95,7 +95,7 @@
    "storeProductId": "vira.baralho.relacionamento_aberto",
    "cardCount": 0,
    "unlocked": false,
-   "updatedAt": "2026-12-01T16:50:32.065Z"
+   "updatedAt": "2026-12-01T17:32:10.481Z"
   },
   {
    "id": "se-conhecendo",
@@ -111,7 +111,7 @@
    "storeProductId": "vira.baralho.se_conhecendo",
    "cardCount": 0,
    "unlocked": false,
-   "updatedAt": "2026-12-01T16:50:32.065Z"
+   "updatedAt": "2026-12-01T17:32:10.481Z"
   },
   {
    "id": "amizade-colorida",
@@ -127,7 +127,7 @@
    "storeProductId": "vira.baralho.amizade_colorida",
    "cardCount": 0,
    "unlocked": false,
-   "updatedAt": "2026-12-01T16:50:32.065Z"
+   "updatedAt": "2026-12-01T17:32:10.481Z"
   },
   {
    "id": "vai-pegar-fogo",
@@ -143,7 +143,7 @@
    "storeProductId": "vira.baralho.vai_pegar_fogo",
    "cardCount": 0,
    "unlocked": false,
-   "updatedAt": "2026-12-01T16:50:32.065Z"
+   "updatedAt": "2026-12-01T17:32:10.481Z"
   },
   {
    "id": "voce-nao-vai-aguentar",
@@ -159,7 +159,7 @@
    "storeProductId": "vira.baralho.voce_nao_vai_aguentar",
    "cardCount": 0,
    "unlocked": false,
-   "updatedAt": "2026-12-01T16:50:32.065Z"
+   "updatedAt": "2026-12-01T17:32:10.481Z"
   },
   {
    "id": "sem-filtro",
@@ -175,7 +175,7 @@
    "storeProductId": "vira.baralho.sem_filtro",
    "cardCount": 0,
    "unlocked": false,
-   "updatedAt": "2026-12-01T16:50:32.065Z"
+   "updatedAt": "2026-12-01T17:32:10.481Z"
   }
  ],
  "cards": {
@@ -214,28 +214,6 @@
     "credit": null
    },
    {
-    "id": "basico-004",
-    "code": "basico-004",
-    "title": "Equilibrista",
-    "text": "Fique uma rodada inteira com um copo na cabeça",
-    "kind": "desafio",
-    "intensity": "leve",
-    "points": 2,
-    "doses": 2,
-    "credit": null
-   },
-   {
-    "id": "basico-005",
-    "code": "basico-005",
-    "title": "Jogador barato",
-    "text": "Faça 12 embaixadinhas sem a bola",
-    "kind": "desafio",
-    "intensity": "leve",
-    "points": 2,
-    "doses": 2,
-    "credit": null
-   },
-   {
     "id": "basico-006",
     "code": "basico-006",
     "title": "Ratinho cego",
@@ -243,28 +221,6 @@
     "kind": "desafio",
     "intensity": "leve",
     "points": 4,
-    "doses": 3,
-    "credit": null
-   },
-   {
-    "id": "basico-007",
-    "code": "basico-007",
-    "title": "Cospe fogo",
-    "text": "Coma alguma coisa com 10 gotas de pimenta",
-    "kind": "desafio",
-    "intensity": "leve",
-    "points": 4,
-    "doses": 4,
-    "credit": null
-   },
-   {
-    "id": "basico-008",
-    "code": "basico-008",
-    "title": "Vai tomando",
-    "text": "Beba um copo de água sem parar",
-    "kind": "desafio",
-    "intensity": "leve",
-    "points": 3,
     "doses": 3,
     "credit": null
    },
@@ -423,17 +379,6 @@
     "credit": null
    },
    {
-    "id": "basico-023",
-    "code": "basico-023",
-    "title": "Saci",
-    "text": "Andar pela sala com um pé só.",
-    "kind": "desafio",
-    "intensity": "leve",
-    "points": 5,
-    "doses": 3,
-    "credit": null
-   },
-   {
     "id": "basico-024",
     "code": "basico-024",
     "title": "O mídia",
@@ -442,39 +387,6 @@
     "intensity": "leve",
     "points": 5,
     "doses": 3,
-    "credit": null
-   },
-   {
-    "id": "basico-025",
-    "code": "basico-025",
-    "title": "Maquiador do Caos",
-    "text": "Deixar que cada participante faça um pouco de maquiagem no seu rosto",
-    "kind": "desafio",
-    "intensity": "leve",
-    "points": 2,
-    "doses": 2,
-    "credit": null
-   },
-   {
-    "id": "basico-026",
-    "code": "basico-026",
-    "title": "Lambida da Amizade",
-    "text": "Lamba o rosto de alguém do grupo",
-    "kind": "desafio",
-    "intensity": "leve",
-    "points": 3,
-    "doses": 3,
-    "credit": null
-   },
-   {
-    "id": "basico-027",
-    "code": "basico-027",
-    "title": "Desafio do limão",
-    "text": "Chupar o limão sem fazer cara feia",
-    "kind": "desafio",
-    "intensity": "leve",
-    "points": 2,
-    "doses": 2,
     "credit": null
    },
    {
@@ -489,17 +401,6 @@
     "credit": null
    },
    {
-    "id": "basico-029",
-    "code": "basico-029",
-    "title": "Detetive Vendado",
-    "text": "Ser vendado, passar a mão no rosto de cada participante e dizer quem é sem errar",
-    "kind": "desafio",
-    "intensity": "leve",
-    "points": 3,
-    "doses": 3,
-    "credit": null
-   },
-   {
     "id": "basico-030",
     "code": "basico-030",
     "title": "Comentário Suspeito",
@@ -508,39 +409,6 @@
     "intensity": "leve",
     "points": 2,
     "doses": 2,
-    "credit": null
-   },
-   {
-    "id": "basico-031",
-    "code": "basico-031",
-    "title": "Flexões da Honra",
-    "text": "Fazer o máximo de flexões que conseguir em 1 minuto",
-    "kind": "desafio",
-    "intensity": "leve",
-    "points": 2,
-    "doses": 2,
-    "credit": null
-   },
-   {
-    "id": "basico-032",
-    "code": "basico-032",
-    "title": "Meme Intergeracional",
-    "text": "Enviar um meme para alguém mais idoso da sua família e esperar a resposta",
-    "kind": "desafio",
-    "intensity": "leve",
-    "points": 1,
-    "doses": 1,
-    "credit": null
-   },
-   {
-    "id": "basico-033",
-    "code": "basico-033",
-    "title": "Pix da Amizade",
-    "text": "Dar ou transferir R$5,00 para alguém do grupo",
-    "kind": "desafio",
-    "intensity": "leve",
-    "points": 1,
-    "doses": 1,
     "credit": null
    },
    {
@@ -566,39 +434,6 @@
     "credit": null
    },
    {
-    "id": "basico-036",
-    "code": "basico-036",
-    "title": "Ligação Surpresa",
-    "text": "Ligar para a última pessoa que mandou mensagem",
-    "kind": "desafio",
-    "intensity": "leve",
-    "points": 2,
-    "doses": 2,
-    "credit": null
-   },
-   {
-    "id": "basico-037",
-    "code": "basico-037",
-    "title": "Roupa Confiscada",
-    "text": "Vá ao banheiro, tire uma peça íntima e passe o jogo inteiro com ela nas mãos",
-    "kind": "desafio",
-    "intensity": "leve",
-    "points": 4,
-    "doses": 4,
-    "credit": null
-   },
-   {
-    "id": "basico-038",
-    "code": "basico-038",
-    "title": "Gravidez Fake",
-    "text": "Ligar para um amigo ou amiga e dizer que será pai ou mãe",
-    "kind": "desafio",
-    "intensity": "leve",
-    "points": 4,
-    "doses": 4,
-    "credit": null
-   },
-   {
     "id": "basico-039",
     "code": "basico-039",
     "title": "Poção Misteriosa",
@@ -607,17 +442,6 @@
     "intensity": "leve",
     "points": 3,
     "doses": 3,
-    "credit": null
-   },
-   {
-    "id": "basico-040",
-    "code": "basico-040",
-    "title": "Perna de Ferro",
-    "text": "Fazer agachamentos por 1 minuto",
-    "kind": "desafio",
-    "intensity": "leve",
-    "points": 2,
-    "doses": 2,
     "credit": null
    },
    {
@@ -1153,17 +977,6 @@
     "credit": null
    },
    {
-    "id": "nao-julgamos-003",
-    "code": "nao-julgamos-003",
-    "title": "O curioso",
-    "text": "Qual foi a última coisa que pesquisou no seu telefone?",
-    "kind": "pergunta",
-    "intensity": "media",
-    "points": 5,
-    "doses": 3,
-    "credit": null
-   },
-   {
     "id": "nao-julgamos-004",
     "code": "nao-julgamos-004",
     "title": "Troca de corpo",
@@ -1197,28 +1010,6 @@
     "credit": null
    },
    {
-    "id": "nao-julgamos-007",
-    "code": "nao-julgamos-007",
-    "title": "Higiene duvidosa",
-    "text": "Quantos dias já passou sem tomar banho?",
-    "kind": "pergunta",
-    "intensity": "media",
-    "points": 4,
-    "doses": 2,
-    "credit": null
-   },
-   {
-    "id": "nao-julgamos-008",
-    "code": "nao-julgamos-008",
-    "title": "Presente ruim",
-    "text": "Qual foi o pior presente que já deu para alguém?",
-    "kind": "pergunta",
-    "intensity": "media",
-    "points": 4,
-    "doses": 2,
-    "credit": null
-   },
-   {
     "id": "nao-julgamos-009",
     "code": "nao-julgamos-009",
     "title": "Borboletas",
@@ -1226,17 +1017,6 @@
     "kind": "pergunta",
     "intensity": "media",
     "points": 4,
-    "doses": 2,
-    "credit": null
-   },
-   {
-    "id": "nao-julgamos-010",
-    "code": "nao-julgamos-010",
-    "title": "Indispensável",
-    "text": "O que não consegue viver sem?",
-    "kind": "pergunta",
-    "intensity": "media",
-    "points": 3,
     "doses": 2,
     "credit": null
    },
@@ -1318,17 +1098,6 @@
     "credit": null
    },
    {
-    "id": "nao-julgamos-018",
-    "code": "nao-julgamos-018",
-    "title": "Último beijo",
-    "text": "Quem foi a última pessoa com quem ficou?",
-    "kind": "pergunta",
-    "intensity": "media",
-    "points": 5,
-    "doses": 3,
-    "credit": null
-   },
-   {
     "id": "nao-julgamos-019",
     "code": "nao-julgamos-019",
     "title": "Sonho suspeito",
@@ -1351,32 +1120,10 @@
     "credit": null
    },
    {
-    "id": "nao-julgamos-021",
-    "code": "nao-julgamos-021",
-    "title": "Limite do amor",
-    "text": "O que você nunca toparia fazer pelo(a) namorado(a)?",
-    "kind": "pergunta",
-    "intensity": "media",
-    "points": 5,
-    "doses": 3,
-    "credit": null
-   },
-   {
     "id": "nao-julgamos-022",
     "code": "nao-julgamos-022",
     "title": "Repeteco",
     "text": "Com quem quer muito ficar de novo?",
-    "kind": "pergunta",
-    "intensity": "media",
-    "points": 6,
-    "doses": 3,
-    "credit": null
-   },
-   {
-    "id": "nao-julgamos-023",
-    "code": "nao-julgamos-023",
-    "title": "Queria esquecer",
-    "text": "Com quem gostaria de esquecer que ficou?",
     "kind": "pergunta",
     "intensity": "media",
     "points": 6,
@@ -1406,17 +1153,6 @@
     "credit": null
    },
    {
-    "id": "nao-julgamos-026",
-    "code": "nao-julgamos-026",
-    "title": "Ranço",
-    "text": "Já sentiu ranço de alguém nesta sala?",
-    "kind": "pergunta",
-    "intensity": "media",
-    "points": 5,
-    "doses": 3,
-    "credit": null
-   },
-   {
     "id": "nao-julgamos-027",
     "code": "nao-julgamos-027",
     "title": "Paixão secreta",
@@ -1425,17 +1161,6 @@
     "intensity": "media",
     "points": 7,
     "doses": 4,
-    "credit": null
-   },
-   {
-    "id": "nao-julgamos-028",
-    "code": "nao-julgamos-028",
-    "title": "Traído",
-    "text": "Já foi traído(a)?",
-    "kind": "pergunta",
-    "intensity": "media",
-    "points": 5,
-    "doses": 3,
     "credit": null
    },
    {
@@ -1450,43 +1175,10 @@
     "credit": null
    },
    {
-    "id": "nao-julgamos-030",
-    "code": "nao-julgamos-030",
-    "title": "Piercing secreto",
-    "text": "Tem algum piercing em um lugar que não podemos ver?",
-    "kind": "pergunta",
-    "intensity": "media",
-    "points": 5,
-    "doses": 3,
-    "credit": null
-   },
-   {
-    "id": "nao-julgamos-031",
-    "code": "nao-julgamos-031",
-    "title": "Jejum de beijo",
-    "text": "Qual foi o máximo de tempo que já ficou sem beijar alguém?",
-    "kind": "pergunta",
-    "intensity": "media",
-    "points": 4,
-    "doses": 2,
-    "credit": null
-   },
-   {
     "id": "nao-julgamos-032",
     "code": "nao-julgamos-032",
     "title": "Comprometido",
     "text": "Já ficou com alguém sabendo que era comprometido(a)?",
-    "kind": "pergunta",
-    "intensity": "media",
-    "points": 7,
-    "doses": 4,
-    "credit": null
-   },
-   {
-    "id": "nao-julgamos-033",
-    "code": "nao-julgamos-033",
-    "title": "Troca de interesse",
-    "text": "Já terminou um relacionamento porque se interessou por outra pessoa?",
     "kind": "pergunta",
     "intensity": "media",
     "points": 7,
@@ -1527,28 +1219,6 @@
     "credit": null
    },
    {
-    "id": "nao-julgamos-037",
-    "code": "nao-julgamos-037",
-    "title": "Família demais",
-    "text": "Já ficou com primo(a)?",
-    "kind": "pergunta",
-    "intensity": "media",
-    "points": 7,
-    "doses": 4,
-    "credit": null
-   },
-   {
-    "id": "nao-julgamos-038",
-    "code": "nao-julgamos-038",
-    "title": "Ciúmes planejado",
-    "text": "Já inventou um namorado ou namorada para fazer ciúmes ao ex?",
-    "kind": "pergunta",
-    "intensity": "media",
-    "points": 5,
-    "doses": 3,
-    "credit": null
-   },
-   {
     "id": "nao-julgamos-039",
     "code": "nao-julgamos-039",
     "title": "Histórico perigoso",
@@ -1557,17 +1227,6 @@
     "intensity": "media",
     "points": 7,
     "doses": 4,
-    "credit": null
-   },
-   {
-    "id": "nao-julgamos-040",
-    "code": "nao-julgamos-040",
-    "title": "Acidente adulto",
-    "text": "Já fez xixi nas calças depois de adulto?",
-    "kind": "pergunta",
-    "intensity": "media",
-    "points": 5,
-    "doses": 3,
     "credit": null
    }
   ]
