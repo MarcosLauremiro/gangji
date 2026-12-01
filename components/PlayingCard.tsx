@@ -60,7 +60,7 @@ export function CardFace({ title, text, points, doses, accent, style }: FaceProp
         <CornerIndex value={points} unit="pts" accent={accent} flipped />
       )}
 
-      <Text style={{ fontFamily: fonts.slab, fontSize: 30, lineHeight: 36, color: accent, marginBottom: 16 }}>
+      <Text style={{ fontFamily: fonts.slab, fontSize: 30, lineHeight: 36, color: colors.tinta, marginBottom: 16 }}>
         {title}
       </Text>
       <Text style={{ fontFamily: fonts.bodyBold, fontSize: 22, lineHeight: 31, color: colors.tinta }}>{text}</Text>

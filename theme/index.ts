@@ -9,6 +9,8 @@ export const colors = {
   azulejo: "#1D4E9E",
   garrafa: "#17402E", // verde-garrafa, fundo do jogo
   garrafaClara: "#22573F",
+  feltro: "#132A21", // fundo do jogo: verde-garrafa escurecido, mais calmo
+  feltroClaro: "#1D3A2E",
   louca: "#FBFAF7", // branco-louça das cartas
   tinta: "#1A1410", // texto
   tintaSuave: "#5C4F44",

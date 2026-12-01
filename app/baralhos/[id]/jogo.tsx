@@ -1,19 +1,19 @@
 import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
-import { ComponentRef, useEffect, useMemo, useRef, useState } from "react";
+import { ComponentRef, useEffect, useRef, useState } from "react";
 import { Linking, Pressable, ScrollView, Text, View } from "react-native";
-import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from "react-native-reanimated";
+import { useReducedMotion } from "react-native-reanimated";
 import { Button } from "../../../components/Button";
 import { Chip } from "../../../components/Chip";
-import { CardBack, CardFace } from "../../../components/PlayingCard";
+import { CardBack } from "../../../components/PlayingCard";
+import { SwipeCard, SwipeCardHandle } from "../../../components/SwipeCard";
+import { useCardFeedback } from "../../../hooks/useCardFeedback";
 import { ScreenView } from "../../../components/ScreenView";
 import { Player, useGame } from "../../../context/GameContext";
 import { Card, decks } from "../../../data/decks";
 import { colors, fonts } from "../../../theme";
 
 const FEEDBACK_FORM_URL = "https://tally.so/r/obBZlM";
-const CHIP_SLOT = 68;
-const FLIP_OUT_MS = 160;
-const FLIP_IN_MS = 240;
+const CHIP_SLOT = 50;
 
 interface PlayerStats {
   score: number;
@@ -110,6 +110,8 @@ export default function GameScreen() {
   const router = useRouter();
   const { players, settings } = useGame();
   const deck = decks.find((d) => d.id === id);
+  const reduceMotion = useReducedMotion();
+  const playFeedback = useCardFeedback(settings.sound);
 
   const dealCards = (): Card[] => {
     if (!deck) return [];
@@ -122,29 +124,29 @@ export default function GameScreen() {
   const [index, setIndex] = useState(0);
   const [stats, setStats] = useState<Record<string, PlayerStats>>(emptyStats);
   const [gameOver, setGameOver] = useState(false);
-  const [busy, setBusy] = useState(false);
+  /** Enquanto a carta voa, os botões ficam travados */
+  const [flying, setFlying] = useState(false);
 
-  const reduceMotion = useReducedMotion();
-  const rotation = useSharedValue(0);
-  const cardStyle = useAnimatedStyle(() => ({
-    transform: [{ perspective: 1200 }, { rotateY: `${rotation.value}deg` }],
-  }));
-
+  const cardRef = useRef<SwipeCardHandle>(null);
   const chipsRef = useRef<ComponentRef<typeof ScrollView>>(null);
   const turnIndex = players.length ? index % players.length : 0;
   const player = players[turnIndex];
   const card = cards[index];
+  const doses = settings.withDrinks && card ? card.dose : null;
 
   useEffect(() => {
-    chipsRef.current?.scrollTo({ x: Math.max(0, (turnIndex - 2) * CHIP_SLOT), animated: !reduceMotion });
+    chipsRef.current?.scrollTo({ x: Math.max(0, (turnIndex - 3) * CHIP_SLOT), animated: !reduceMotion });
   }, [turnIndex, reduceMotion]);
-
-  const totalDoses = useMemo(() => (settings.withDrinks && card ? card.dose : null), [settings.withDrinks, card]);
 
   if (!deck || players.length < 2) return <Redirect href="/baralhos" />;
 
-  const finishTurn = (completed: boolean) => {
-    if (busy || !card) return;
+  const handleFlingStart = () => {
+    setFlying(true);
+    playFeedback();
+  };
+
+  const handleDecided = (completed: boolean) => {
+    if (!card) return;
     setStats((prev) => {
       const s = prev[player.id];
       return {
@@ -156,118 +158,123 @@ export default function GameScreen() {
         },
       };
     });
-
-    const isLast = index >= cards.length - 1;
-    if (isLast) {
-      setGameOver(true);
-      return;
-    }
-    if (reduceMotion) {
-      setIndex(index + 1);
-      return;
-    }
-    setBusy(true);
-    rotation.value = withTiming(90, { duration: FLIP_OUT_MS, easing: Easing.in(Easing.quad) });
-    setTimeout(() => {
-      setIndex(index + 1);
-      rotation.value = -90;
-      rotation.value = withTiming(0, { duration: FLIP_IN_MS, easing: Easing.out(Easing.cubic) });
-      setTimeout(() => setBusy(false), FLIP_IN_MS);
-    }, FLIP_OUT_MS);
+    setFlying(false);
+    if (index >= cards.length - 1) setGameOver(true);
+    else setIndex(index + 1);
   };
 
   const restart = () => {
     setCards(dealCards());
     setIndex(0);
     setStats(emptyStats());
-    rotation.value = 0;
     setGameOver(false);
   };
 
   if (gameOver) {
     return (
-      <Ranking
-        players={players}
-        stats={stats}
-        onPlayAgain={restart}
-        onChangeDeck={() => router.dismissTo("/baralhos")}
-      />
+      <Ranking players={players} stats={stats} onPlayAgain={restart} onChangeDeck={() => router.dismissTo("/baralhos")} />
     );
   }
 
+  const progress = (index + 1) / cards.length;
+  const isLastCard = index >= cards.length - 1;
+
   return (
-    <ScreenView background={colors.garrafa} statusBar="light">
+    <ScreenView background={colors.feltro} statusBar="light">
       {/* Topo: sair e progresso */}
-      <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingHorizontal: 20, paddingTop: 8 }}>
-        <Pressable onPress={() => setGameOver(true)} hitSlop={12} accessibilityRole="button" accessibilityLabel="Encerrar partida e ver o placar">
-          <Text style={{ fontFamily: fonts.bodyBold, fontSize: 16, color: colors.louca }}>Encerrar</Text>
-        </Pressable>
-        <Text style={{ fontFamily: fonts.bodyBold, fontSize: 16, color: colors.louca, opacity: 0.8 }}>
-          Carta {index + 1} de {cards.length}
-        </Text>
+      <View style={{ paddingHorizontal: 20, paddingTop: 8 }}>
+        <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
+          <Pressable onPress={() => setGameOver(true)} hitSlop={12} accessibilityRole="button" accessibilityLabel="Encerrar partida e ver o placar">
+            <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, color: colors.louca, opacity: 0.7 }}>Encerrar</Text>
+          </Pressable>
+          <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, color: colors.louca, opacity: 0.7 }}>
+            {index + 1} de {cards.length}
+          </Text>
+        </View>
+        <View
+          accessibilityRole="progressbar"
+          accessibilityValue={{ min: 0, max: cards.length, now: index + 1 }}
+          style={{ height: 3, borderRadius: 2, backgroundColor: "rgba(251,250,247,0.12)", marginTop: 10 }}
+        >
+          <View style={{ height: 3, borderRadius: 2, width: `${progress * 100}%`, backgroundColor: colors.louca, opacity: 0.6 }} />
+        </View>
       </View>
 
-      {/* Fichas dos jogadores */}
+      {/* Fichas: só a da vez aparece inteira */}
       <ScrollView
         ref={chipsRef}
         horizontal
         showsHorizontalScrollIndicator={false}
-        style={{ flexGrow: 0, marginTop: 14 }}
-        contentContainerStyle={{ paddingHorizontal: 14 }}
+        style={{ flexGrow: 0, marginTop: 16 }}
+        contentContainerStyle={{ paddingHorizontal: 14, alignItems: "flex-end" }}
       >
         {players.map((p, i) => {
           const active = i === turnIndex;
           return (
-            <View key={p.id} style={{ width: CHIP_SLOT, alignItems: "center", opacity: active ? 1 : 0.6 }}>
-              <View style={{ height: 52, justifyContent: "center" }}>
-                <Chip color={p.color} label={p.name[0].toUpperCase()} size={active ? 50 : 38} active={active} />
-              </View>
-              <Text numberOfLines={1} style={{ fontFamily: fonts.bodyBold, fontSize: 12, color: colors.louca, marginTop: 4, maxWidth: CHIP_SLOT - 6 }}>
-                {p.name}
+            <View key={p.id} style={{ width: CHIP_SLOT, alignItems: "center", opacity: active ? 1 : 0.4 }}>
+              <Chip color={p.color} label={p.name[0].toUpperCase()} size={active ? 38 : 30} active={active} />
+              <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 13, color: colors.louca, marginTop: 4 }}>
+                {stats[p.id]?.score ?? 0}
               </Text>
-              <Text style={{ fontFamily: fonts.slab, fontSize: 14, color: colors.louca }}>{stats[p.id]?.score ?? 0}</Text>
             </View>
           );
         })}
       </ScrollView>
 
-      <View style={{ flex: 1, paddingHorizontal: 22, paddingTop: 14 }}>
-        <Text style={{ fontFamily: fonts.slab, fontSize: 26, color: colors.louca, marginBottom: 14 }} accessibilityLiveRegion="polite">
+      <View style={{ flex: 1, paddingHorizontal: 22, paddingTop: 12 }}>
+        <Text
+          style={{ fontFamily: fonts.slab, fontSize: 24, color: colors.louca, marginBottom: 14 }}
+          accessibilityLiveRegion="polite"
+          numberOfLines={1}
+        >
           Vez de {player.name}
         </Text>
 
-        {/* Monte: dois versos por baixo da carta da vez */}
-        <View style={{ flex: 1, marginBottom: 22 }}>
-          {index < cards.length - 1 ? (
-            <View style={{ position: "absolute", top: 14, bottom: -14, left: 10, right: 10 }}>
+        {/* Monte por baixo + carta da vez */}
+        <View style={{ flex: 1, marginBottom: 18 }}>
+          {!isLastCard ? (
+            <View style={{ position: "absolute", top: 12, bottom: -12, left: 12, right: 12, opacity: 0.55 }}>
               <CardBack color={deck.color} />
             </View>
           ) : null}
-          <Animated.View style={[{ flex: 1 }, cardStyle]}>
-            {card ? <CardFace title={card.name} text={card.desafio} points={card.points} doses={totalDoses} accent={deck.color} /> : null}
-          </Animated.View>
+          {card ? (
+            <SwipeCard
+              key={`${index}-${card.id}`}
+              ref={cardRef}
+              card={card}
+              doses={doses}
+              accent={deck.color}
+              reduceMotion={!!reduceMotion}
+              onFlingStart={handleFlingStart}
+              onDecided={handleDecided}
+            />
+          ) : null}
         </View>
 
-        <View style={{ flexDirection: "row", gap: 12, marginBottom: 12 }}>
+        {/* Botões na mesma direção do gesto: passou à esquerda, cumpriu à direita */}
+        <View style={{ flexDirection: "row", gap: 12 }}>
+          <Button
+            style={{ flex: 1 }}
+            variant="contorno-claro"
+            label="Passou"
+            detail={doses ? `${doses} ${doses === 1 ? "dose" : "doses"}` : undefined}
+            onPress={() => cardRef.current?.fling(false)}
+            disabled={flying}
+            testID="passou"
+          />
           <Button
             style={{ flex: 1 }}
             variant="mesa"
             label="Cumpriu"
             detail={card ? `+${card.points}` : undefined}
-            onPress={() => finishTurn(true)}
-            disabled={busy}
+            onPress={() => cardRef.current?.fling(true)}
+            disabled={flying}
             testID="cumpriu"
           />
-          <Button
-            style={{ flex: 1 }}
-            variant="contorno-claro"
-            label="Passou"
-            detail={totalDoses ? `${totalDoses} ${totalDoses === 1 ? "dose" : "doses"}` : undefined}
-            onPress={() => finishTurn(false)}
-            disabled={busy}
-            testID="passou"
-          />
         </View>
+        <Text style={{ fontFamily: fonts.body, fontSize: 13, color: colors.louca, opacity: index === 0 ? 0.55 : 0, textAlign: "center", marginTop: 10, marginBottom: 4 }}>
+          Também dá pra arrastar a carta pro lado.
+        </Text>
       </View>
     </ScreenView>
   );

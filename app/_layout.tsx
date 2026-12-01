@@ -8,6 +8,7 @@ import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { GameProvider } from "../context/GameContext";
 
 SplashScreen.preventAutoHideAsync();
@@ -29,8 +30,10 @@ export default function RootLayout() {
   if (!ready) return null;
 
   return (
-    <GameProvider>
-      <Stack screenOptions={{ headerShown: false, animation: "slide_from_right" }} />
-    </GameProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <GameProvider>
+        <Stack screenOptions={{ headerShown: false, animation: "slide_from_right" }} />
+      </GameProvider>
+    </GestureHandlerRootView>
   );
 }

@@ -86,6 +86,24 @@ export default function GameSetup() {
         </View>
 
         <View style={{ marginBottom: 28 }}>
+          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
+            <View style={{ flex: 1 }}>
+              <SectionTitle>Som das cartas</SectionTitle>
+              <Text style={{ fontFamily: fonts.body, fontSize: 15, lineHeight: 21, color: colors.tinta, marginTop: -4 }}>
+                Barulhinho de carta ao passar a vez. Respeita o modo silencioso.
+              </Text>
+            </View>
+            <Switch
+              value={settings.sound}
+              onValueChange={(v) => setSettings({ ...settings, sound: v })}
+              trackColor={{ false: "rgba(26,20,16,0.25)", true: colors.lata }}
+              thumbColor={colors.louca}
+              accessibilityLabel="Som das cartas"
+            />
+          </View>
+        </View>
+
+        <View style={{ marginBottom: 28 }}>
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" }}>
             <SectionTitle>{`${players.length} jogadores`}</SectionTitle>
             <Pressable onPress={() => router.back()} hitSlop={10} accessibilityRole="button">
