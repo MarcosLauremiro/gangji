@@ -13,6 +13,8 @@ export interface GameSettings {
   rounds: RoundCount;
   /** Som de carta ao passar a vez */
   sound: boolean;
+  /** Música de fundo, bem baixinha */
+  music: boolean;
 }
 
 interface GameContextValue {
@@ -30,7 +32,7 @@ const GameContext = createContext<GameContextValue | null>(null);
 export function GameProvider({ children }: { children: ReactNode }) {
   const [isAdultConfirmed, setAdultConfirmed] = useState(false);
   const [players, setPlayers] = useState<Player[]>([]);
-  const [settings, setSettings] = useState<GameSettings>({ withDrinks: true, rounds: 20, sound: true });
+  const [settings, setSettings] = useState<GameSettings>({ withDrinks: true, rounds: 20, sound: true, music: true });
 
   const value = useMemo(
     () => ({

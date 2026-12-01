@@ -104,6 +104,24 @@ export default function GameSetup() {
         </View>
 
         <View style={{ marginBottom: 28 }}>
+          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
+            <View style={{ flex: 1 }}>
+              <SectionTitle>Música de fundo</SectionTitle>
+              <Text style={{ fontFamily: fonts.body, fontSize: 15, lineHeight: 21, color: colors.tinta, marginTop: -4 }}>
+                Bem baixinha, pra dar clima. Desligue se já tiver som rolando.
+              </Text>
+            </View>
+            <Switch
+              value={settings.music}
+              onValueChange={(v) => setSettings({ ...settings, music: v })}
+              trackColor={{ false: "rgba(26,20,16,0.25)", true: colors.lata }}
+              thumbColor={colors.louca}
+              accessibilityLabel="Música de fundo"
+            />
+          </View>
+        </View>
+
+        <View style={{ marginBottom: 28 }}>
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" }}>
             <SectionTitle>{`${players.length} jogadores`}</SectionTitle>
             <Pressable onPress={() => router.back()} hitSlop={10} accessibilityRole="button">

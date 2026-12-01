@@ -3,7 +3,7 @@ import * as Haptics from "expo-haptics";
 import { useCallback, useEffect, useRef } from "react";
 import { Platform } from "react-native";
 
-const CARD_SOUND = require("../app/assets/sounds/carta.wav");
+const CARD_SOUND = require("../app/assets/sounds/carta.mp3");
 
 /**
  * Som de carta deslizando + vibração leve.
@@ -16,6 +16,7 @@ export function useCardFeedback(soundEnabled: boolean) {
   useEffect(() => {
     let player: AudioPlayer | null = null;
     try {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports -- carregado só no aparelho, fora da pré-renderização web
       const { createAudioPlayer, setAudioModeAsync } = require("expo-audio") as typeof import("expo-audio");
       setAudioModeAsync({ playsInSilentMode: false, interruptionMode: "mixWithOthers" }).catch(() => {});
       player = createAudioPlayer(CARD_SOUND);

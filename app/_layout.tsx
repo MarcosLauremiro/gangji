@@ -9,6 +9,7 @@ import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { BackgroundMusic } from "../components/BackgroundMusic";
 import { GameProvider } from "../context/GameContext";
 
 SplashScreen.preventAutoHideAsync();
@@ -32,6 +33,7 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <GameProvider>
+        <BackgroundMusic />
         <Stack screenOptions={{ headerShown: false, animation: "slide_from_right" }} />
       </GameProvider>
     </GestureHandlerRootView>

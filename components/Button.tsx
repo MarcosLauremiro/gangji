@@ -19,6 +19,8 @@ type ButtonProps = {
   variant?: Variant;
   size?: "md" | "lg";
   disabled?: boolean;
+  /** Sombra discreta pra cima, pra destacar o botão do que está atrás dele */
+  raised?: boolean;
   style?: StyleProp<ViewStyle>;
   testID?: string;
 };
@@ -27,7 +29,7 @@ type ButtonProps = {
  * Botão com "borda de baixo" grossa, o mesmo relevo do logo.
  * Ao pressionar, ele afunda: a borda some e o botão desce.
  */
-export function Button({ label, detail, onPress, variant = "lata", size = "md", disabled, style, testID }: ButtonProps) {
+export function Button({ label, detail, onPress, variant = "lata", size = "md", disabled, raised, style, testID }: ButtonProps) {
   const v = VARIANTS[variant];
   const height = size === "lg" ? 64 : 54;
   const edge = v.border ? 0 : 5;
@@ -39,7 +41,18 @@ export function Button({ label, detail, onPress, variant = "lata", size = "md", 
       testID={testID}
       accessibilityRole="button"
       accessibilityState={{ disabled }}
-      style={[{ opacity: disabled ? 0.45 : 1 }, style]}
+      style={[
+        { opacity: disabled ? 0.45 : 1 },
+        raised && {
+          shadowColor: colors.tinta,
+          shadowOpacity: 0.45,
+          shadowRadius: 8,
+          shadowOffset: { width: 0, height: -4 },
+          elevation: 10,
+          borderRadius: 16,
+        },
+        style,
+      ]}
     >
       {({ pressed }) => (
         <View
