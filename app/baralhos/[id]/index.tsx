@@ -1,10 +1,12 @@
 import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
+import { useEffect } from "react";
 import { Pressable, ScrollView, Switch, Text, View } from "react-native";
 import { Button } from "../../../components/Button";
 import { Chip } from "../../../components/Chip";
 import { Header } from "../../../components/Header";
 import { ScreenView } from "../../../components/ScreenView";
-import { RoundCount, useGame } from "../../../context/GameContext";
+import { CardSlider } from "../../../components/CardSlider";
+import { useGame } from "../../../context/GameContext";
 import { decks } from "../../../data/decks";
 import { colors, fonts } from "../../../theme";
 
@@ -18,15 +20,20 @@ export default function GameSetup() {
   const { players, settings, setSettings } = useGame();
   const deck = decks.find((d) => d.id === id);
 
+  // Mínimo: duas cartas por jogador. Máximo: o baralho todo.
+  const total = deck?.cards.length ?? 0;
+  const minCards = Math.min(total, Math.max(1, players.length * 2));
+  const maxCards = total;
+  const cards = Math.min(maxCards, Math.max(minCards, settings.rounds));
+
+  // Mantém a configuração dentro do intervalo quando muda o baralho ou o número de jogadores
+  useEffect(() => {
+    if (deck && cards !== settings.rounds) setSettings({ ...settings, rounds: cards });
+  }, [deck, cards, settings, setSettings]);
+
   if (!deck) return <Redirect href="/baralhos" />;
 
-  const total = deck.cards.length;
-  const options: { value: RoundCount; label: string }[] = [
-    ...(total > 10 ? [{ value: 10 as const, label: "10" }] : []),
-    ...(total > 20 ? [{ value: 20 as const, label: "20" }] : []),
-    { value: "all", label: `Todas (${total})` },
-  ];
-  const rounds = options.some((o) => o.value === settings.rounds) ? settings.rounds : "all";
+  const perPlayer = players.length ? Math.floor(cards / players.length) : 0;
 
   return (
     <ScreenView background={colors.mesa}>
@@ -34,35 +41,25 @@ export default function GameSetup() {
         <Header title="Como vai ser a partida?" subtitle={`Baralho ${deck.name}`} backLabel="Jogadores" />
 
         <View style={{ marginBottom: 28 }}>
-          <SectionTitle>Quantas cartas</SectionTitle>
-          <View
-            accessibilityRole="radiogroup"
-            style={{ flexDirection: "row", backgroundColor: "rgba(26,20,16,0.1)", borderRadius: 16, padding: 4 }}
-          >
-            {options.map((o) => {
-              const selected = o.value === rounds;
-              return (
-                <Pressable
-                  key={String(o.value)}
-                  onPress={() => setSettings({ ...settings, rounds: o.value })}
-                  accessibilityRole="radio"
-                  accessibilityState={{ selected }}
-                  style={{
-                    flex: 1,
-                    height: 48,
-                    borderRadius: 12,
-                    alignItems: "center",
-                    justifyContent: "center",
-                    backgroundColor: selected ? colors.tinta : "transparent",
-                  }}
-                >
-                  <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 16, color: selected ? colors.louca : colors.tinta }}>
-                    {o.label}
-                  </Text>
-                </Pressable>
-              );
-            })}
+          <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" }}>
+            <SectionTitle>Quantas cartas</SectionTitle>
+            <Text style={{ fontFamily: fonts.slab, fontSize: 30, color: colors.tinta }}>
+              {cards}
+              <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15 }}> cartas</Text>
+            </Text>
           </View>
+          {minCards < maxCards ? (
+            <CardSlider
+              min={minCards}
+              max={maxCards}
+              value={cards}
+              onChange={(v) => setSettings({ ...settings, rounds: v })}
+              accent={deck.color}
+            />
+          ) : null}
+          <Text style={{ fontFamily: fonts.body, fontSize: 15, lineHeight: 21, color: colors.tinta, marginTop: 6 }}>
+            {perPlayer === 1 ? "1 carta pra cada jogador." : `${perPlayer} cartas pra cada jogador.`}
+          </Text>
         </View>
 
         <View style={{ marginBottom: 28 }}>

@@ -69,15 +69,27 @@ export function CardFace({ title, text, points, doses, accent, style }: FaceProp
 }
 
 /** Verso da carta, na cor do baralho, com moldura e o "V" do Vira!. */
-export function CardBack({ color, style, small }: { color: string; style?: StyleProp<ViewStyle>; small?: boolean }) {
-  const inset = small ? 7 : 12;
+export function CardBack({
+  color,
+  style,
+  small: smallProp,
+  tiny,
+}: {
+  color: string;
+  style?: StyleProp<ViewStyle>;
+  small?: boolean;
+  /** Cartinha minúscula, ex.: puxador da barra de cartas */
+  tiny?: boolean;
+}) {
+  const small = smallProp || tiny;
+  const inset = tiny ? 3 : small ? 7 : 12;
   return (
     <View
       style={[
         {
           flex: 1,
           backgroundColor: color,
-          borderRadius: small ? 14 : CARD_RADIUS,
+          borderRadius: tiny ? 7 : small ? 14 : CARD_RADIUS,
           padding: inset,
           shadowColor: "#000",
           shadowOpacity: 0.25,
@@ -91,8 +103,8 @@ export function CardBack({ color, style, small }: { color: string; style?: Style
       <View
         style={{
           flex: 1,
-          borderRadius: small ? 9 : 14,
-          borderWidth: 2,
+          borderRadius: tiny ? 5 : small ? 9 : 14,
+          borderWidth: tiny ? 1 : 2,
           borderColor: "rgba(251,250,247,0.6)",
           alignItems: "center",
           justifyContent: "center",
@@ -104,15 +116,15 @@ export function CardBack({ color, style, small }: { color: string; style?: Style
             key={dir}
             style={{
               position: "absolute",
-              width: small ? 70 : 180,
-              height: small ? 70 : 180,
+              width: tiny ? 26 : small ? 70 : 180,
+              height: tiny ? 26 : small ? 70 : 180,
               borderWidth: 2,
               borderColor: "rgba(251,250,247,0.18)",
               transform: [{ rotate: "45deg" }, { scale: dir === 1 ? 1 : 0.6 }],
             }}
           />
         ))}
-        <Text style={{ fontFamily: fonts.slab, fontSize: small ? 30 : 72, color: colors.louca }}>V</Text>
+        <Text style={{ fontFamily: fonts.slab, fontSize: tiny ? 15 : small ? 30 : 72, color: colors.louca }}>V</Text>
       </View>
     </View>
   );

@@ -116,7 +116,7 @@ export default function GameScreen() {
   const dealCards = (): Card[] => {
     if (!deck) return [];
     const shuffled = shuffle(deck.cards);
-    return settings.rounds === "all" ? shuffled : shuffled.slice(0, settings.rounds);
+    return shuffled.slice(0, Math.max(1, settings.rounds));
   };
   const emptyStats = () => Object.fromEntries(players.map((p) => [p.id, { score: 0, done: 0, turns: 0 }]));
 

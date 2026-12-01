@@ -6,11 +6,10 @@ export interface Player {
   color: string;
 }
 
-export type RoundCount = 10 | 20 | "all";
-
 export interface GameSettings {
   withDrinks: boolean;
-  rounds: RoundCount;
+  /** Quantas cartas a partida usa (ajustado entre 2× jogadores e o baralho todo) */
+  rounds: number;
   /** Som de carta ao passar a vez */
   sound: boolean;
   /** Música de fundo, bem baixinha */
