@@ -30,6 +30,8 @@ export interface GameCard {
   doses: number | null;
   kind?: "desafio" | "pergunta" | "votacao";
   credit?: string | null;
+  /** Cor do baralho de origem (só na mistura, pra pintar o fundo da carta) */
+  deckColor?: string;
 }
 
 /** Baralho criado pela pessoa. */
@@ -46,6 +48,11 @@ export interface CustomQuota {
   used: number;
   maxCardsPerDeck: number;
 }
+
+/** Rota da partida com vários baralhos misturados */
+export const MIX_DECK_ID = "mistura";
+/** Cor da mistura nas telas de configuração */
+export const MIX_COLOR = "#111111";
 
 /** Baralhos próprios aparecem nas rotas como "p-<id>" */
 export const CUSTOM_PREFIX = "p-";

@@ -10,6 +10,8 @@ import {
   GameCard,
   isCustomDeckId,
   MAX_CUSTOM_CARDS,
+  MIX_COLOR,
+  MIX_DECK_ID,
 } from "../lib/types";
 
 const BUNDLED_DECKS = bundled.decks as DeckInfo[];
@@ -45,6 +47,9 @@ interface ContentValue {
   ready: boolean;
   refresh: () => Promise<void>;
   getDeckMeta: (routeId: string) => DeckMeta | null;
+  /** Baralhos escolhidos pra mistura (ids de rota) */
+  mixSelection: string[];
+  setMixSelection: (ids: string[]) => void;
   /** Cartas já carregadas na memória (sem esperar) */
   peekCards: (routeId: string) => GameCard[] | null;
   loadCards: (routeId: string) => Promise<GameCard[]>;
@@ -72,6 +77,11 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   const [quota, setQuota] = useState<CustomQuota>(DEFAULT_QUOTA);
   const [online, setOnline] = useState(false);
   const [ready, setReady] = useState(false);
+  const [mixSelection, setMixSelectionState] = useState<string[]>([]);
+  const setMixSelection = useCallback((ids: string[]) => {
+    setMixSelectionState(ids);
+    writeJson("mix-selection", ids);
+  }, []);
 
   const token = useRef<string | null>(null);
   const memoryCards = useRef(new Map<string, GameCard[]>(Object.entries(BUNDLED_CARDS)));
@@ -136,12 +146,14 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   // Primeira abertura: lê o cache do aparelho e depois tenta atualizar pelo servidor
   useEffect(() => {
     (async () => {
-      const [savedToken, savedCatalog, savedCustom, savedQuota] = await Promise.all([
+      const [savedToken, savedCatalog, savedCustom, savedQuota, savedMix] = await Promise.all([
         readToken(),
         readJson<DeckInfo[]>("catalog"),
         readJson<CustomDeck[]>("custom-decks"),
         readJson<CustomQuota>("custom-quota"),
+        readJson<string[]>("mix-selection"),
       ]);
+      if (savedMix) setMixSelectionState(savedMix);
       token.current = savedToken;
       if (savedCatalog?.length) setCatalog(savedCatalog);
       if (savedCustom) setCustomDecks(savedCustom);
@@ -151,7 +163,8 @@ export function ContentProvider({ children }: { children: ReactNode }) {
     })();
   }, [refresh]);
 
-  const getDeckMeta = useCallback(
+  /** Um baralho só (oficial ou próprio) */
+  const metaOf = useCallback(
     (routeId: string): DeckMeta | null => {
       if (isCustomDeckId(routeId)) {
         const d = customDecks.find((x) => x.id === customDeckIdFromRoute(routeId));
@@ -167,7 +180,31 @@ export function ContentProvider({ children }: { children: ReactNode }) {
     [catalog, customDecks]
   );
 
-  const peekCards = useCallback(
+  /** Baralhos da mistura que ainda existem e estão liberados */
+  const mixParts = useMemo(
+    () => mixSelection.map((id) => metaOf(id)).filter((m): m is DeckMeta => !!m && m.unlocked),
+    [mixSelection, metaOf]
+  );
+
+  const getDeckMeta = useCallback(
+    (routeId: string): DeckMeta | null => {
+      if (routeId !== MIX_DECK_ID) return metaOf(routeId);
+      if (mixParts.length < 2) return null;
+      return {
+        id: MIX_DECK_ID,
+        name: "Mistura",
+        description: mixParts.map((m) => m.name).join(", "),
+        color: MIX_COLOR,
+        notice: mixParts.map((m) => m.notice).filter(Boolean).join(" ") || null,
+        isCustom: false,
+        unlocked: true,
+        cardCount: mixParts.reduce((n, m) => n + m.cardCount, 0),
+      };
+    },
+    [metaOf, mixParts]
+  );
+
+  const peekOne = useCallback(
     (routeId: string) => {
       if (isCustomDeckId(routeId)) {
         return customDecks.find((x) => x.id === customDeckIdFromRoute(routeId))?.cards ?? null;
@@ -177,14 +214,42 @@ export function ContentProvider({ children }: { children: ReactNode }) {
     [customDecks]
   );
 
+  /** Junta as cartas da mistura, cada uma marcada com a cor do seu baralho, sem repetir */
+  const combine = useCallback(
+    (lists: { color: string; cards: GameCard[] }[]) => {
+      const seen = new Set<string>();
+      const out: GameCard[] = [];
+      for (const { color, cards } of lists) {
+        for (const c of cards) {
+          if (seen.has(c.id)) continue;
+          seen.add(c.id);
+          out.push({ ...c, deckColor: color });
+        }
+      }
+      return out;
+    },
+    []
+  );
+
+  const peekCards = useCallback(
+    (routeId: string) => {
+      if (routeId !== MIX_DECK_ID) return peekOne(routeId);
+      if (mixParts.length < 2) return null;
+      const lists = mixParts.map((m) => ({ color: m.color, cards: peekOne(m.id) }));
+      if (lists.some((l) => !l.cards)) return null;
+      return combine(lists as { color: string; cards: GameCard[] }[]);
+    },
+    [peekOne, mixParts, combine]
+  );
+
   /**
    * Cartas de um baralho: memória → cache do aparelho (se estiver em dia) →
    * servidor → cache antigo → conteúdo embutido.
    */
-  const loadCards = useCallback(
+  const loadOne = useCallback(
     async (routeId: string): Promise<GameCard[]> => {
       if (isCustomDeckId(routeId)) {
-        const cards = peekCards(routeId);
+        const cards = peekOne(routeId);
         if (cards) return cards;
         throw new ApiError(404, "baralho_nao_encontrado", "Baralho não encontrado.");
       }
@@ -213,7 +278,28 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         throw e instanceof ApiError ? e : new ApiError(0, "offline", "Sem conexão.");
       }
     },
-    [ensureSession, peekCards]
+    [ensureSession, peekOne]
+  );
+
+  /** Na mistura, carrega cada baralho; os que falharem (ex.: sem internet) ficam de fora */
+  const loadCards = useCallback(
+    async (routeId: string): Promise<GameCard[]> => {
+      if (routeId !== MIX_DECK_ID) return loadOne(routeId);
+      if (mixParts.length < 2) throw new ApiError(404, "mistura_vazia", "Escolha pelo menos dois baralhos pra misturar.");
+      const results = await Promise.allSettled(mixParts.map((m) => loadOne(m.id)));
+      const lists = mixParts.flatMap((m, i) => {
+        const r = results[i];
+        return r.status === "fulfilled" ? [{ color: m.color, cards: r.value }] : [];
+      });
+      if (!lists.length) {
+        const first = results.find((r) => r.status === "rejected");
+        throw first && first.status === "rejected" && first.reason instanceof ApiError
+          ? first.reason
+          : new ApiError(0, "offline", "Sem conexão.");
+      }
+      return combine(lists);
+    },
+    [loadOne, mixParts, combine]
   );
 
   // ---- Baralhos próprios (sempre salvos no servidor, que controla os limites) ----
@@ -316,6 +402,8 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       ready,
       refresh,
       getDeckMeta,
+      mixSelection,
+      setMixSelection,
       peekCards,
       loadCards,
       createDeck,
@@ -325,7 +413,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       updateCard,
       deleteCard,
     }),
-    [catalog, customDecks, quota, online, ready, refresh, getDeckMeta, peekCards, loadCards, createDeck, updateDeck, deleteDeck, addCard, updateCard, deleteCard]
+    [catalog, customDecks, quota, online, ready, refresh, getDeckMeta, mixSelection, setMixSelection, peekCards, loadCards, createDeck, updateDeck, deleteDeck, addCard, updateCard, deleteCard]
   );
 
   return <ContentContext.Provider value={value}>{children}</ContentContext.Provider>;

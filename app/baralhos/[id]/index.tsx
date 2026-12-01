@@ -8,7 +8,7 @@ import { ScreenView } from "../../../components/ScreenView";
 import { CardSlider } from "../../../components/CardSlider";
 import { useGame } from "../../../context/GameContext";
 import { useContent, useDeckCards } from "../../../context/ContentContext";
-import { VOTE_DECK_ID } from "../../../lib/types";
+import { MIX_DECK_ID, VOTE_DECK_ID } from "../../../lib/types";
 import { colors, fonts } from "../../../theme";
 
 function SectionTitle({ children }: { children: string }) {
@@ -19,7 +19,9 @@ export default function GameSetup() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const { players, settings, setSettings } = useGame();
-  const { getDeckMeta } = useContent();
+  const { getDeckMeta, mixSelection } = useContent();
+  // A votação já está no monte quando é o próprio baralho ou quando a mistura inclui ele
+  const hasVotes = id === VOTE_DECK_ID || (id === MIX_DECK_ID && mixSelection.includes(VOTE_DECK_ID));
   const deck = getDeckMeta(id);
   const deckCards = useDeckCards(id);
 
@@ -101,7 +103,7 @@ export default function GameSetup() {
           </View>
         </View>
 
-        {id !== VOTE_DECK_ID ? (
+        {!hasVotes ? (
           <View style={{ marginBottom: 28 }}>
             <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
               <View style={{ flex: 1 }}>

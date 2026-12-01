@@ -14,6 +14,7 @@ import { colors, fonts, inkOn } from "../../theme";
 type Slide =
   | { kind: "deck"; key: string; deck: DeckInfo }
   | { kind: "grupo"; key: string; detail: string }
+  | { kind: "mistura"; key: string; colors: string[] }
   | { kind: "em-breve"; key: string; names: string[] };
 
 const POSES: { face: MascotFace; arms: MascotArms; rotate: number }[] = [
@@ -60,7 +61,13 @@ function Action({ label, light }: { label: string; light?: boolean }) {
 function SlideCard({ slide, index, compact }: { slide: Slide; index: number; compact: boolean }) {
   const pose = POSES[index % POSES.length];
   const color =
-    slide.kind === "deck" ? slide.deck.color : slide.kind === "grupo" ? colors.preto : "rgba(17,17,17,0.1)";
+    slide.kind === "deck"
+      ? slide.deck.color
+      : slide.kind === "grupo"
+        ? colors.preto
+        : slide.kind === "mistura"
+          ? colors.branco
+          : "rgba(17,17,17,0.1)";
   const ink = slide.kind === "em-breve" ? colors.preto : inkOn(color);
   const mascotColor =
     slide.kind === "deck" ? colors.branco : slide.kind === "grupo" ? colors.lima : colors.amarelo;
@@ -75,6 +82,11 @@ function SlideCard({ slide, index, compact }: { slide: Slide; index: number; com
     title = d.name;
     text = d.unlocked ? d.description : `${d.description}. ${d.cardCount} cartas.`;
     action = d.unlocked ? "Jogar" : `Desbloquear por ${formatPrice(d.priceCents)}`;
+  } else if (slide.kind === "mistura") {
+    pill = { label: `${slide.colors.length} baralhos`, dark: true };
+    title = "Misturar baralhos";
+    text = "Junte os baralhos que você tem numa partida só.";
+    action = "Escolher baralhos";
   } else if (slide.kind === "grupo") {
     pill = { label: slide.detail };
     title = "Do seu grupo";
@@ -91,7 +103,24 @@ function SlideCard({ slide, index, compact }: { slide: Slide; index: number; com
     <View style={{ flex: 1, borderRadius: 34, backgroundColor: color, padding: 22, overflow: "hidden" }}>
       <Pill {...pill} />
       <View style={{ flex: 1, alignItems: "center", justifyContent: "center", minHeight: 0 }}>
-        <Mascot color={mascotColor} face={pose.face} arms={pose.arms} rotate={pose.rotate} size={compact ? 92 : 132} />
+        {slide.kind === "mistura" ? (
+          // Três cartinhas, nas cores de três baralhos da pessoa
+          <View style={{ flexDirection: "row", alignItems: "flex-end" }}>
+            {slide.colors.slice(0, 3).map((c, i) => (
+              <View key={i} style={{ marginHorizontal: compact ? -10 : -14, zIndex: i === 1 ? 2 : 1, marginBottom: i === 1 ? 12 : 0 }}>
+                <Mascot
+                  color={c}
+                  face={(["pisca", "feliz", "uau"] as MascotFace[])[i]}
+                  arms={i === 1 ? "cima" : "aceno"}
+                  rotate={[-12, 0, 12][i]}
+                  size={compact ? 64 : 88}
+                />
+              </View>
+            ))}
+          </View>
+        ) : (
+          <Mascot color={mascotColor} face={pose.face} arms={pose.arms} rotate={pose.rotate} size={compact ? 92 : 132} />
+        )}
       </View>
       <Text style={{ fontFamily: fonts.display, fontSize: compact ? 30 : 36, lineHeight: compact ? 37 : 44, color: ink }} numberOfLines={2}>
         {title}
@@ -119,8 +148,15 @@ export default function PlayTab() {
   const available = [...published.filter((d) => d.unlocked), ...published.filter((d) => !d.unlocked)];
   const soon = catalog.filter((d) => d.status === "em-breve");
 
+  // Baralhos que dá pra misturar: liberados com cartas, mais os do grupo com cartas
+  const mixable = [
+    ...published.filter((d) => d.unlocked && d.cardCount > 0).map((d) => d.color),
+    ...customDecks.filter((d) => d.cards.length > 0).map((d) => d.color),
+  ];
+
   const slides: Slide[] = [
     ...available.map((deck): Slide => ({ kind: "deck", key: deck.id, deck })),
+    ...(mixable.length >= 2 ? [{ kind: "mistura", key: "mistura", colors: mixable } as Slide] : []),
     {
       kind: "grupo",
       key: "grupo",
@@ -135,6 +171,8 @@ export default function PlayTab() {
     if (s.kind === "deck") {
       if (s.deck.unlocked) router.push({ pathname: "/baralhos/[id]/jogadores", params: { id: s.deck.id } });
       else setBuying(s.deck);
+    } else if (s.kind === "mistura") {
+      router.push("/misturar");
     } else if (s.kind === "grupo") {
       router.navigate("/grupo");
     }
@@ -142,6 +180,7 @@ export default function PlayTab() {
 
   const labelOf = (s: Slide) => {
     if (s.kind === "deck") return `${s.deck.name}. ${s.deck.unlocked ? `${s.deck.cardCount} cartas` : formatPrice(s.deck.priceCents)}`;
+    if (s.kind === "mistura") return `Misturar baralhos. ${s.colors.length} baralhos`;
     if (s.kind === "grupo") return `Do seu grupo. ${s.detail}`;
     return `Em breve: ${s.names.join(", ")}`;
   };

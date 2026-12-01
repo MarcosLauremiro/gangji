@@ -12,7 +12,7 @@ import { VoteCard } from "../../../components/VoteCard";
 import { useContent, useDeckCards } from "../../../context/ContentContext";
 import { Player, useGame } from "../../../context/GameContext";
 import { useCardFeedback } from "../../../hooks/useCardFeedback";
-import { GameCard, isVoteCard, VOTE_DECK_ID, voteShare } from "../../../lib/types";
+import { GameCard, isVoteCard, MIX_DECK_ID, VOTE_DECK_ID, voteShare } from "../../../lib/types";
 import { colors, fonts, inkOn } from "../../../theme";
 
 const CHIP_SLOT = 50;
@@ -129,10 +129,11 @@ export default function GameScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const { players, settings } = useGame();
-  const { getDeckMeta } = useContent();
+  const { getDeckMeta, mixSelection } = useContent();
   const deck = getDeckMeta(id);
   const deckCards = useDeckCards(id);
-  const mixing = settings.mixVotes && id !== VOTE_DECK_ID;
+  const hasVotes = id === VOTE_DECK_ID || (id === MIX_DECK_ID && mixSelection.includes(VOTE_DECK_ID));
+  const mixing = settings.mixVotes && !hasVotes;
   const voteCards = useDeckCards(mixing ? VOTE_DECK_ID : undefined);
   const reduceMotion = useReducedMotion();
   const playFeedback = useCardFeedback(settings.sound);
@@ -141,7 +142,11 @@ export default function GameScreen() {
   const deal = (source: GameCard[], votes: GameCard[]): GameCard[] => {
     const total = Math.max(1, settings.rounds);
     const k = mixing ? Math.min(voteShare(total), votes.length) : 0;
-    return shuffle([...shuffle(source).slice(0, total - k), ...shuffle(votes).slice(0, k)]);
+    // Na mistura, o baralho de votação pode já estar dentro: não repete carta
+    const inSource = new Set(source.map((c) => c.id));
+    const extraVotes = votes.filter((c) => !inSource.has(c.id));
+    const k2 = Math.min(k, extraVotes.length);
+    return shuffle([...shuffle(source).slice(0, total - k2), ...shuffle(extraVotes).slice(0, k2)]);
   };
   const ready = deckCards.status === "ready" && (!mixing || voteCards.status !== "loading");
   const emptyStats = () => Object.fromEntries(players.map((p) => [p.id, { score: 0, done: 0, turns: 0, likely: 0 }]));
@@ -173,7 +178,8 @@ export default function GameScreen() {
 
   if (!deck || players.length < 2 || deckCards.status === "error") return <Redirect href="/" />;
 
-  const background = isVote ? colors.roxo : deck.color;
+  // Na mistura, cada carta vem com a cor do seu baralho
+  const background = isVote ? colors.roxo : (card?.deckColor ?? deck.color);
   const ink = inkOn(background);
 
   if (cards.length === 0) {
@@ -311,7 +317,7 @@ export default function GameScreen() {
                   ref={cardRef}
                   card={card}
                   doses={doses}
-                  accent={deck.color === colors.preto ? colors.roxo : deck.color}
+                  accent={background === colors.preto ? colors.roxo : background}
                   reduceMotion={!!reduceMotion}
                   onFlingStart={handleFlingStart}
                   onDecided={handleDecided}
