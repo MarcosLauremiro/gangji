@@ -1,6 +1,25 @@
 export type Audience = "todos" | "amigos" | "casal" | "quebra-gelo" | "encontro";
 export type Intensity = "leve" | "media" | "quente";
 
+/** Pra quantas pessoas o baralho foi pensado */
+export type PlayersFit = "casal" | "galera" | "ambos";
+
+export function playersFit(audience: Audience | undefined): PlayersFit | null {
+  if (!audience) return null;
+  if (audience === "casal") return "casal";
+  if (audience === "quebra-gelo" || audience === "todos") return "ambos";
+  return "galera";
+}
+
+/** Rótulo curto pra mostrar no baralho: "Pra casal", "Pra galera · 3+", "Casal ou galera" */
+export function audienceLabel(audience: Audience | undefined): string | null {
+  const fit = playersFit(audience);
+  if (fit === "casal") return "Pra casal";
+  if (fit === "galera") return "Pra galera · 3+";
+  if (fit === "ambos") return "Casal ou galera";
+  return null;
+}
+
 /** Baralho oficial, como vem do catálogo do servidor. */
 export interface DeckInfo {
   id: string;

@@ -5,10 +5,10 @@ import { Button } from "../components/Button";
 import { Header } from "../components/Header";
 import { ScreenView } from "../components/ScreenView";
 import { useContent } from "../context/ContentContext";
-import { customRouteId, MIX_DECK_ID } from "../lib/types";
+import { audienceLabel, customRouteId, MIX_DECK_ID } from "../lib/types";
 import { colors, fonts, inkOn } from "../theme";
 
-type Option = { id: string; name: string; color: string; cardCount: number; group: boolean };
+type Option = { id: string; name: string; color: string; cardCount: number; group: boolean; who: string | null };
 
 /** Escolha dos baralhos que entram na mistura. Começa com todos marcados. */
 export default function MixScreen() {
@@ -19,10 +19,10 @@ export default function MixScreen() {
   const options: Option[] = [
     ...catalog
       .filter((d) => d.status === "publicado" && d.unlocked && d.cardCount > 0)
-      .map((d) => ({ id: d.id, name: d.name, color: d.color, cardCount: d.cardCount, group: false })),
+      .map((d) => ({ id: d.id, name: d.name, color: d.color, cardCount: d.cardCount, group: false, who: audienceLabel(d.audience) })),
     ...customDecks
       .filter((d) => d.cards.length > 0)
-      .map((d) => ({ id: customRouteId(d.id), name: d.name, color: d.color, cardCount: d.cards.length, group: true })),
+      .map((d) => ({ id: customRouteId(d.id), name: d.name, color: d.color, cardCount: d.cards.length, group: true, who: null })),
   ];
 
   const remembered = mixSelection.filter((id) => options.some((o) => o.id === id));
@@ -84,7 +84,7 @@ export default function MixScreen() {
                       {o.name}
                     </Text>
                     <Text style={{ fontFamily: fonts.bodyBold, fontSize: 14, lineHeight: 19, color: on ? ink : colors.pretoSuave, opacity: 0.9 }}>
-                      {o.cardCount} cartas{o.group ? " · do grupo" : ""}
+                      {o.cardCount} cartas{o.group ? " · do grupo" : ""}{o.who ? ` · ${o.who}` : ""}
                     </Text>
                   </View>
                   <View

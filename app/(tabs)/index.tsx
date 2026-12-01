@@ -8,7 +8,7 @@ import { PurchaseSheet } from "../../components/PurchaseSheet";
 import { ScreenView } from "../../components/ScreenView";
 import { useContent } from "../../context/ContentContext";
 import { hasApi } from "../../lib/api";
-import { DeckInfo, formatPrice } from "../../lib/types";
+import { audienceLabel, DeckInfo, formatPrice } from "../../lib/types";
 import { colors, fonts, inkOn } from "../../theme";
 
 type Slide =
@@ -73,6 +73,7 @@ function SlideCard({ slide, index, compact }: { slide: Slide; index: number; com
     slide.kind === "deck" ? colors.branco : slide.kind === "grupo" ? colors.lima : colors.amarelo;
 
   let pill: { label: string; dark?: boolean };
+  const who = slide.kind === "deck" ? audienceLabel(slide.deck.audience) : null;
   let title: string;
   let text: string;
   let action: string | null;
@@ -101,7 +102,10 @@ function SlideCard({ slide, index, compact }: { slide: Slide; index: number; com
 
   return (
     <View style={{ flex: 1, borderRadius: 34, backgroundColor: color, padding: 22, overflow: "hidden" }}>
-      <Pill {...pill} />
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
+        <Pill {...pill} />
+        {who ? <Pill label={who} /> : null}
+      </View>
       <View style={{ flex: 1, alignItems: "center", justifyContent: "center", minHeight: 0 }}>
         {slide.kind === "mistura" ? (
           // Três cartinhas, nas cores de três baralhos da pessoa
@@ -179,7 +183,8 @@ export default function PlayTab() {
   };
 
   const labelOf = (s: Slide) => {
-    if (s.kind === "deck") return `${s.deck.name}. ${s.deck.unlocked ? `${s.deck.cardCount} cartas` : formatPrice(s.deck.priceCents)}`;
+    if (s.kind === "deck")
+      return [s.deck.name, s.deck.unlocked ? `${s.deck.cardCount} cartas` : formatPrice(s.deck.priceCents), audienceLabel(s.deck.audience)].filter(Boolean).join(". ");
     if (s.kind === "mistura") return `Misturar baralhos. ${s.colors.length} baralhos`;
     if (s.kind === "grupo") return `Do seu grupo. ${s.detail}`;
     return `Em breve: ${s.names.join(", ")}`;
@@ -224,7 +229,7 @@ export default function PlayTab() {
         onClose={() => setBuying(null)}
         title={buying?.name ?? ""}
         description={buying?.description ?? ""}
-        detail={buying ? `${buying.cardCount} cartas` : undefined}
+        detail={buying ? [`${buying.cardCount} cartas`, audienceLabel(buying.audience)].filter(Boolean).join(" · ") : undefined}
         color={buying?.color ?? colors.vermelho}
         priceCents={buying?.priceCents ?? null}
       />

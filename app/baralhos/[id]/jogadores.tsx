@@ -7,6 +7,7 @@ import { Header } from "../../../components/Header";
 import { ScreenView } from "../../../components/ScreenView";
 import { Player, useGame } from "../../../context/GameContext";
 import { useContent } from "../../../context/ContentContext";
+import { audienceLabel, playersFit } from "../../../lib/types";
 import { CHIP_COLORS, colors, fonts } from "../../../theme";
 
 const MAX_PLAYERS = 10;
@@ -50,6 +51,16 @@ export default function Players() {
 
   const missing = MIN_PLAYERS - players.length;
 
+  // Aviso quando o número de pessoas não combina com o baralho
+  const fit = playersFit(deck?.audience);
+  const fitHint =
+    fit === "casal" && players.length > 2
+      ? "Esse baralho foi pensado pra casal. Com mais gente, algumas cartas podem não fazer sentido."
+      : fit === "galera" && players.length === 2
+        ? "Dá pra jogar a dois, mas esse baralho fica melhor com 3 ou mais pessoas."
+        : null;
+  const who = audienceLabel(deck?.audience);
+
   return (
     <ScreenView background={colors.mesa}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
@@ -60,7 +71,7 @@ export default function Players() {
           contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 24 }}
           ListHeaderComponent={
             <View>
-              <Header title="Quem vai jogar?" subtitle={deck ? `Baralho ${deck.name}` : undefined} backLabel="Baralhos" />
+              <Header title="Quem vai jogar?" subtitle={deck ? `Baralho ${deck.name}${who ? ` · ${who}` : ""}` : undefined} backLabel="Baralhos" />
               <View
                 style={{
                   flexDirection: "row",
@@ -115,6 +126,11 @@ export default function Players() {
               >
                 {error ?? `${players.length} de ${MAX_PLAYERS} jogadores`}
               </Text>
+              {fitHint ? (
+                <View style={{ backgroundColor: colors.branco, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 10, marginBottom: 12 }}>
+                  <Text style={{ fontFamily: fonts.bodyBold, fontSize: 14, lineHeight: 20, color: colors.preto }}>{fitHint}</Text>
+                </View>
+              ) : null}
             </View>
           }
           ListEmptyComponent={

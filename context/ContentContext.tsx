@@ -35,6 +35,8 @@ export interface DeckMeta {
   isCustom: boolean;
   unlocked: boolean;
   cardCount: number;
+  /** Só nos baralhos oficiais */
+  audience?: DeckInfo["audience"];
 }
 
 interface ContentValue {
@@ -174,7 +176,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       }
       const d = catalog.find((x) => x.id === routeId);
       return d
-        ? { id: d.id, name: d.name, description: d.description, color: d.color, notice: d.notice, isCustom: false, unlocked: d.unlocked, cardCount: d.cardCount }
+        ? { id: d.id, name: d.name, description: d.description, color: d.color, notice: d.notice, isCustom: false, unlocked: d.unlocked, cardCount: d.cardCount, audience: d.audience }
         : null;
     },
     [catalog, customDecks]
