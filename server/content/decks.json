@@ -152,5 +152,19 @@
     "status": "em-breve",
     "notice": null,
     "sortOrder": 100
+  },
+  {
+    "id": "desafios-hardcore",
+    "name": "Desafios hardcore",
+    "description": "Só desafio, e dos difíceis",
+    "color": "#3B7BFF",
+    "audience": "amigos",
+    "intensity": "media",
+    "isFree": false,
+    "priceCents": 690,
+    "storeProductId": "vira.baralho.desafios_hardcore",
+    "status": "em-breve",
+    "notice": "Desafios de força e equilíbrio: só faça se estiver bem e tiver espaço. Pode passar quando quiser.",
+    "sortOrder": 85
   }
 ]
