@@ -46,3 +46,14 @@ export async function writeToken(token: string | null) {
     // ignora
   }
 }
+
+/** Apaga tudo o que o app guardou no aparelho (só usado pelo botão de desenvolvimento). */
+export async function clearAll() {
+  try {
+    const keys = (await AsyncStorage.getAllKeys()).filter((k) => k.startsWith(PREFIX));
+    if (keys.length) await AsyncStorage.multiRemove(keys);
+  } catch {
+    // ignora
+  }
+  await writeToken(null);
+}
