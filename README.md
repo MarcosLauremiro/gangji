@@ -20,18 +20,23 @@ app/                  Telas (Expo Router)
     [id]/jogadores.tsx
     [id]/index.tsx    Regras da partida
     [id]/jogo.tsx     Partida e placar
-components/           Botão, carta, ficha, cabeçalho
-context/              Estado da partida (GameContext) e login (AuthContext)
-data/decks.ts         Baralhos e cartas
+  meus-baralhos/       Criar e editar o baralho do grupo
+components/           Botão, carta, ficha, cabeçalho, barra de cartas, compra
+context/              Partida (GameContext) e conteúdo/servidor (ContentContext)
+data/                 Conteúdo embutido (gerado pelo servidor: catálogo + baralhos grátis)
+lib/                  API, armazenamento no aparelho, tipos
 theme/                Cores e fontes do tema "Mesa de bar"
-lib/supabase.ts       Cliente Supabase
+server/               API + banco (Railway). Veja server/README.md
 ```
 
 ## Rodando
 
 ```bash
 npm install
-npx expo start
+cp .env.example .env   # coloque o endereço da API
+npx expo start --go -c
 ```
+
+Sem o `.env`, o app funciona só com os 2 baralhos grátis embutidos.
 
 Depois de instalar dependências nativas novas, gere um development build (`npm run development-builds`).

@@ -1,0 +1,36 @@
+{
+  "name": "vira-server",
+  "version": "1.0.0",
+  "description": "API do Vira!: baralhos, cartas, usuários e baralhos próprios",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "content:sync": "tsx scripts/sync-content.ts",
+    "test": "tsx --test src/**/*.test.ts",
+    "content:bundle": "tsx scripts/build-app-bundle.ts"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "csv-parse": "^7.0.3",
+    "csv-stringify": "^6.9.0",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.13.23",
+    "jose": "^6.2.19",
+    "postgres": "^4.2.0",
+    "tsx": "^4.23.15",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "drizzle-kit": "^0.31.11",
+    "typescript": "~5.9.2"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

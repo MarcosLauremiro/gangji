@@ -10,7 +10,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
-import { Card } from "../data/decks";
+import { GameCard } from "../lib/types";
 import { colors, fonts } from "../theme";
 import { CardFace } from "./PlayingCard";
 
@@ -26,7 +26,7 @@ export type SwipeCardHandle = {
 };
 
 type SwipeCardProps = {
-  card: Card;
+  card: GameCard;
   doses: number | null;
   accent: string;
   reduceMotion: boolean;
@@ -146,7 +146,7 @@ export const SwipeCard = forwardRef<SwipeCardHandle, SwipeCardProps>(function Sw
   return (
     <GestureDetector gesture={pan}>
       <Animated.View style={[{ flex: 1 }, cardStyle]}>
-        <CardFace title={card.name} text={card.desafio} points={card.points} doses={doses} accent={accent} />
+        <CardFace title={card.title} text={card.text} points={card.points} doses={doses} accent={accent} credit={card.credit ?? null} />
         <Animated.View pointerEvents="none" style={[{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }, doneStampStyle]}>
           <Stamp label="Cumpriu" side="left" bg={colors.mesa} ink={colors.tinta} />
         </Animated.View>

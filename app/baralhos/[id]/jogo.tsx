@@ -9,7 +9,8 @@ import { SwipeCard, SwipeCardHandle } from "../../../components/SwipeCard";
 import { useCardFeedback } from "../../../hooks/useCardFeedback";
 import { ScreenView } from "../../../components/ScreenView";
 import { Player, useGame } from "../../../context/GameContext";
-import { Card, decks } from "../../../data/decks";
+import { useContent, useDeckCards } from "../../../context/ContentContext";
+import { GameCard } from "../../../lib/types";
 import { colors, fonts } from "../../../theme";
 
 const FEEDBACK_FORM_URL = "https://tally.so/r/obBZlM";
@@ -109,18 +110,17 @@ export default function GameScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const { players, settings } = useGame();
-  const deck = decks.find((d) => d.id === id);
+  const { getDeckMeta } = useContent();
+  const deck = getDeckMeta(id);
+  const deckCards = useDeckCards(id);
   const reduceMotion = useReducedMotion();
   const playFeedback = useCardFeedback(settings.sound);
 
-  const dealCards = (): Card[] => {
-    if (!deck) return [];
-    const shuffled = shuffle(deck.cards);
-    return shuffled.slice(0, Math.max(1, settings.rounds));
-  };
+  const dealFrom = (source: GameCard[]): GameCard[] => shuffle(source).slice(0, Math.max(1, settings.rounds));
+  const dealCards = () => dealFrom(deckCards.cards);
   const emptyStats = () => Object.fromEntries(players.map((p) => [p.id, { score: 0, done: 0, turns: 0 }]));
 
-  const [cards, setCards] = useState<Card[]>(dealCards);
+  const [cards, setCards] = useState<GameCard[]>(dealCards);
   const [index, setIndex] = useState(0);
   const [stats, setStats] = useState<Record<string, PlayerStats>>(emptyStats);
   const [gameOver, setGameOver] = useState(false);
@@ -132,13 +132,27 @@ export default function GameScreen() {
   const turnIndex = players.length ? index % players.length : 0;
   const player = players[turnIndex];
   const card = cards[index];
-  const doses = settings.withDrinks && card ? card.dose : null;
+  const doses = settings.withDrinks && card ? card.doses : null;
+
+  // Se as cartas chegaram depois da tela abrir, distribui agora
+  if (deckCards.status === "ready" && cards.length === 0 && deckCards.cards.length > 0) {
+    setCards(dealFrom(deckCards.cards));
+  }
 
   useEffect(() => {
     chipsRef.current?.scrollTo({ x: Math.max(0, (turnIndex - 3) * CHIP_SLOT), animated: !reduceMotion });
   }, [turnIndex, reduceMotion]);
 
-  if (!deck || players.length < 2) return <Redirect href="/baralhos" />;
+  if (!deck || players.length < 2 || deckCards.status === "error") return <Redirect href="/baralhos" />;
+  if (cards.length === 0) {
+    return (
+      <ScreenView background={colors.feltro} statusBar="light">
+        <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
+          <Text style={{ fontFamily: fonts.slab, fontSize: 22, color: colors.louca }}>Embaralhando…</Text>
+        </View>
+      </ScreenView>
+    );
+  }
 
   const handleFlingStart = () => {
     setFlying(true);

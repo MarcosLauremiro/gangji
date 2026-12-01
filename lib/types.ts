@@ -1,0 +1,62 @@
+export type Audience = "todos" | "amigos" | "casal" | "quebra-gelo" | "encontro";
+export type Intensity = "leve" | "media" | "quente";
+
+/** Baralho oficial, como vem do catálogo do servidor. */
+export interface DeckInfo {
+  id: string;
+  name: string;
+  description: string;
+  color: string;
+  audience: Audience;
+  intensity: Intensity;
+  status: "rascunho" | "em-breve" | "publicado";
+  notice: string | null;
+  isFree: boolean;
+  priceCents: number | null;
+  storeProductId: string | null;
+  cardCount: number;
+  /** A pessoa pode jogar (grátis ou comprado) */
+  unlocked: boolean;
+  updatedAt: string;
+}
+
+/** Carta pronta pra jogar (oficial ou do baralho próprio). */
+export interface GameCard {
+  id: string;
+  title: string;
+  text: string;
+  points: number;
+  /** Doses no modo com bebida; null = sem versão com bebida */
+  doses: number | null;
+  kind?: "desafio" | "pergunta" | "votacao";
+  credit?: string | null;
+}
+
+/** Baralho criado pela pessoa. */
+export interface CustomDeck {
+  id: string;
+  name: string;
+  color: string;
+  updatedAt: string;
+  cards: GameCard[];
+}
+
+export interface CustomQuota {
+  allowed: number;
+  used: number;
+  maxCardsPerDeck: number;
+}
+
+/** Baralhos próprios aparecem nas rotas como "p-<id>" */
+export const CUSTOM_PREFIX = "p-";
+export const isCustomDeckId = (id: string) => id.startsWith(CUSTOM_PREFIX);
+export const customRouteId = (deckId: string) => `${CUSTOM_PREFIX}${deckId}`;
+export const customDeckIdFromRoute = (id: string) => id.slice(CUSTOM_PREFIX.length);
+
+/** Limites do plano grátis (o servidor é quem manda; isto é só pra mostrar) */
+export const MAX_CUSTOM_CARDS = 25;
+/** Preço de referência do baralho extra, em centavos (o real virá da loja) */
+export const EXTRA_DECK_PRICE_CENTS = 490;
+
+export const formatPrice = (cents: number | null) =>
+  cents === null ? "" : (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });

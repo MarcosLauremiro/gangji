@@ -10,6 +10,8 @@ type FaceProps = {
   /** Doses da carta; null quando a partida é sem bebida */
   doses: number | null;
   accent: string;
+  /** Crédito de carta sugerida pela comunidade, ex.: "@fulano" */
+  credit?: string | null;
   style?: StyleProp<ViewStyle>;
 };
 
@@ -31,7 +33,7 @@ function CornerIndex({ value, unit, accent, flipped }: { value: number; unit: st
 }
 
 /** Frente da carta: o desafio, com pontos e doses nos cantos como num baralho. */
-export function CardFace({ title, text, points, doses, accent, style }: FaceProps) {
+export function CardFace({ title, text, points, doses, accent, credit, style }: FaceProps) {
   return (
     <View
       style={[
@@ -64,6 +66,9 @@ export function CardFace({ title, text, points, doses, accent, style }: FaceProp
         {title}
       </Text>
       <Text style={{ fontFamily: fonts.bodyBold, fontSize: 22, lineHeight: 31, color: colors.tinta }}>{text}</Text>
+      {credit ? (
+        <Text style={{ fontFamily: fonts.body, fontSize: 14, color: colors.tintaSuave, marginTop: 14 }}>Carta da comunidade: {credit}</Text>
+      ) : null}
     </View>
   );
 }

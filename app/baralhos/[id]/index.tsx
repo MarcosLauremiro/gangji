@@ -7,7 +7,7 @@ import { Header } from "../../../components/Header";
 import { ScreenView } from "../../../components/ScreenView";
 import { CardSlider } from "../../../components/CardSlider";
 import { useGame } from "../../../context/GameContext";
-import { decks } from "../../../data/decks";
+import { useContent, useDeckCards } from "../../../context/ContentContext";
 import { colors, fonts } from "../../../theme";
 
 function SectionTitle({ children }: { children: string }) {
@@ -18,18 +18,20 @@ export default function GameSetup() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const { players, settings, setSettings } = useGame();
-  const deck = decks.find((d) => d.id === id);
+  const { getDeckMeta } = useContent();
+  const deck = getDeckMeta(id);
+  const deckCards = useDeckCards(id);
 
   // Mínimo: duas cartas por jogador. Máximo: o baralho todo.
-  const total = deck?.cards.length ?? 0;
+  const total = deckCards.cards.length;
   const minCards = Math.min(total, Math.max(1, players.length * 2));
   const maxCards = total;
   const cards = Math.min(maxCards, Math.max(minCards, settings.rounds));
 
   // Mantém a configuração dentro do intervalo quando muda o baralho ou o número de jogadores
   useEffect(() => {
-    if (deck && cards !== settings.rounds) setSettings({ ...settings, rounds: cards });
-  }, [deck, cards, settings, setSettings]);
+    if (deckCards.status === "ready" && total > 0 && cards !== settings.rounds) setSettings({ ...settings, rounds: cards });
+  }, [deckCards.status, total, cards, settings, setSettings]);
 
   if (!deck) return <Redirect href="/baralhos" />;
 
@@ -44,22 +46,38 @@ export default function GameSetup() {
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" }}>
             <SectionTitle>Quantas cartas</SectionTitle>
             <Text style={{ fontFamily: fonts.slab, fontSize: 30, color: colors.tinta }}>
-              {cards}
+              {deckCards.status === "ready" ? cards : "–"}
               <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15 }}> cartas</Text>
             </Text>
           </View>
-          {minCards < maxCards ? (
-            <CardSlider
-              min={minCards}
-              max={maxCards}
-              value={cards}
-              onChange={(v) => setSettings({ ...settings, rounds: v })}
-              accent={deck.color}
-            />
-          ) : null}
-          <Text style={{ fontFamily: fonts.body, fontSize: 15, lineHeight: 21, color: colors.tinta, marginTop: 6 }}>
-            {perPlayer === 1 ? "1 carta pra cada jogador." : `${perPlayer} cartas pra cada jogador.`}
-          </Text>
+          {deckCards.status === "loading" ? (
+            <Text style={{ fontFamily: fonts.body, fontSize: 15, color: colors.tinta }}>Embaralhando as cartas…</Text>
+          ) : deckCards.status === "error" ? (
+            <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, lineHeight: 21, color: colors.lata }}>
+              {deckCards.error?.offline
+                ? "Sem conexão, e as cartas desse baralho ainda não estão no celular. Conecte-se uma vez pra baixar."
+                : (deckCards.error?.message ?? "Não deu pra abrir esse baralho.")}
+            </Text>
+          ) : total === 0 ? (
+            <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, lineHeight: 21, color: colors.lata }}>
+              Esse baralho ainda não tem cartas. Volte e escreva algumas.
+            </Text>
+          ) : (
+            <>
+              {minCards < maxCards ? (
+                <CardSlider
+                  min={minCards}
+                  max={maxCards}
+                  value={cards}
+                  onChange={(v) => setSettings({ ...settings, rounds: v })}
+                  accent={deck.color}
+                />
+              ) : null}
+              <Text style={{ fontFamily: fonts.body, fontSize: 15, lineHeight: 21, color: colors.tinta, marginTop: 6 }}>
+                {perPlayer === 1 ? "1 carta pra cada jogador." : `${perPlayer} cartas pra cada jogador.`}
+              </Text>
+            </>
+          )}
         </View>
 
         <View style={{ marginBottom: 28 }}>
@@ -149,7 +167,7 @@ export default function GameSetup() {
           label="Embaralhar e começar"
           size="lg"
           onPress={() => router.push({ pathname: "/baralhos/[id]/jogo", params: { id } })}
-          disabled={players.length < 2}
+          disabled={players.length < 2 || deckCards.status !== "ready" || total === 0}
           testID="comecar"
         />
       </ScrollView>

@@ -6,7 +6,7 @@ import { Chip } from "../../../components/Chip";
 import { Header } from "../../../components/Header";
 import { ScreenView } from "../../../components/ScreenView";
 import { Player, useGame } from "../../../context/GameContext";
-import { decks } from "../../../data/decks";
+import { useContent } from "../../../context/ContentContext";
 import { CHIP_COLORS, colors, fonts } from "../../../theme";
 
 const MAX_PLAYERS = 10;
@@ -15,7 +15,8 @@ const MIN_PLAYERS = 2;
 export default function Players() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
-  const deck = decks.find((d) => d.id === id);
+  const { getDeckMeta } = useContent();
+  const deck = getDeckMeta(id);
   const { players, setPlayers } = useGame();
 
   const [name, setName] = useState("");
