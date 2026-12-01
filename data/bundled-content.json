@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-01T20:20:34.369Z",
+ "generatedAt": "2026-12-01T20:26:49.166Z",
  "decks": [
   {
    "id": "basico",
@@ -15,7 +15,7 @@
    "storeProductId": null,
    "cardCount": 30,
    "unlocked": true,
-   "updatedAt": "2026-12-01T20:20:34.369Z"
+   "updatedAt": "2026-12-01T20:26:49.166Z"
   },
   {
    "id": "esquentando",
@@ -31,7 +31,7 @@
    "storeProductId": "vira.baralho.esquentando",
    "cardCount": 63,
    "unlocked": false,
-   "updatedAt": "2026-12-01T20:20:34.369Z"
+   "updatedAt": "2026-12-01T20:26:49.166Z"
   },
   {
    "id": "quem-e-mais-provavel",
@@ -47,7 +47,7 @@
    "storeProductId": null,
    "cardCount": 40,
    "unlocked": true,
-   "updatedAt": "2026-12-01T20:20:34.369Z"
+   "updatedAt": "2026-12-01T20:26:49.166Z"
   },
   {
    "id": "na-mesa-do-bar",
@@ -63,7 +63,7 @@
    "storeProductId": "vira.baralho.na_mesa_do_bar",
    "cardCount": 42,
    "unlocked": false,
-   "updatedAt": "2026-12-01T20:20:34.369Z"
+   "updatedAt": "2026-12-01T20:26:49.166Z"
   },
   {
    "id": "nao-julgamos",
@@ -79,7 +79,7 @@
    "storeProductId": null,
    "cardCount": 25,
    "unlocked": true,
-   "updatedAt": "2026-12-01T20:20:34.369Z"
+   "updatedAt": "2026-12-01T20:26:49.166Z"
   },
   {
    "id": "relacionamento-aberto",
@@ -95,7 +95,7 @@
    "storeProductId": "vira.baralho.relacionamento_aberto",
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-01T20:20:34.369Z"
+   "updatedAt": "2026-12-01T20:26:49.166Z"
   },
   {
    "id": "se-conhecendo",
@@ -109,9 +109,9 @@
    "isFree": false,
    "priceCents": 690,
    "storeProductId": "vira.baralho.se_conhecendo",
-   "cardCount": 0,
+   "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-01T20:20:34.369Z"
+   "updatedAt": "2026-12-01T20:26:49.166Z"
   },
   {
    "id": "amizade-colorida",
@@ -127,7 +127,7 @@
    "storeProductId": "vira.baralho.amizade_colorida",
    "cardCount": 0,
    "unlocked": false,
-   "updatedAt": "2026-12-01T20:20:34.369Z"
+   "updatedAt": "2026-12-01T20:26:49.166Z"
   },
   {
    "id": "vai-pegar-fogo",
@@ -143,7 +143,7 @@
    "storeProductId": "vira.baralho.vai_pegar_fogo",
    "cardCount": 0,
    "unlocked": false,
-   "updatedAt": "2026-12-01T20:20:34.369Z"
+   "updatedAt": "2026-12-01T20:26:49.166Z"
   },
   {
    "id": "voce-nao-vai-aguentar",
@@ -159,7 +159,7 @@
    "storeProductId": "vira.baralho.voce_nao_vai_aguentar",
    "cardCount": 0,
    "unlocked": false,
-   "updatedAt": "2026-12-01T20:20:34.369Z"
+   "updatedAt": "2026-12-01T20:26:49.166Z"
   },
   {
    "id": "sem-filtro",
@@ -175,7 +175,7 @@
    "storeProductId": "vira.baralho.sem_filtro",
    "cardCount": 0,
    "unlocked": false,
-   "updatedAt": "2026-12-01T20:20:34.369Z"
+   "updatedAt": "2026-12-01T20:26:49.166Z"
   }
  ],
  "cards": {
