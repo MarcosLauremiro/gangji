@@ -40,3 +40,6 @@ app-example
 
 # endereço da API (local)
 .env
+
+# Pastas nativas geradas pelo Expo (prebuild). O EAS gera de novo a partir do app.json
+/android
