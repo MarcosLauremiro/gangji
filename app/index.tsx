@@ -8,7 +8,6 @@ import Animated, {
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
-  withDelay,
   withRepeat,
   withSequence,
   withTiming,
@@ -21,67 +20,35 @@ import { colors, fonts } from "../theme";
 
 const IDEA_FORM_URL = "https://tally.so/r/lbAQ1v";
 
-const JUMP_HEIGHT = 26;
-const REST_MS = 1300;
-const UP_MS = 260;
-const DOWN_MS = 280;
-const SQUASH_MS = 90;
-const SETTLE_MS = 170;
+const PULSE_SCALE = 1.06;
+const PULSE_MS = 700;
 
-/**
- * O "Vira!" pulando: sobe, cai, amassa um pouquinho ao tocar a mesa e descansa.
- * A sombra embaixo encolhe quando ele está no alto.
- */
-function BouncingWordmark() {
+/** O "Vira!" pulsando devagar, como quem chama pra jogar. */
+function PulsingWordmark() {
   const reduceMotion = useReducedMotion();
-  const lift = useSharedValue(0); // 0 = na mesa, 1 = no alto
-  const squash = useSharedValue(0); // 0 = normal, 1 = amassado
+  const pulse = useSharedValue(0); // 0 = tamanho normal, 1 = maior
 
   useEffect(() => {
     if (reduceMotion) return;
-    lift.set(
+    pulse.set(
       withRepeat(
         withSequence(
-          withDelay(REST_MS, withTiming(1, { duration: UP_MS, easing: Easing.out(Easing.quad) })),
-          withTiming(0, { duration: DOWN_MS, easing: Easing.in(Easing.quad) }),
-          withTiming(0, { duration: SQUASH_MS + SETTLE_MS })
+          withTiming(1, { duration: PULSE_MS, easing: Easing.inOut(Easing.sin) }),
+          withTiming(0, { duration: PULSE_MS, easing: Easing.inOut(Easing.sin) })
         ),
         -1
       )
     );
-    squash.set(
-      withRepeat(
-        withSequence(
-          withDelay(REST_MS + UP_MS + DOWN_MS, withTiming(1, { duration: SQUASH_MS, easing: Easing.out(Easing.quad) })),
-          withTiming(0, { duration: SETTLE_MS, easing: Easing.out(Easing.back(2)) })
-        ),
-        -1
-      )
-    );
-  }, [lift, squash, reduceMotion]);
+  }, [pulse, reduceMotion]);
 
   const markStyle = useAnimatedStyle(() => ({
-    transformOrigin: "bottom",
-    transform: [
-      { translateY: -lift.get() * JUMP_HEIGHT },
-      { scaleY: interpolate(squash.get(), [0, 1], [1, 0.88]) },
-      { scaleX: interpolate(squash.get(), [0, 1], [1, 1.07]) },
-    ],
-  }));
-  const shadowStyle = useAnimatedStyle(() => ({
-    opacity: interpolate(lift.get(), [0, 1], [0.18, 0.07]),
-    transform: [{ scaleX: interpolate(lift.get(), [0, 1], [1, 0.7]) }],
+    transform: [{ scale: interpolate(pulse.get(), [0, 1], [1, PULSE_SCALE]) }],
   }));
 
   return (
-    <View style={{ alignItems: "center", paddingTop: JUMP_HEIGHT }} accessible accessibilityRole="header" accessibilityLabel="Vira!">
-      <Animated.View style={markStyle}>
-        <Image source={require("./assets/images/vira/wordmark.png")} style={{ width: 300, height: 120 }} resizeMode="contain" />
-      </Animated.View>
-      <Animated.View
-        style={[{ width: 220, height: 14, borderRadius: 7, backgroundColor: colors.tinta, marginTop: 2 }, shadowStyle]}
-      />
-    </View>
+    <Animated.View style={markStyle} accessible accessibilityRole="header" accessibilityLabel="Vira!">
+      <Image source={require("./assets/images/vira/wordmark.png")} style={{ width: 300, height: 130 }} resizeMode="contain" />
+    </Animated.View>
   );
 }
 
@@ -151,7 +118,7 @@ export default function Home() {
     <ScreenView background={colors.mesa}>
       <View style={{ flex: 1, paddingHorizontal: 24 }}>
         <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-          <BouncingWordmark />
+          <PulsingWordmark />
           <Text
             style={{
               fontFamily: fonts.bodyBold,

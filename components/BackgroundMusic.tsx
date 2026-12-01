@@ -5,7 +5,7 @@ import { useGame } from "../context/GameContext";
 
 const MUSIC = require("../app/assets/sounds/musica.mp3");
 /** Bem baixinha: é clima, não trilha principal */
-const MUSIC_VOLUME = 0.12;
+const MUSIC_VOLUME = 0.05;
 
 /**
  * Música de fundo em loop. Começa depois da confirmação de 18+,
