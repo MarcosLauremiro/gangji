@@ -68,7 +68,7 @@ export function CardFace({ title, text, points, doses, accent, style }: FaceProp
   );
 }
 
-/** Verso da carta, na cor do baralho, com moldura e o "G" do Gangji. */
+/** Verso da carta, na cor do baralho, com moldura e o "V" do Vira!. */
 export function CardBack({ color, style, small }: { color: string; style?: StyleProp<ViewStyle>; small?: boolean }) {
   const inset = small ? 7 : 12;
   return (
@@ -112,7 +112,7 @@ export function CardBack({ color, style, small }: { color: string; style?: Style
             }}
           />
         ))}
-        <Text style={{ fontFamily: fonts.slab, fontSize: small ? 30 : 72, color: colors.louca }}>G</Text>
+        <Text style={{ fontFamily: fonts.slab, fontSize: small ? 30 : 72, color: colors.louca }}>V</Text>
       </View>
     </View>
   );

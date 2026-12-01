@@ -190,7 +190,7 @@ export const decks: Deck[] = [
             {
                 id: "1-24",
                 name: "O mídia",
-                desafio: "Tirar uma foto com os jogadores e postar marcando o @gangji",
+                desafio: "Tirar uma foto com os jogadores e postar no story com a legenda \"Vira!\"",
                 dose: 3,
                 points: 5
             },

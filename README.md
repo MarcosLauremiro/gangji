@@ -1,4 +1,4 @@
-# Gangji
+# Vira!
 
 Jogo de desafios, doses e verdades pra roda de amigos (18+). Feito com Expo e React Native.
 

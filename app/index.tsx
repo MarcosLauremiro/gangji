@@ -52,12 +52,12 @@ function AgeGate({ onConfirm }: { onConfirm: () => void }) {
       <Text style={{ fontFamily: fonts.slab, fontSize: 24, color: colors.tinta }}>Só para maiores de 18</Text>
       {isMinor ? (
         <Text style={{ fontFamily: fonts.body, fontSize: 16, lineHeight: 23, color: colors.tintaSuave }}>
-          O Gangji tem desafios com bebida e conteúdo adulto, então ele fica fechado até você fazer 18.
+          O Vira! tem desafios com bebida e conteúdo adulto, então ele fica fechado até você fazer 18.
         </Text>
       ) : (
         <>
           <Text style={{ fontFamily: fonts.body, fontSize: 16, lineHeight: 23, color: colors.tintaSuave }}>
-            O Gangji tem desafios com bebida alcoólica e conteúdo adulto. Beba com moderação e nunca dirija depois.
+            O Vira! tem desafios com bebida alcoólica e conteúdo adulto. Beba com moderação e nunca dirija depois.
           </Text>
           <Button label="Tenho 18 anos ou mais" onPress={onConfirm} testID="confirmar-idade" />
           <Button label="Sou menor de idade" variant="contorno" onPress={() => setMinor(true)} />
@@ -77,10 +77,10 @@ export default function Home() {
       <View style={{ flex: 1, paddingHorizontal: 24 }}>
         <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
           <Image
-            source={require("./assets/images/gangji.png")}
-            style={{ width: 300, height: 220 }}
+            source={require("./assets/images/vira/wordmark.png")}
+            style={{ width: 300, height: 150 }}
             resizeMode="contain"
-            accessibilityLabel="Gangji"
+            accessibilityLabel="Vira!"
           />
           <Text
             style={{
