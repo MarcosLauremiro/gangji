@@ -72,7 +72,7 @@ function Ranking({
   return (
     <ScreenView background={colors.rosa}>
       <ScrollView contentContainerStyle={{ paddingHorizontal: 22, paddingTop: 28, paddingBottom: 20, flexGrow: 1 }}>
-        <Text style={{ fontFamily: fonts.display, fontSize: 40, lineHeight: 46, color: colors.preto }} accessibilityRole="header">
+        <Text style={{ fontFamily: fonts.display, fontSize: 40, lineHeight: 48, color: colors.preto }} accessibilityRole="header">
           Fim de jogo
         </Text>
         <Text style={{ fontFamily: fonts.bodyBold, fontSize: 17, color: colors.preto, marginBottom: 6 }}>{headline}</Text>

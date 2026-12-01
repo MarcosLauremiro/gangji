@@ -26,7 +26,7 @@ function CornerIndex({ value, unit, accent, flipped }: { value: number; unit: st
           : { top: 14, left: 16 }),
       }}
     >
-      <Text style={{ fontFamily: fonts.display, fontSize: 34, lineHeight: 38, color: accent }}>{value}</Text>
+      <Text style={{ fontFamily: fonts.display, fontSize: 34, lineHeight: 41, color: accent }}>{value}</Text>
       <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 12, color: accent, marginTop: -2 }}>{unit}</Text>
     </View>
   );

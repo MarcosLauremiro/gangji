@@ -1,4 +1,3 @@
-import { Baloo2_800ExtraBold } from "@expo-google-fonts/baloo-2";
 import {
   Figtree_500Medium,
   Figtree_700Bold,
@@ -17,7 +16,8 @@ SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
-    Baloo2_800ExtraBold,
+    // Baloo 2 com métricas verticais ajustadas (acentos não cortam no iPhone)
+    ViraDisplay: require("./assets/fonts/ViraDisplay-ExtraBold.ttf"),
     Figtree_500Medium,
     Figtree_700Bold,
     Figtree_800ExtraBold,

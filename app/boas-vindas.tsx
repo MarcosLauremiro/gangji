@@ -81,7 +81,7 @@ export default function Welcome() {
               <Mascot color={colors.roxo} face="topa" arms="aceno" size={80} rotate={12} />
             </View>
             <Dots step={0} />
-            <Text style={{ fontFamily: fonts.display, fontSize: 42, lineHeight: 46, color: colors.preto, textAlign: "center" }}>
+            <Text style={{ fontFamily: fonts.display, fontSize: 42, lineHeight: 50, color: colors.preto, textAlign: "center" }}>
               Vira a carta,{"\n"}vira a noite
             </Text>
             <Text style={{ fontFamily: fonts.body, fontSize: 17, lineHeight: 24, color: colors.preto, textAlign: "center", marginTop: 10, marginBottom: 24 }}>
@@ -102,7 +102,7 @@ export default function Welcome() {
               </View>
             </View>
             <Dots step={1} />
-            <Text style={{ fontFamily: fonts.display, fontSize: 42, lineHeight: 46, color: colors.preto, textAlign: "center" }}>
+            <Text style={{ fontFamily: fonts.display, fontSize: 42, lineHeight: 50, color: colors.preto, textAlign: "center" }}>
               A roda decide
             </Text>
             <Text style={{ fontFamily: fonts.body, fontSize: 17, lineHeight: 24, color: colors.preto, textAlign: "center", marginTop: 10, marginBottom: 24 }}>
@@ -118,7 +118,7 @@ export default function Welcome() {
               <Mascot color={colors.amarelo} face="uau" arms="cima" size={110} rotate={-4} />
             </View>
             <Dots step={2} light />
-            <Text style={{ fontFamily: fonts.display, fontSize: 40, lineHeight: 44, color: colors.branco, textAlign: "center" }}>
+            <Text style={{ fontFamily: fonts.display, fontSize: 40, lineHeight: 48, color: colors.branco, textAlign: "center" }}>
               Só pra maiores{"\n"}de 18 anos
             </Text>
             <Text style={{ fontFamily: fonts.body, fontSize: 17, lineHeight: 24, color: colors.branco, textAlign: "center", marginTop: 10, marginBottom: 24 }}>

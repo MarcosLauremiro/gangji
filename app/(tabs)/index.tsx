@@ -31,7 +31,7 @@ export default function PlayTab() {
     <ScreenView background={colors.amarelo}>
       <ScrollView contentContainerStyle={{ paddingHorizontal: 22, paddingTop: 10, paddingBottom: TAB_BAR_SPACE + 10 }}>
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-          <Text style={{ fontFamily: fonts.display, fontSize: 44, lineHeight: 52, color: colors.preto }} accessibilityRole="header">
+          <Text style={{ fontFamily: fonts.display, fontSize: 44, lineHeight: 53, color: colors.preto }} accessibilityRole="header">
             Vira!
           </Text>
           <Mascot color={colors.rosa} face="pisca" size={36} rotate={10} />

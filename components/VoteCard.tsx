@@ -55,7 +55,7 @@ export function VoteCard({ card, players, withDrinks, onChosen }: VoteCardProps)
           <Mascot color={colors.amarelo} face="uau" arms="cima" size={46} rotate={14} />
         </View>
         <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 15, color: colors.roxo }}>Quem é mais provável de…</Text>
-        <Text style={{ fontFamily: fonts.display, fontSize: 30, lineHeight: 34, color: colors.preto, marginTop: 6 }}>{card.text}</Text>
+        <Text style={{ fontFamily: fonts.display, fontSize: 30, lineHeight: 36, color: colors.preto, marginTop: 6 }}>{card.text}</Text>
       </View>
 
       <Text style={{ fontFamily: fonts.bodyBold, fontSize: 16, lineHeight: 22, color: colors.branco, marginTop: 18, marginBottom: 12 }}>

@@ -37,7 +37,7 @@ export function DeckTile({ title, detail, color, tag, faded, dashed, onPress, te
         transform: [{ scale: pressed ? 0.97 : 1 }],
       })}
     >
-      <Text style={{ fontFamily: fonts.display, fontSize: 21, lineHeight: 24, color: ink }}>{title}</Text>
+      <Text style={{ fontFamily: fonts.display, fontSize: 21, lineHeight: 26, color: ink }}>{title}</Text>
       <View style={{ flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between", gap: 6, marginTop: 10 }}>
         <Text style={{ fontFamily: fonts.bodyBold, fontSize: 13, color: ink, opacity: 0.9, flexShrink: 1 }}>{detail}</Text>
         {tag ? (

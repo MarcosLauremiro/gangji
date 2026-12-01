@@ -59,7 +59,7 @@ export default function SettingsTab() {
     <ScreenView background={colors.amarelo}>
       <ScrollView contentContainerStyle={{ paddingHorizontal: 22, paddingTop: 10, paddingBottom: TAB_BAR_SPACE + 10, gap: 12 }}>
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
-          <Text style={{ fontFamily: fonts.display, fontSize: 36, lineHeight: 42, color: colors.preto }} accessibilityRole="header">
+          <Text style={{ fontFamily: fonts.display, fontSize: 36, lineHeight: 44, color: colors.preto }} accessibilityRole="header">
             Ajustes
           </Text>
           <Mascot color={colors.lima} face="uau" arms="cima" size={40} rotate={-6} />

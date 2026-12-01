@@ -22,7 +22,7 @@ export default function GroupTab() {
       <ScrollView contentContainerStyle={{ paddingHorizontal: 22, paddingTop: 10, paddingBottom: TAB_BAR_SPACE + 10 }}>
         <View style={{ flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between" }}>
           <View style={{ flex: 1 }}>
-            <Text style={{ fontFamily: fonts.display, fontSize: 36, lineHeight: 42, color: colors.preto }} accessibilityRole="header">
+            <Text style={{ fontFamily: fonts.display, fontSize: 36, lineHeight: 44, color: colors.preto }} accessibilityRole="header">
               Do seu grupo
             </Text>
             <Text style={{ fontFamily: fonts.body, fontSize: 16, lineHeight: 22, color: colors.preto, marginTop: 2 }}>

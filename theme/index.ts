@@ -31,8 +31,12 @@ export const colors = {
 } as const;
 
 export const fonts = {
-  /** Títulos: Baloo 2 ExtraBold, arredondada e gorda */
-  display: "Baloo2_800ExtraBold",
+  /**
+   * Títulos: Baloo 2 ExtraBold com as métricas verticais ajustadas (app/assets/fonts).
+   * A original declara 1,6× de altura e o iPhone cortava acentos e o topo das letras.
+   * Use lineHeight de pelo menos 1,15× o fontSize.
+   */
+  display: "ViraDisplay",
   body: "Figtree_500Medium",
   bodyBold: "Figtree_700Bold",
   bodyBlack: "Figtree_800ExtraBold",
