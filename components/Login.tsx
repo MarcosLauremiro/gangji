@@ -1,7 +1,7 @@
 import { Text, Pressable, StyleSheet } from "react-native"
 import * as WebBrowser from "expo-web-browser"
 import * as Linking from "expo-linking"
-import { supabase } from "../../lib/supabase"
+import { supabase } from "../lib/supabase"
 
 WebBrowser.maybeCompleteAuthSession()
 

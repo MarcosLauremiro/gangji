@@ -1,19 +1,37 @@
-# Challenge Game App
+# Gangji
 
-Challenge Game is a fun and interactive app where users can participate in different challenges, complete tasks, and track their progress.
+Jogo de desafios, doses e verdades pra roda de amigos (18+). Feito com Expo e React Native.
 
-The main goal of the app is to motivate users to step out of their comfort zone, improve their skills, and compete with friends or themselves. Each challenge has clear rules and objectives, making the experience simple and engaging.
+## Como funciona
 
-# Users can:
+1. Escolha um baralho.
+2. Adicione de 2 a 10 jogadores. A ordem da lista é a ordem das jogadas.
+3. Defina quantas cartas (10, 20 ou o baralho todo) e se a partida é com bebida.
+4. Na sua vez, cumpra o desafio da carta e ganhe os pontos. Se passar, fica sem pontos e, no modo com bebida, bebe as doses da carta.
+5. No fim, o placar mostra quem levou a noite.
 
-- Join different challenges
+## Estrutura
 
-- Complete tasks and earn points
+```
+app/                  Telas (Expo Router)
+  index.tsx           Início e confirmação de 18+
+  baralhos/
+    index.tsx         Escolha do baralho
+    [id]/jogadores.tsx
+    [id]/index.tsx    Regras da partida
+    [id]/jogo.tsx     Partida e placar
+components/           Botão, carta, ficha, cabeçalho
+context/              Estado da partida (GameContext) e login (AuthContext)
+data/decks.ts         Baralhos e cartas
+theme/                Cores e fontes do tema "Mesa de bar"
+lib/supabase.ts       Cliente Supabase
+```
 
-- Track their progress
+## Rodando
 
-- Compare results with others
+```bash
+npm install
+npx expo start
+```
 
-The app was built to be easy to use, fast, and motivating. It focuses on creating a dynamic and competitive environment while keeping the experience enjoyable.
-
-If you want, I can also create a more professional, more technical, or more persuasive version for investors.
+Depois de instalar dependências nativas novas, gere um development build (`npm run development-builds`).

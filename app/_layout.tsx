@@ -1,11 +1,36 @@
+import { AlfaSlabOne_400Regular } from "@expo-google-fonts/alfa-slab-one";
+import {
+  Figtree_500Medium,
+  Figtree_700Bold,
+  Figtree_800ExtraBold,
+} from "@expo-google-fonts/figtree";
+import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
-import "../global.css"
-import { AuthProvider } from "./context/AuthContext";
+import * as SplashScreen from "expo-splash-screen";
+import { useEffect } from "react";
+import { GameProvider } from "../context/GameContext";
+
+SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
+  const [fontsLoaded, fontError] = useFonts({
+    AlfaSlabOne_400Regular,
+    Figtree_500Medium,
+    Figtree_700Bold,
+    Figtree_800ExtraBold,
+  });
+
+  const ready = fontsLoaded || !!fontError;
+
+  useEffect(() => {
+    if (ready) SplashScreen.hideAsync();
+  }, [ready]);
+
+  if (!ready) return null;
+
   return (
-    <Stack screenOptions={{
-      headerShown: false,
-    }} />
+    <GameProvider>
+      <Stack screenOptions={{ headerShown: false, animation: "slide_from_right" }} />
+    </GameProvider>
   );
 }
