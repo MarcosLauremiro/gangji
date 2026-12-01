@@ -6,11 +6,12 @@ import {
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { BackgroundMusic } from "../components/BackgroundMusic";
 import { ContentProvider } from "../context/ContentContext";
 import { GameProvider } from "../context/GameContext";
+import { runDevResetOnce } from "../lib/storage";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -23,7 +24,13 @@ export default function RootLayout() {
     Figtree_800ExtraBold,
   });
 
-  const ready = fontsLoaded || !!fontError;
+  // Em desenvolvimento, zera o app uma vez antes de ler qualquer coisa salva
+  const [resetDone, setResetDone] = useState(!__DEV__);
+  useEffect(() => {
+    if (__DEV__) runDevResetOnce().finally(() => setResetDone(true));
+  }, []);
+
+  const ready = (fontsLoaded || !!fontError) && resetDone;
 
   useEffect(() => {
     if (ready) SplashScreen.hideAsync();

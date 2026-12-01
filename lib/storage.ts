@@ -57,3 +57,22 @@ export async function clearAll() {
   }
   await writeToken(null);
 }
+
+/**
+ * Troque este valor pra zerar o app UMA vez na próxima abertura em
+ * desenvolvimento (Expo Go), como se fosse o primeiro acesso.
+ * Na versão da loja isto não faz nada.
+ */
+export const DEV_RESET_ID = "2026-12-01";
+const DEV_RESET_KEY = "dev-reset"; // fora do prefixo: sobrevive ao clearAll
+
+export async function runDevResetOnce() {
+  if (!__DEV__) return;
+  try {
+    if ((await AsyncStorage.getItem(DEV_RESET_KEY)) === DEV_RESET_ID) return;
+    await clearAll();
+    await AsyncStorage.setItem(DEV_RESET_KEY, DEV_RESET_ID);
+  } catch {
+    // ignora
+  }
+}
