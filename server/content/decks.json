@@ -206,7 +206,7 @@
     "isFree": false,
     "priceCents": 690,
     "storeProductId": "vira.baralho.mais_provavel_casal",
-    "status": "em-breve",
+    "status": "publicado",
     "notice": "Cartas de votação: contem até 3 e todo mundo aponta pra alguém ao mesmo tempo."
   },
   {
@@ -220,7 +220,7 @@
     "isFree": false,
     "priceCents": 690,
     "storeProductId": "vira.baralho.mais_provavel_picante",
-    "status": "em-breve",
+    "status": "publicado",
     "notice": "Cartas de votação: contem até 3 e todo mundo aponta pra alguém ao mesmo tempo."
   },
   {
@@ -234,7 +234,7 @@
     "isFree": false,
     "priceCents": 690,
     "storeProductId": "vira.baralho.mais_provavel_firma",
-    "status": "em-breve",
+    "status": "publicado",
     "notice": "Cartas de votação: contem até 3 e todo mundo aponta pra alguém ao mesmo tempo."
   }
 ]
