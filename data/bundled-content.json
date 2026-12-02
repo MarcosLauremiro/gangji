@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T14:35:57.084Z",
+ "generatedAt": "2026-12-02T16:33:26.452Z",
  "decks": [
   {
    "id": "basico",
@@ -15,7 +15,7 @@
    "storeProductId": null,
    "cardCount": 30,
    "unlocked": true,
-   "updatedAt": "2026-12-02T14:35:57.084Z"
+   "updatedAt": "2026-12-02T16:33:26.452Z"
   },
   {
    "id": "esquentando",
@@ -31,7 +31,7 @@
    "storeProductId": "vira.baralho.esquentando",
    "cardCount": 63,
    "unlocked": false,
-   "updatedAt": "2026-12-02T14:35:57.084Z"
+   "updatedAt": "2026-12-02T16:33:26.452Z"
   },
   {
    "id": "quem-e-mais-provavel",
@@ -47,7 +47,7 @@
    "storeProductId": null,
    "cardCount": 40,
    "unlocked": true,
-   "updatedAt": "2026-12-02T14:35:57.084Z"
+   "updatedAt": "2026-12-02T16:33:26.452Z"
   },
   {
    "id": "na-mesa-do-bar",
@@ -63,7 +63,7 @@
    "storeProductId": "vira.baralho.na_mesa_do_bar",
    "cardCount": 42,
    "unlocked": false,
-   "updatedAt": "2026-12-02T14:35:57.084Z"
+   "updatedAt": "2026-12-02T16:33:26.452Z"
   },
   {
    "id": "nao-julgamos",
@@ -79,7 +79,7 @@
    "storeProductId": null,
    "cardCount": 25,
    "unlocked": true,
-   "updatedAt": "2026-12-02T14:35:57.084Z"
+   "updatedAt": "2026-12-02T16:33:26.452Z"
   },
   {
    "id": "relacionamento-aberto",
@@ -88,14 +88,14 @@
    "color": "#E8332A",
    "audience": "casal",
    "intensity": "quente",
-   "status": "em-breve",
+   "status": "publicado",
    "notice": null,
    "isFree": false,
    "priceCents": 690,
    "storeProductId": "vira.baralho.relacionamento_aberto",
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-02T14:35:57.084Z"
+   "updatedAt": "2026-12-02T16:33:26.452Z"
   },
   {
    "id": "se-conhecendo",
@@ -104,14 +104,14 @@
    "color": "#9BEA3B",
    "audience": "quebra-gelo",
    "intensity": "leve",
-   "status": "em-breve",
+   "status": "publicado",
    "notice": null,
    "isFree": false,
    "priceCents": 690,
    "storeProductId": "vira.baralho.se_conhecendo",
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-02T14:35:57.084Z"
+   "updatedAt": "2026-12-02T16:33:26.452Z"
   },
   {
    "id": "com-um-vinho",
@@ -120,14 +120,14 @@
    "color": "#7B4DFF",
    "audience": "todos",
    "intensity": "media",
-   "status": "em-breve",
+   "status": "publicado",
    "notice": null,
    "isFree": false,
    "priceCents": 690,
    "storeProductId": "vira.baralho.com_um_vinho",
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-02T14:35:57.084Z"
+   "updatedAt": "2026-12-02T16:33:26.452Z"
   },
   {
    "id": "amizade-colorida",
@@ -136,14 +136,14 @@
    "color": "#FF6FAE",
    "audience": "encontro",
    "intensity": "quente",
-   "status": "em-breve",
+   "status": "publicado",
    "notice": null,
    "isFree": false,
    "priceCents": 690,
    "storeProductId": "vira.baralho.amizade_colorida",
    "cardCount": 39,
    "unlocked": false,
-   "updatedAt": "2026-12-02T14:35:57.084Z"
+   "updatedAt": "2026-12-02T16:33:26.452Z"
   },
   {
    "id": "vai-pegar-fogo",
@@ -152,14 +152,14 @@
    "color": "#FF7A1A",
    "audience": "casal",
    "intensity": "quente",
-   "status": "em-breve",
+   "status": "publicado",
    "notice": null,
    "isFree": false,
    "priceCents": 690,
    "storeProductId": "vira.baralho.vai_pegar_fogo",
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-02T14:35:57.084Z"
+   "updatedAt": "2026-12-02T16:33:26.452Z"
   },
   {
    "id": "desafios-hardcore",
@@ -168,14 +168,14 @@
    "color": "#3B7BFF",
    "audience": "amigos",
    "intensity": "media",
-   "status": "em-breve",
+   "status": "publicado",
    "notice": "Desafios de força e equilíbrio: só faça se estiver bem e tiver espaço. Pode passar quando quiser.",
    "isFree": false,
    "priceCents": 690,
    "storeProductId": "vira.baralho.desafios_hardcore",
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-02T14:35:57.084Z"
+   "updatedAt": "2026-12-02T16:33:26.452Z"
   },
   {
    "id": "voce-nao-vai-aguentar",
@@ -184,14 +184,14 @@
    "color": "#111111",
    "audience": "amigos",
    "intensity": "quente",
-   "status": "em-breve",
+   "status": "publicado",
    "notice": null,
    "isFree": false,
    "priceCents": 690,
    "storeProductId": "vira.baralho.voce_nao_vai_aguentar",
    "cardCount": 39,
    "unlocked": false,
-   "updatedAt": "2026-12-02T14:35:57.084Z"
+   "updatedAt": "2026-12-02T16:33:26.452Z"
   },
   {
    "id": "sem-filtro",
@@ -200,14 +200,14 @@
    "color": "#7B4DFF",
    "audience": "casal",
    "intensity": "quente",
-   "status": "em-breve",
+   "status": "publicado",
    "notice": null,
    "isFree": false,
    "priceCents": 690,
    "storeProductId": "vira.baralho.sem_filtro",
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-02T14:35:57.084Z"
+   "updatedAt": "2026-12-02T16:33:26.452Z"
   },
   {
    "id": "na-cama",
@@ -216,14 +216,14 @@
    "color": "#FF6FAE",
    "audience": "casal",
    "intensity": "quente",
-   "status": "em-breve",
+   "status": "publicado",
    "notice": "Combinem antes o que vale. Qualquer um dos dois pode vetar uma carta, sem explicar.",
    "isFree": false,
    "priceCents": 690,
    "storeProductId": "vira.baralho.na_cama",
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-02T14:35:57.084Z"
+   "updatedAt": "2026-12-02T16:33:26.452Z"
   }
  ],
  "cards": {

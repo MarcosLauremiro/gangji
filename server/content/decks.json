@@ -79,7 +79,7 @@
     "isFree": false,
     "priceCents": 690,
     "storeProductId": "vira.baralho.relacionamento_aberto",
-    "status": "em-breve",
+    "status": "publicado",
     "notice": null,
     "sortOrder": 50
   },
@@ -93,7 +93,7 @@
     "isFree": false,
     "priceCents": 690,
     "storeProductId": "vira.baralho.se_conhecendo",
-    "status": "em-breve",
+    "status": "publicado",
     "notice": null,
     "sortOrder": 60
   },
@@ -107,7 +107,7 @@
     "isFree": false,
     "priceCents": 690,
     "storeProductId": "vira.baralho.amizade_colorida",
-    "status": "em-breve",
+    "status": "publicado",
     "notice": null,
     "sortOrder": 70
   },
@@ -121,7 +121,7 @@
     "isFree": false,
     "priceCents": 690,
     "storeProductId": "vira.baralho.vai_pegar_fogo",
-    "status": "em-breve",
+    "status": "publicado",
     "notice": null,
     "sortOrder": 80
   },
@@ -135,7 +135,7 @@
     "isFree": false,
     "priceCents": 690,
     "storeProductId": "vira.baralho.voce_nao_vai_aguentar",
-    "status": "em-breve",
+    "status": "publicado",
     "notice": null,
     "sortOrder": 90
   },
@@ -149,7 +149,7 @@
     "isFree": false,
     "priceCents": 690,
     "storeProductId": "vira.baralho.sem_filtro",
-    "status": "em-breve",
+    "status": "publicado",
     "notice": null,
     "sortOrder": 100
   },
@@ -163,7 +163,7 @@
     "isFree": false,
     "priceCents": 690,
     "storeProductId": "vira.baralho.desafios_hardcore",
-    "status": "em-breve",
+    "status": "publicado",
     "notice": "Desafios de força e equilíbrio: só faça se estiver bem e tiver espaço. Pode passar quando quiser.",
     "sortOrder": 85
   },
@@ -177,7 +177,7 @@
     "isFree": false,
     "priceCents": 690,
     "storeProductId": "vira.baralho.na_cama",
-    "status": "em-breve",
+    "status": "publicado",
     "notice": "Combinem antes o que vale. Qualquer um dos dois pode vetar uma carta, sem explicar.",
     "sortOrder": 105
   },
@@ -191,7 +191,7 @@
     "isFree": false,
     "priceCents": 690,
     "storeProductId": "vira.baralho.com_um_vinho",
-    "status": "em-breve",
+    "status": "publicado",
     "notice": null,
     "sortOrder": 65
   }
