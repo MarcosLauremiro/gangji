@@ -180,5 +180,19 @@
     "status": "em-breve",
     "notice": "Combinem antes o que vale. Qualquer um dos dois pode vetar uma carta, sem explicar.",
     "sortOrder": 105
+  },
+  {
+    "id": "com-um-vinho",
+    "name": "Com um vinho",
+    "description": "Perguntas pra conversar de verdade, devagar",
+    "color": "#7B4DFF",
+    "audience": "todos",
+    "intensity": "media",
+    "isFree": false,
+    "priceCents": 690,
+    "storeProductId": "vira.baralho.com_um_vinho",
+    "status": "em-breve",
+    "notice": null,
+    "sortOrder": 65
   }
 ]
