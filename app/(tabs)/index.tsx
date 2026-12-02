@@ -58,8 +58,13 @@ function Action({ label, light }: { label: string; light?: boolean }) {
   );
 }
 
+/** O mascote tem altura de 1,6× a largura (cartinha + pernas) */
+const MASCOT_RATIO = 1.6;
+
 function SlideCard({ slide, index, compact }: { slide: Slide; index: number; compact: boolean }) {
   const pose = POSES[index % POSES.length];
+  // Espaço livre no meio da carta: o mascote cabe nele, nunca passa por cima do texto
+  const [space, setSpace] = useState(0);
   const color =
     slide.kind === "deck"
       ? slide.deck.color
@@ -106,8 +111,11 @@ function SlideCard({ slide, index, compact }: { slide: Slide; index: number; com
         <Pill {...pill} />
         {who ? <Pill label={who} /> : null}
       </View>
-      <View style={{ flex: 1, alignItems: "center", justifyContent: "center", minHeight: 0 }}>
-        {slide.kind === "mistura" ? (
+      <View
+        style={{ flex: 1, alignItems: "center", justifyContent: "center", minHeight: 0, overflow: "hidden", marginVertical: 8 }}
+        onLayout={(e) => setSpace(e.nativeEvent.layout.height)}
+      >
+        {space < 60 ? null : slide.kind === "mistura" ? (
           // Três cartinhas, nas cores de três baralhos da pessoa
           <View style={{ flexDirection: "row", alignItems: "flex-end" }}>
             {slide.colors.slice(0, 3).map((c, i) => (
@@ -117,13 +125,13 @@ function SlideCard({ slide, index, compact }: { slide: Slide; index: number; com
                   face={(["pisca", "feliz", "uau"] as MascotFace[])[i]}
                   arms={i === 1 ? "cima" : "aceno"}
                   rotate={[-12, 0, 12][i]}
-                  size={compact ? 64 : 88}
+                  size={Math.min(compact ? 64 : 88, (space - 16) / MASCOT_RATIO)}
                 />
               </View>
             ))}
           </View>
         ) : (
-          <Mascot color={mascotColor} face={pose.face} arms={pose.arms} rotate={pose.rotate} size={compact ? 92 : 132} />
+          <Mascot color={mascotColor} face={pose.face} arms={pose.arms} rotate={pose.rotate} size={Math.min(compact ? 92 : 132, space / MASCOT_RATIO)} />
         )}
       </View>
       <Text style={{ fontFamily: fonts.display, fontSize: compact ? 30 : 36, lineHeight: compact ? 37 : 44, color: ink }} numberOfLines={2}>
