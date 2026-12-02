@@ -83,6 +83,8 @@ export const customDeckIdFromRoute = (id: string) => id.slice(CUSTOM_PREFIX.leng
 export const MAX_CUSTOM_CARDS = 25;
 /** Preço de referência do baralho extra, em centavos (o real virá da loja) */
 export const EXTRA_DECK_PRICE_CENTS = 490;
+/** Produto da loja do baralho extra do grupo (consumível: cada compra soma uma vaga) */
+export const CUSTOM_SLOT_STORE_ID = "vira.baralho_extra";
 
 export const formatPrice = (cents: number | null) =>
   cents === null ? "" : (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });

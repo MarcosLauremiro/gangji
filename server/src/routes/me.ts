@@ -6,6 +6,7 @@ import { customCards, customDecks, users } from "../db/schema";
 import { type AuthVars, requireUser } from "../lib/auth";
 import { customDeckQuota, MAX_CUSTOM_CARDS, ownedDeckIds } from "../lib/entitlements";
 import { fail } from "../lib/errors";
+import { storeEnabled, syncPurchases } from "../lib/store";
 
 export const meRoutes = new Hono<AuthVars>();
 meRoutes.use("*", requireUser);
@@ -28,6 +29,23 @@ function invalid(c: Parameters<typeof fail>[0], issues: z.core.$ZodIssue[]) {
     fields: issues.map((i) => ({ field: i.path.join("."), message: i.message })),
   });
 }
+
+/**
+ * Depois de uma compra (ou de "Restaurar compras"), o app chama isto:
+ * o servidor confere no RevenueCat e libera o que foi pago.
+ */
+meRoutes.post("/purchases/sync", async (c) => {
+  if (!storeEnabled()) return fail(c, 503, "loja_desligada", "As compras ainda não estão ligadas no servidor.");
+  const userId = c.get("userId");
+  try {
+    const added = await syncPurchases(userId);
+    const [owned, quota] = await Promise.all([ownedDeckIds(userId), customDeckQuota(userId)]);
+    return c.json({ added, ownedDecks: [...owned], quota });
+  } catch (e) {
+    console.error(e);
+    return fail(c, 502, "loja_indisponivel", "Não deu pra confirmar a compra agora. Tente de novo em instantes.");
+  }
+});
 
 /** Conta, acessos e cota de baralhos próprios. */
 meRoutes.get("/", async (c) => {

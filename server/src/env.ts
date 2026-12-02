@@ -12,6 +12,10 @@ const schema = z.object({
     .enum(["true", "false"])
     .default("false")
     .transform((v) => v === "true"),
+  /** Chave secreta do RevenueCat (sk_...): o servidor confere as compras da loja com ela */
+  REVENUECAT_SECRET_KEY: z.string().min(10).optional(),
+  /** Texto que o RevenueCat manda no cabeçalho Authorization do webhook */
+  REVENUECAT_WEBHOOK_AUTH: z.string().min(16).optional(),
   PORT: z.coerce.number().default(3000),
   DB_POOL_SIZE: z.coerce.number().default(5),
 });

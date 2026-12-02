@@ -7,7 +7,7 @@ import { Mascot } from "../../components/Mascot";
 import { PurchaseSheet } from "../../components/PurchaseSheet";
 import { ScreenView } from "../../components/ScreenView";
 import { useContent } from "../../context/ContentContext";
-import { EXTRA_DECK_PRICE_CENTS, formatPrice } from "../../lib/types";
+import { CUSTOM_SLOT_STORE_ID, EXTRA_DECK_PRICE_CENTS, formatPrice } from "../../lib/types";
 import { colors, fonts } from "../../theme";
 
 /** Aba Do grupo: baralhos escritos pela turma. */
@@ -61,6 +61,7 @@ export default function GroupTab() {
         description={`Mais um baralho do seu grupo, com até ${quota.maxCardsPerDeck} cartas.`}
         color={colors.preto}
         priceCents={EXTRA_DECK_PRICE_CENTS}
+        storeProductId={CUSTOM_SLOT_STORE_ID}
       />
     </ScreenView>
   );

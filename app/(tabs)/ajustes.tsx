@@ -1,8 +1,10 @@
 import Constants from "expo-constants";
+import { useState } from "react";
 import { Alert, DevSettings, Linking, Platform, Pressable, ScrollView, Switch, Text, View } from "react-native";
 import { TAB_BAR_SPACE } from "../../components/FloatingTabBar";
 import { Mascot } from "../../components/Mascot";
 import { ScreenView } from "../../components/ScreenView";
+import { useContent } from "../../context/ContentContext";
 import { useGame } from "../../context/GameContext";
 import { clearAll } from "../../lib/storage";
 import { colors, fonts } from "../../theme";
@@ -69,6 +71,17 @@ function confirmReset() {
 /** Aba Ajustes: som, música e contato. */
 export default function SettingsTab() {
   const { settings, setSettings } = useGame();
+  const { storeAvailable, restorePurchases } = useContent();
+  const [restoring, setRestoring] = useState(false);
+  const [restoreMsg, setRestoreMsg] = useState<string | null>(null);
+
+  const restore = async () => {
+    setRestoring(true);
+    setRestoreMsg(null);
+    const r = await restorePurchases();
+    setRestoring(false);
+    setRestoreMsg(r.ok ? "Pronto: suas compras estão liberadas neste celular." : r.message);
+  };
   const version = Constants.expoConfig?.version ?? "";
 
   return (
@@ -93,6 +106,24 @@ export default function SettingsTab() {
           value={settings.sound}
           onChange={(v) => setSettings({ ...settings, sound: v })}
         />
+        {storeAvailable ? (
+          <Pressable onPress={restore} disabled={restoring} accessibilityRole="button">
+            {({ pressed }) => (
+              <View style={{ opacity: pressed || restoring ? 0.7 : 1 }}>
+                <Row>
+                  <View style={{ flex: 1 }}>
+                    <Text style={{ fontFamily: fonts.display, fontSize: 20, lineHeight: 25, color: colors.preto }}>
+                      {restoring ? "Restaurando…" : "Restaurar compras"}
+                    </Text>
+                    <Text style={{ fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: colors.pretoSuave }}>
+                      {restoreMsg ?? "Trocou de celular? Libera de novo os baralhos que você comprou."}
+                    </Text>
+                  </View>
+                </Row>
+              </View>
+            )}
+          </Pressable>
+        ) : null}
         <LinkRow title="Mandar ideia de carta" url={IDEA_FORM_URL} />
         <LinkRow title="Contar o que achou do jogo" url={FEEDBACK_FORM_URL} />
 

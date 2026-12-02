@@ -7,6 +7,7 @@ import { adminRoutes } from "./routes/admin";
 import { authRoutes } from "./routes/auth";
 import { deckRoutes } from "./routes/decks";
 import { meRoutes } from "./routes/me";
+import { webhookRoutes } from "./routes/webhooks";
 
 export function createApp({ log = true } = {}) {
   const app = new Hono();
@@ -23,6 +24,7 @@ export function createApp({ log = true } = {}) {
   app.route("/v1/decks", deckRoutes);
   app.route("/v1/me", meRoutes);
   app.route("/v1/admin", adminRoutes);
+  app.route("/v1/webhooks", webhookRoutes);
 
   app.notFound((c) => fail(c, 404, "nao_encontrado", "Rota não encontrada."));
   app.onError((err, c) => {

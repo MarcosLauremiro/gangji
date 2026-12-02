@@ -59,3 +59,49 @@ npm run dev
 Testes (precisa de um Postgres com o conteúdo): `npm test`.
 
 Mudou o esquema (`src/db/schema.ts`)? Gere a migração com `npm run db:generate` e faça commit da pasta `drizzle/`.
+
+## Compras (Google Play e App Store, pelo RevenueCat)
+
+Cada baralho pago é uma **compra única** na loja (sem assinatura). O app compra pelo
+RevenueCat usando o id do usuário do Vira! e depois chama `POST /v1/me/purchases/sync`:
+o servidor confere as compras direto no RevenueCat (com a chave secreta) e grava em
+`entitlements`. Um webhook do RevenueCat faz a mesma conferência como garantia.
+
+### Produtos (crie com estes ids exatos)
+
+Todos como **produto único (não consumível)**, exceto o baralho extra do grupo,
+que é **consumível** (cada compra soma uma vaga).
+
+| Id do produto | O que libera |
+|---|---|
+| `vira.baralho.esquentando` | Esquentando as coisas |
+| `vira.baralho.na_mesa_do_bar` | Na mesa do bar |
+| `vira.baralho.relacionamento_aberto` | Relacionamento Aberto |
+| `vira.baralho.se_conhecendo` | Se conhecendo |
+| `vira.baralho.amizade_colorida` | Amizade colorida |
+| `vira.baralho.vai_pegar_fogo` | Vai pegar fogo |
+| `vira.baralho.voce_nao_vai_aguentar` | Você não vai aguentar |
+| `vira.baralho.sem_filtro` | 💦 |
+| `vira.baralho.desafios_hardcore` | Desafios hardcore |
+| `vira.baralho.na_cama` | Na cama |
+| `vira.baralho.com_um_vinho` | Com um vinho |
+| `vira.baralho.mais_provavel_casal` | Mais provável: casal |
+| `vira.baralho.mais_provavel_picante` | Mais provável: picante |
+| `vira.baralho.mais_provavel_firma` | Mais provável: da firma |
+| `vira.baralho_extra` | +1 baralho do grupo (consumível) |
+
+### Passo a passo
+
+1. **Google Play Console**: crie o app `com.lauremiro.dgangji`, envie uma build (teste interno)
+   e cadastre os produtos acima em *Monetizar > Produtos > Produtos no app*.
+2. **RevenueCat** (revenuecat.com, grátis até um limite de receita): crie o projeto, adicione o app
+   Android (precisa da chave de conta de serviço do Google Play, o RevenueCat mostra como) e importe os produtos.
+3. **Chaves**:
+   - No app (arquivo `.env` na raiz, ou no `eas.json`): `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` (chave pública do app Android, começa com `goog_`).
+   - No Railway (serviço do servidor): `REVENUECAT_SECRET_KEY` (chave secreta, `sk_...`) e
+     `REVENUECAT_WEBHOOK_AUTH` (um texto aleatório).
+4. **Webhook**: no RevenueCat, *Integrations > Webhooks*, URL `https://SEU-SERVIDOR/v1/webhooks/revenuecat`
+   e no campo *Authorization* o mesmo texto de `REVENUECAT_WEBHOOK_AUTH`.
+5. **Testar**: compras não funcionam no Expo Go. Gere uma build de desenvolvimento
+   (`npx eas-cli build -p android --profile development`), instale e use uma conta de
+   testador de licença do Google Play (não cobra de verdade).

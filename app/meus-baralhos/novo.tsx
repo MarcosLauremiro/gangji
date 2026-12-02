@@ -8,7 +8,7 @@ import { CardBack } from "../../components/PlayingCard";
 import { PurchaseSheet } from "../../components/PurchaseSheet";
 import { ScreenView } from "../../components/ScreenView";
 import { useContent } from "../../context/ContentContext";
-import { EXTRA_DECK_PRICE_CENTS } from "../../lib/types";
+import { CUSTOM_SLOT_STORE_ID, EXTRA_DECK_PRICE_CENTS } from "../../lib/types";
 import { colors, fonts } from "../../theme";
 
 export default function NewCustomDeck() {
@@ -94,6 +94,7 @@ export default function NewCustomDeck() {
         description={`Você já tem ${quota.used} baralho${quota.used === 1 ? "" : "s"} do grupo. Cada baralho extra libera mais um, com até ${quota.maxCardsPerDeck} cartas.`}
         color={color}
         priceCents={EXTRA_DECK_PRICE_CENTS}
+        storeProductId={CUSTOM_SLOT_STORE_ID}
       />
     </ScreenView>
   );

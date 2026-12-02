@@ -240,6 +240,8 @@ export default function PlayTab() {
         detail={buying ? [`${buying.cardCount} cartas`, audienceLabel(buying.audience)].filter(Boolean).join(" · ") : undefined}
         color={buying?.color ?? colors.vermelho}
         priceCents={buying?.priceCents ?? null}
+        storeProductId={buying?.storeProductId ?? null}
+        onPurchased={() => buying && router.push({ pathname: "/baralhos/[id]/jogadores", params: { id: buying.id } })}
       />
     </ScreenView>
   );

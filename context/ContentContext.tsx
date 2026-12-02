@@ -1,6 +1,7 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import bundled from "../data/bundled-content.json";
 import { api, ApiError, hasApi } from "../lib/api";
+import * as store from "../lib/purchases";
 import { readJson, readToken, writeJson, writeToken } from "../lib/storage";
 import {
   CustomDeck,
@@ -61,9 +62,28 @@ interface ContentValue {
   addCard: (deckId: string, card: CardInput) => Promise<ActionResult<GameCard>>;
   updateCard: (deckId: string, cardId: string, card: Partial<CardInput>) => Promise<ActionResult<GameCard>>;
   deleteCard: (deckId: string, cardId: string) => Promise<ActionResult<null>>;
+  /** Compras na loja ligadas neste aparelho (app instalado, com chave do RevenueCat) */
+  storeAvailable: boolean;
+  /** Preço da loja, ex.: "R$ 6,90" (null enquanto não sabe) */
+  priceOf: (storeProductId: string) => Promise<string | null>;
+  /** Compra na loja e libera no servidor */
+  purchase: (storeProductId: string) => Promise<store.BuyResult>;
+  /** Busca de novo o que essa conta da loja já comprou */
+  restorePurchases: () => Promise<ActionResult<null>>;
 }
 
 const ContentContext = createContext<ContentValue | null>(null);
+
+/** O id do usuário vem dentro do token de sessão (campo "sub") */
+function userIdFromToken(token: string): string | null {
+  try {
+    const part = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    const json = JSON.parse(globalThis.atob(part.padEnd(part.length + ((4 - (part.length % 4)) % 4), "=")));
+    return typeof json.sub === "string" ? json.sub : null;
+  } catch {
+    return null;
+  }
+}
 
 function toFailure(e: unknown): { ok: false; code: string; message: string } {
   if (e instanceof ApiError) {
@@ -144,6 +164,62 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       setOnline(false);
     }
   }, [authed, ensureSession, saveCustom]);
+
+  // ---- Compras na loja ----
+
+  /** Id do usuário pra loja: precisa de sessão no servidor (é por ele que o servidor confere a compra) */
+  const storeUserId = useCallback(async () => {
+    const t = await ensureSession().catch(() => null);
+    return t ? userIdFromToken(t) : null;
+  }, [ensureSession]);
+
+  /** Pede pro servidor conferir as compras no RevenueCat e atualiza o que está liberado */
+  const syncPurchases = useCallback(async () => {
+    const res = await authed<{ quota: CustomQuota }>("/v1/me/purchases/sync", { method: "POST" });
+    setQuota(res.quota);
+    writeJson("custom-quota", res.quota);
+    await refresh();
+  }, [authed, refresh]);
+
+  const priceOf = useCallback(
+    async (storeProductId: string) => {
+      const uid = await storeUserId();
+      return uid ? store.storePrice(uid, storeProductId) : null;
+    },
+    [storeUserId]
+  );
+
+  const purchase = useCallback(
+    async (storeProductId: string): Promise<store.BuyResult> => {
+      const uid = await storeUserId();
+      if (!uid) return { ok: false, cancelled: false, message: "Sem conexão. Conecte-se à internet pra comprar." };
+      const result = await store.buy(uid, storeProductId);
+      if (!result.ok) return result;
+      // A loja já cobrou: o servidor confere e libera. Se falhar agora, "Restaurar compras" resolve depois.
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          await syncPurchases();
+          return { ok: true };
+        } catch {
+          await new Promise((r) => setTimeout(r, 1500));
+        }
+      }
+      return { ok: false, cancelled: false, message: "Compra feita! Falta só liberar: toque em Restaurar compras nos Ajustes daqui a pouco." };
+    },
+    [storeUserId, syncPurchases]
+  );
+
+  const restorePurchases = useCallback(async (): Promise<ActionResult<null>> => {
+    const uid = await storeUserId();
+    if (!uid) return { ok: false, code: "offline", message: "Sem conexão. Conecte-se à internet pra restaurar." };
+    if (!(await store.restore(uid))) return { ok: false, code: "loja", message: "Não deu pra falar com a loja agora. Tente de novo." };
+    try {
+      await syncPurchases();
+      return { ok: true, value: null };
+    } catch (e) {
+      return toFailure(e);
+    }
+  }, [storeUserId, syncPurchases]);
 
   // Primeira abertura: lê o cache do aparelho e depois tenta atualizar pelo servidor
   useEffect(() => {
@@ -414,8 +490,12 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       addCard,
       updateCard,
       deleteCard,
+      storeAvailable: store.storeAvailable,
+      priceOf,
+      purchase,
+      restorePurchases,
     }),
-    [catalog, customDecks, quota, online, ready, refresh, getDeckMeta, mixSelection, setMixSelection, peekCards, loadCards, createDeck, updateDeck, deleteDeck, addCard, updateCard, deleteCard]
+    [catalog, customDecks, quota, online, ready, refresh, getDeckMeta, mixSelection, setMixSelection, peekCards, loadCards, createDeck, updateDeck, deleteDeck, addCard, updateCard, deleteCard, priceOf, purchase, restorePurchases]
   );
 
   return <ContentContext.Provider value={value}>{children}</ContentContext.Provider>;
