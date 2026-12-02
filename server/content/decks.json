@@ -2,7 +2,7 @@
   {
     "id": "basico",
     "name": "Básico",
-    "description": "Pra se divertir sem passar do limite",
+    "description": "Pra galera numa festa ou em casa: rir muito sem passar do limite",
     "color": "#3B7BFF",
     "audience": "amigos",
     "intensity": "leve",
@@ -16,7 +16,7 @@
   {
     "id": "esquentando",
     "name": "Esquentando as coisas",
-    "description": "Pra esquentar a roda, com quem topar",
+    "description": "Pra roda com clima de paquera, quando a festa já esquentou",
     "color": "#E8332A",
     "audience": "encontro",
     "intensity": "quente",
@@ -30,7 +30,7 @@
   {
     "id": "quem-e-mais-provavel",
     "name": "Quem é mais provável",
-    "description": "A roda vota em quem combina com cada pergunta",
+    "description": "Pra turma que se conhece bem votar e zoar uns aos outros",
     "color": "#FF6FAE",
     "audience": "amigos",
     "intensity": "leve",
@@ -44,7 +44,7 @@
   {
     "id": "na-mesa-do-bar",
     "name": "Na mesa do bar",
-    "description": "Coisas para fazer na mesa e se divertir",
+    "description": "Pra amigos na mesa do bar, entre uma cerveja e outra",
     "color": "#FF7A1A",
     "audience": "amigos",
     "intensity": "media",
@@ -58,7 +58,7 @@
   {
     "id": "nao-julgamos",
     "name": "Não julgamos",
-    "description": "Perguntas que só podem ser respondidas com a verdade",
+    "description": "Pra amigos próximos contarem o que nunca contaram",
     "color": "#7B4DFF",
     "audience": "amigos",
     "intensity": "media",
@@ -72,7 +72,7 @@
   {
     "id": "relacionamento-aberto",
     "name": "Relacionamento Aberto",
-    "description": "Vamos nos divertir abertamente",
+    "description": "Pro casal conversar sobre abrir a relação, com calma e sinceridade",
     "color": "#E8332A",
     "audience": "casal",
     "intensity": "quente",
@@ -86,7 +86,7 @@
   {
     "id": "se-conhecendo",
     "name": "Se conhecendo",
-    "description": "Vamos nos conhecer melhor para casais, amigos ou inimigos",
+    "description": "Pra quebrar o gelo: primeiro encontro, gente nova ou casal",
     "color": "#9BEA3B",
     "audience": "quebra-gelo",
     "intensity": "leve",
@@ -100,7 +100,7 @@
   {
     "id": "amizade-colorida",
     "name": "Amizade colorida",
-    "description": "Vamos colocar mais cor na nossa relação",
+    "description": "Pra amigos com clima, quando a amizade está ficando colorida",
     "color": "#FF6FAE",
     "audience": "encontro",
     "intensity": "quente",
@@ -114,7 +114,7 @@
   {
     "id": "vai-pegar-fogo",
     "name": "Vai pegar fogo",
-    "description": "Vamos aumentar a temperatura aqui",
+    "description": "Pro casal a sós, esquentando a noite aos poucos",
     "color": "#FF7A1A",
     "audience": "casal",
     "intensity": "quente",
@@ -128,7 +128,7 @@
   {
     "id": "voce-nao-vai-aguentar",
     "name": "Você não vai aguentar",
-    "description": "Vamos ver até onde você aguenta",
+    "description": "Pra amigos sem vergonha nenhuma testarem até onde vão",
     "color": "#111111",
     "audience": "amigos",
     "intensity": "quente",
@@ -142,7 +142,7 @@
   {
     "id": "sem-filtro",
     "name": "💦",
-    "description": "🥵",
+    "description": "Pro casal a sós, numa noite sem limites",
     "color": "#7B4DFF",
     "audience": "casal",
     "intensity": "quente",
@@ -156,7 +156,7 @@
   {
     "id": "desafios-hardcore",
     "name": "Desafios hardcore",
-    "description": "Só desafio, e dos difíceis",
+    "description": "Pra turma competitiva ver quem aguenta os desafios mais difíceis",
     "color": "#3B7BFF",
     "audience": "amigos",
     "intensity": "media",
@@ -170,7 +170,7 @@
   {
     "id": "na-cama",
     "name": "Na cama",
-    "description": "Posições novas e coisas que vocês ainda não tentaram",
+    "description": "Pro casal no quarto, testando posições e coisas novas",
     "color": "#FF6FAE",
     "audience": "casal",
     "intensity": "quente",
@@ -184,7 +184,7 @@
   {
     "id": "com-um-vinho",
     "name": "Com um vinho",
-    "description": "Perguntas pra conversar de verdade, devagar",
+    "description": "Pra noites tranquilas, a dois ou com amigos, conversando de verdade",
     "color": "#7B4DFF",
     "audience": "todos",
     "intensity": "media",
