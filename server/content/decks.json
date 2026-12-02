@@ -194,5 +194,47 @@
     "status": "publicado",
     "notice": null,
     "sortOrder": 65
+  },
+  {
+    "id": "mais-provavel-casal",
+    "name": "Mais provável: casal",
+    "description": "Pro casal votar quem de vocês dois faz cada coisa",
+    "color": "#FF7A1A",
+    "audience": "casal",
+    "intensity": "leve",
+    "sortOrder": 26,
+    "isFree": false,
+    "priceCents": 690,
+    "storeProductId": "vira.baralho.mais_provavel_casal",
+    "status": "em-breve",
+    "notice": "Cartas de votação: contem até 3 e todo mundo aponta pra alguém ao mesmo tempo."
+  },
+  {
+    "id": "mais-provavel-picante",
+    "name": "Mais provável: picante",
+    "description": "Pra galera votar quem da roda é o mais safado",
+    "color": "#E8332A",
+    "audience": "encontro",
+    "intensity": "quente",
+    "sortOrder": 27,
+    "isFree": false,
+    "priceCents": 690,
+    "storeProductId": "vira.baralho.mais_provavel_picante",
+    "status": "em-breve",
+    "notice": "Cartas de votação: contem até 3 e todo mundo aponta pra alguém ao mesmo tempo."
+  },
+  {
+    "id": "mais-provavel-firma",
+    "name": "Mais provável: da firma",
+    "description": "Pros colegas de trabalho no happy hour",
+    "color": "#9BEA3B",
+    "audience": "amigos",
+    "intensity": "leve",
+    "sortOrder": 28,
+    "isFree": false,
+    "priceCents": 690,
+    "storeProductId": "vira.baralho.mais_provavel_firma",
+    "status": "em-breve",
+    "notice": "Cartas de votação: contem até 3 e todo mundo aponta pra alguém ao mesmo tempo."
   }
 ]

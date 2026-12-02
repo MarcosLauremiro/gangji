@@ -8,7 +8,7 @@ import { ScreenView } from "../../../components/ScreenView";
 import { CardSlider } from "../../../components/CardSlider";
 import { useGame } from "../../../context/GameContext";
 import { useContent, useDeckCards } from "../../../context/ContentContext";
-import { MIX_DECK_ID, VOTE_DECK_ID } from "../../../lib/types";
+import { isVoteCard, MIX_DECK_ID, VOTE_DECK_ID } from "../../../lib/types";
 import { colors, fonts } from "../../../theme";
 
 function SectionTitle({ children }: { children: string }) {
@@ -20,10 +20,13 @@ export default function GameSetup() {
   const router = useRouter();
   const { players, settings, setSettings } = useGame();
   const { getDeckMeta, mixSelection } = useContent();
-  // A votação já está no monte quando é o próprio baralho ou quando a mistura inclui ele
-  const hasVotes = id === VOTE_DECK_ID || (id === MIX_DECK_ID && mixSelection.includes(VOTE_DECK_ID));
   const deck = getDeckMeta(id);
   const deckCards = useDeckCards(id);
+  // A votação já está no monte: o próprio baralho é de votação, ou a mistura inclui um
+  const hasVotes =
+    id === VOTE_DECK_ID ||
+    (id === MIX_DECK_ID && mixSelection.includes(VOTE_DECK_ID)) ||
+    (deckCards.cards.length > 0 && deckCards.cards.every(isVoteCard));
 
   // Mínimo: duas cartas por jogador. Máximo: o baralho todo.
   const total = deckCards.cards.length;

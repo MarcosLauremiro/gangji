@@ -33,7 +33,10 @@ export default function GameScreen() {
   const { getDeckMeta, mixSelection } = useContent();
   const deck = getDeckMeta(id);
   const deckCards = useDeckCards(id);
-  const hasVotes = id === VOTE_DECK_ID || (id === MIX_DECK_ID && mixSelection.includes(VOTE_DECK_ID));
+  const hasVotes =
+    id === VOTE_DECK_ID ||
+    (id === MIX_DECK_ID && mixSelection.includes(VOTE_DECK_ID)) ||
+    (deckCards.cards.length > 0 && deckCards.cards.every(isVoteCard));
   const mixing = settings.mixVotes && !hasVotes;
   const voteCards = useDeckCards(mixing ? VOTE_DECK_ID : undefined);
   const reduceMotion = useReducedMotion();
