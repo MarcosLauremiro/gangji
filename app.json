@@ -10,7 +10,7 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.lauremiro.dgangji"
+      "bundleIdentifier": "com.lauremiro.vira"
     },
     "android": {
       "adaptiveIcon": {
@@ -18,7 +18,7 @@
         "backgroundColor": "#F4B400"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.lauremiro.dgangji"
+      "package": "com.lauremiro.vira"
     },
     "web": {
       "bundler": "metro",

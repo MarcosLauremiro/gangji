@@ -92,7 +92,7 @@ que é **consumível** (cada compra soma uma vaga).
 
 ### Passo a passo
 
-1. **Google Play Console**: crie o app `com.lauremiro.dgangji`, envie uma build (teste interno)
+1. **Google Play Console**: crie o app `com.lauremiro.vira`, envie uma build (teste interno)
    e cadastre os produtos acima em *Monetizar > Produtos > Produtos no app*.
 2. **RevenueCat** (revenuecat.com, grátis até um limite de receita): crie o projeto, adicione o app
    Android (precisa da chave de conta de serviço do Google Play, o RevenueCat mostra como) e importe os produtos.
