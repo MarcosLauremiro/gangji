@@ -6,6 +6,7 @@
 import Constants, { ExecutionEnvironment } from "expo-constants";
 import { Platform } from "react-native";
 import type { PurchasesStoreProduct } from "react-native-purchases";
+import { tr } from "../context/LanguageContext";
 
 const KEY = Platform.select({
   android: process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY,
@@ -63,16 +64,16 @@ export async function storePrice(userId: string, storeProductId: string): Promis
 export type BuyResult = { ok: true } | { ok: false; cancelled: boolean; message: string };
 
 export async function buy(userId: string, storeProductId: string): Promise<BuyResult> {
-  if (!storeAvailable) return { ok: false, cancelled: false, message: "As compras funcionam no app instalado pela loja." };
+  if (!storeAvailable) return { ok: false, cancelled: false, message: tr("compra.soNaLoja") };
   try {
     const p = await product(userId, storeProductId);
-    if (!p) return { ok: false, cancelled: false, message: "Esse produto ainda não está disponível na loja." };
+    if (!p) return { ok: false, cancelled: false, message: tr("compra.indisponivel") };
     await sdk().default.purchaseStoreProduct(p);
     return { ok: true };
   } catch (e) {
     const err = e as { userCancelled?: boolean; message?: string };
     if (err.userCancelled) return { ok: false, cancelled: true, message: "" };
-    return { ok: false, cancelled: false, message: "A compra não foi concluída. Nada foi cobrado." };
+    return { ok: false, cancelled: false, message: tr("compra.naoConcluida") };
   }
 }
 

@@ -5,6 +5,7 @@ import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } fr
 import { scheduleOnRN } from "react-native-worklets";
 import { colors, fonts } from "../theme";
 import { CardBack } from "./PlayingCard";
+import { useT } from "../context/LanguageContext";
 
 const THUMB_W = 34;
 const THUMB_H = 48;
@@ -25,6 +26,7 @@ type CardSliderProps = {
  * arraste, ou toque em qualquer ponto da barra pra pular direto.
  */
 export function CardSlider({ min, max, value, onChange, accent }: CardSliderProps) {
+  const t = useT();
   const [width, setWidth] = useState(0);
   const range = Math.max(1, max - min);
 
@@ -108,7 +110,7 @@ export function CardSlider({ min, max, value, onChange, accent }: CardSliderProp
           onLayout={onLayout}
           accessible
           accessibilityRole="adjustable"
-          accessibilityLabel="Quantidade de cartas"
+          accessibilityLabel={t("partida.quantas")}
           accessibilityValue={{ min, max, now: value, text: `${value} cartas` }}
           accessibilityActions={[{ name: "increment" }, { name: "decrement" }]}
           onAccessibilityAction={(e) => step(e.nativeEvent.actionName === "increment" ? 1 : -1)}
@@ -140,8 +142,8 @@ export function CardSlider({ min, max, value, onChange, accent }: CardSliderProp
       </GestureDetector>
 
       <View style={{ flexDirection: "row", justifyContent: "space-between", marginTop: 2 }}>
-        <Text style={{ fontFamily: fonts.bodyBold, fontSize: 13, color: colors.tintaSuave }}>Mínimo {min}</Text>
-        <Text style={{ fontFamily: fonts.bodyBold, fontSize: 13, color: colors.tintaSuave }}>Baralho todo {max}</Text>
+        <Text style={{ fontFamily: fonts.bodyBold, fontSize: 13, color: colors.tintaSuave }}>{t("partida.minimo", { n: min })}</Text>
+        <Text style={{ fontFamily: fonts.bodyBold, fontSize: 13, color: colors.tintaSuave }}>{t("partida.baralhoTodo", { n: max })}</Text>
       </View>
     </View>
   );

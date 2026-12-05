@@ -11,6 +11,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { BackgroundMusic } from "../components/BackgroundMusic";
 import { ContentProvider } from "../context/ContentContext";
 import { GameProvider } from "../context/GameContext";
+import { LanguageProvider } from "../context/LanguageContext";
 import { runDevResetOnce } from "../lib/storage";
 
 SplashScreen.preventAutoHideAsync();
@@ -40,12 +41,14 @@ export default function RootLayout() {
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
+      <LanguageProvider>
       <ContentProvider>
         <GameProvider>
           <BackgroundMusic />
           <Stack screenOptions={{ headerShown: false, animation: "slide_from_right" }} />
         </GameProvider>
       </ContentProvider>
+      </LanguageProvider>
     </GestureHandlerRootView>
   );
 }

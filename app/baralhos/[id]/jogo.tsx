@@ -11,6 +11,8 @@ import { SwipeCard, SwipeCardHandle } from "../../../components/SwipeCard";
 import { VoteCard } from "../../../components/VoteCard";
 import { useContent, useDeckCards } from "../../../context/ContentContext";
 import { useGame } from "../../../context/GameContext";
+import { useT } from "../../../context/LanguageContext";
+import { plural } from "../../../lib/i18n";
 import { useCardFeedback } from "../../../hooks/useCardFeedback";
 import { GameCard, isVoteCard, MIX_DECK_ID, VOTE_DECK_ID, voteShare } from "../../../lib/types";
 import { colors, fonts, inkOn } from "../../../theme";
@@ -31,6 +33,7 @@ export default function GameScreen() {
   const router = useRouter();
   const { players, settings } = useGame();
   const { getDeckMeta, mixSelection } = useContent();
+  const t = useT();
   const deck = getDeckMeta(id);
   const deckCards = useDeckCards(id);
   const hasVotes =
@@ -90,7 +93,7 @@ export default function GameScreen() {
     return (
       <ScreenView background={deck.color} statusBar={ink === colors.branco ? "light" : "dark"}>
         <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-          <Text style={{ fontFamily: fonts.display, fontSize: 24, color: ink }}>Embaralhando…</Text>
+          <Text style={{ fontFamily: fonts.display, fontSize: 24, color: ink }}>{t("jogo.embaralhando")}</Text>
         </View>
       </ScreenView>
     );
@@ -170,11 +173,11 @@ export default function GameScreen() {
       {/* Topo: sair e progresso */}
       <View style={{ paddingHorizontal: 20, paddingTop: 8 }}>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-          <Pressable onPress={() => setGameOver(true)} hitSlop={12} accessibilityRole="button" accessibilityLabel="Encerrar partida e ver o placar">
-            <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, color: ink }}>Encerrar</Text>
+          <Pressable onPress={() => setGameOver(true)} hitSlop={12} accessibilityRole="button" accessibilityLabel={t("jogo.encerrarA11y")}>
+            <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, color: ink }}>{t("jogo.encerrar")}</Text>
           </Pressable>
           <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, color: ink }}>
-            {index + 1} de {cards.length}
+            {t("jogo.progresso", { n: index + 1, total: cards.length })}
           </Text>
         </View>
         <View
@@ -215,7 +218,7 @@ export default function GameScreen() {
               accessibilityLiveRegion="polite"
               numberOfLines={1}
             >
-              Vez de {player.name}
+              {t("jogo.vezDe", { nome: player.name })}
             </Text>
 
             {/* Monte por baixo + carta da vez */}
@@ -244,8 +247,8 @@ export default function GameScreen() {
               <Button
                 style={{ flex: 1 }}
                 variant="branco"
-                label="Passou"
-                detail={doses ? `${doses} ${doses === 1 ? "dose" : "doses"}` : undefined}
+                label={t("jogo.passou")}
+                detail={doses ? plural(t, doses, "jogo.dose", "jogo.doses") : undefined}
                 onPress={() => cardRef.current?.fling(false)}
                 disabled={flying}
                 testID="passou"
@@ -253,7 +256,7 @@ export default function GameScreen() {
               <Button
                 style={{ flex: 1 }}
                 variant="preto"
-                label="Cumpriu"
+                label={t("jogo.cumpriu")}
                 detail={card ? `+${card.points}` : undefined}
                 onPress={() => cardRef.current?.fling(true)}
                 disabled={flying}
@@ -262,7 +265,7 @@ export default function GameScreen() {
             </View>
             {index === 0 ? (
               <Text style={{ fontFamily: fonts.body, fontSize: 13, color: ink, opacity: 0.8, textAlign: "center", marginTop: 8 }}>
-                Também dá pra arrastar a carta pro lado.
+                {t("jogo.dicaArrastar")}
               </Text>
             ) : null}
           </>

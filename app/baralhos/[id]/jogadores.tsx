@@ -7,6 +7,8 @@ import { Header } from "../../../components/Header";
 import { ScreenView } from "../../../components/ScreenView";
 import { Player, useGame } from "../../../context/GameContext";
 import { useContent } from "../../../context/ContentContext";
+import { useT } from "../../../context/LanguageContext";
+import { plural } from "../../../lib/i18n";
 import { audienceLabel, playersFit } from "../../../lib/types";
 import { CHIP_COLORS, colors, fonts } from "../../../theme";
 
@@ -19,6 +21,7 @@ export default function Players() {
   const { getDeckMeta } = useContent();
   const deck = getDeckMeta(id);
   const { players, setPlayers } = useGame();
+  const t = useT();
 
   const [name, setName] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -28,11 +31,11 @@ export default function Players() {
     const trimmed = name.trim();
     if (!trimmed) return;
     if (players.length >= MAX_PLAYERS) {
-      setError(`O limite é de ${MAX_PLAYERS} jogadores.`);
+      setError(t("jogadores.limite", { n: MAX_PLAYERS }));
       return;
     }
     if (players.some((p) => p.name.toLowerCase() === trimmed.toLowerCase())) {
-      setError(`Já tem alguém chamado ${trimmed}. Use um apelido diferente.`);
+      setError(t("jogadores.repetido", { nome: trimmed }));
       return;
     }
     const used = players.map((p) => p.color);
@@ -55,9 +58,9 @@ export default function Players() {
   const fit = playersFit(deck?.audience);
   const fitHint =
     fit === "casal" && players.length > 2
-      ? "Esse baralho foi pensado pra casal. Com mais gente, algumas cartas podem não fazer sentido."
+      ? t("jogadores.avisoCasal")
       : fit === "galera" && players.length === 2
-        ? "Dá pra jogar a dois, mas esse baralho fica melhor com 3 ou mais pessoas."
+        ? t("jogadores.avisoGalera")
         : null;
   const who = audienceLabel(deck?.audience);
 
@@ -71,7 +74,7 @@ export default function Players() {
           contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 24 }}
           ListHeaderComponent={
             <View>
-              <Header title="Quem vai jogar?" subtitle={deck ? `Baralho ${deck.name}${who ? ` · ${who}` : ""}` : undefined} backLabel="Baralhos" />
+              <Header title={t("jogadores.titulo")} subtitle={deck ? `${t("jogadores.baralho", { nome: deck.name })}${who ? ` · ${who}` : ""}` : undefined} backLabel={t("comum.baralhosVoltar")} />
               <View
                 style={{
                   flexDirection: "row",
@@ -86,23 +89,23 @@ export default function Players() {
                 <TextInput
                   ref={inputRef}
                   value={name}
-                  onChangeText={(t) => {
-                    setName(t);
+                  onChangeText={(v) => {
+                    setName(v);
                     if (error) setError(null);
                   }}
                   onSubmitEditing={addPlayer}
-                  placeholder="Nome ou apelido"
+                  placeholder={t("jogadores.placeholder")}
                   placeholderTextColor={colors.tintaSuave}
                   returnKeyType="done"
                   submitBehavior="submit"
                   maxLength={16}
-                  accessibilityLabel="Nome do jogador"
+                  accessibilityLabel={t("jogadores.nomeA11y")}
                   style={{ flex: 1, height: 48, fontFamily: fonts.bodyBold, fontSize: 18, color: colors.tinta }}
                 />
                 <Pressable
                   onPress={addPlayer}
                   accessibilityRole="button"
-                  accessibilityLabel="Adicionar jogador"
+                  accessibilityLabel={t("jogadores.adicionarA11y")}
                   style={({ pressed }) => ({
                     height: 48,
                     paddingHorizontal: 18,
@@ -112,7 +115,7 @@ export default function Players() {
                     opacity: pressed ? 0.75 : 1,
                   })}
                 >
-                  <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 16, color: colors.louca }}>Adicionar</Text>
+                  <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 16, color: colors.louca }}>{t("jogadores.adicionar")}</Text>
                 </Pressable>
               </View>
               <Text
@@ -124,7 +127,7 @@ export default function Players() {
                   minHeight: 20,
                 }}
               >
-                {error ?? `${players.length} de ${MAX_PLAYERS} jogadores`}
+                {error ?? t("jogadores.contagem", { n: players.length, max: MAX_PLAYERS })}
               </Text>
               {fitHint ? (
                 <View style={{ backgroundColor: colors.branco, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 10, marginBottom: 12 }}>
@@ -135,7 +138,7 @@ export default function Players() {
           }
           ListEmptyComponent={
             <Text style={{ fontFamily: fonts.body, fontSize: 16, lineHeight: 23, color: colors.tinta, marginTop: 8 }}>
-              Adicione pelo menos duas pessoas. A ordem da lista é a ordem das jogadas.
+              {t("jogadores.vazio")}
             </Text>
           }
           renderItem={({ item }) => (
@@ -149,9 +152,9 @@ export default function Players() {
             >
               <Chip color={item.color} label={item.name[0].toUpperCase()} size={46} />
               <Text style={{ flex: 1, fontFamily: fonts.bodyBlack, fontSize: 20, color: colors.tinta }}>{item.name}</Text>
-              <Pressable onPress={() => removePlayer(item.id)} hitSlop={10} accessibilityRole="button" accessibilityLabel={`Remover ${item.name}`}>
+              <Pressable onPress={() => removePlayer(item.id)} hitSlop={10} accessibilityRole="button" accessibilityLabel={t("jogadores.removerA11y", { nome: item.name })}>
                 <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, color: colors.tintaSuave, textDecorationLine: "underline" }}>
-                  Remover
+                  {t("jogadores.remover")}
                 </Text>
               </Pressable>
             </View>
@@ -160,7 +163,7 @@ export default function Players() {
 
         <View style={{ paddingHorizontal: 24, paddingTop: 8, paddingBottom: 12 }}>
           <Button
-            label={missing > 0 ? `Falta${missing > 1 ? "m" : ""} ${missing} jogador${missing > 1 ? "es" : ""}` : "Continuar"}
+            label={missing > 0 ? plural(t, missing, "jogadores.falta1", "jogadores.faltam") : t("boasVindas.continuar")}
             size="lg"
             disabled={missing > 0}
             onPress={() => router.push({ pathname: "/baralhos/[id]", params: { id } })}

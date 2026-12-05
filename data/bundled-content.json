@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T17:25:34.214Z",
+ "generatedAt": "2026-12-05T10:34:02.070Z",
  "decks": [
   {
    "id": "basico",
@@ -13,9 +13,21 @@
    "isFree": true,
    "priceCents": null,
    "storeProductId": null,
+   "i18n": {
+    "en": {
+     "name": "Basic",
+     "description": "For a group at a party or at home: lots of laughs without going too far",
+     "notice": null
+    },
+    "es": {
+     "name": "Básico",
+     "description": "Para el grupo en una fiesta o en casa: reír mucho sin pasarse",
+     "notice": null
+    }
+   },
    "cardCount": 30,
    "unlocked": true,
-   "updatedAt": "2026-12-02T17:25:34.214Z"
+   "updatedAt": "2026-12-05T10:34:02.070Z"
   },
   {
    "id": "esquentando",
@@ -29,9 +41,21 @@
    "isFree": false,
    "priceCents": 690,
    "storeProductId": "vira.baralho.esquentando",
+   "i18n": {
+    "en": {
+     "name": "Heating Up",
+     "description": "For a flirty circle, once the party's warmed up",
+     "notice": "Physical contact only with people who are up for it. Anyone can refuse a card, no explanation needed."
+    },
+    "es": {
+     "name": "Subiendo la temperatura",
+     "description": "Para una ronda con ambiente de coqueteo, cuando la fiesta ya se calentó",
+     "notice": "Contacto físico solo con quien se anime. Cualquiera puede rechazar una carta, sin dar explicaciones."
+    }
+   },
    "cardCount": 63,
    "unlocked": false,
-   "updatedAt": "2026-12-02T17:25:34.214Z"
+   "updatedAt": "2026-12-05T10:34:02.070Z"
   },
   {
    "id": "quem-e-mais-provavel",
@@ -45,9 +69,21 @@
    "isFree": true,
    "priceCents": null,
    "storeProductId": null,
+   "i18n": {
+    "en": {
+     "name": "Who's Most Likely",
+     "description": "For friends who know each other well to vote and roast each other",
+     "notice": "Voting cards: count to 3 and everyone points at someone at the same time."
+    },
+    "es": {
+     "name": "¿Quién es más probable?",
+     "description": "Para el grupo que se conoce bien y quiere votar y molestarse entre sí",
+     "notice": "Cartas de votación: cuenten hasta 3 y todos señalan a alguien al mismo tiempo."
+    }
+   },
    "cardCount": 40,
    "unlocked": true,
-   "updatedAt": "2026-12-02T17:25:34.214Z"
+   "updatedAt": "2026-12-05T10:34:02.070Z"
   },
   {
    "id": "mais-provavel-casal",
@@ -61,9 +97,21 @@
    "isFree": false,
    "priceCents": 690,
    "storeProductId": "vira.baralho.mais_provavel_casal",
+   "i18n": {
+    "en": {
+     "name": "Most Likely: Couples",
+     "description": "For couples to vote on which of you does what",
+     "notice": "Voting cards: count to 3 and everyone points at someone at the same time."
+    },
+    "es": {
+     "name": "Más probable: pareja",
+     "description": "Para que la pareja vote quién de los dos hace cada cosa",
+     "notice": "Cartas de votación: cuenten hasta 3 y todos señalan a alguien al mismo tiempo."
+    }
+   },
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-02T17:25:34.214Z"
+   "updatedAt": "2026-12-05T10:34:02.070Z"
   },
   {
    "id": "mais-provavel-picante",
@@ -77,9 +125,21 @@
    "isFree": false,
    "priceCents": 690,
    "storeProductId": "vira.baralho.mais_provavel_picante",
+   "i18n": {
+    "en": {
+     "name": "Most Likely: Spicy",
+     "description": "For the group to vote on who's the naughtiest in the circle",
+     "notice": "Voting cards: count to 3 and everyone points at someone at the same time."
+    },
+    "es": {
+     "name": "Más probable: picante",
+     "description": "Para que el grupo vote quién de la ronda es el más atrevido",
+     "notice": "Cartas de votación: cuenten hasta 3 y todos señalan a alguien al mismo tiempo."
+    }
+   },
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-02T17:25:34.214Z"
+   "updatedAt": "2026-12-05T10:34:02.070Z"
   },
   {
    "id": "mais-provavel-firma",
@@ -93,9 +153,21 @@
    "isFree": false,
    "priceCents": 690,
    "storeProductId": "vira.baralho.mais_provavel_firma",
+   "i18n": {
+    "en": {
+     "name": "Most Likely: Work Edition",
+     "description": "For coworkers at happy hour",
+     "notice": "Voting cards: count to 3 and everyone points at someone at the same time."
+    },
+    "es": {
+     "name": "Más probable: la oficina",
+     "description": "Para compañeros de trabajo en el after office",
+     "notice": "Cartas de votación: cuenten hasta 3 y todos señalan a alguien al mismo tiempo."
+    }
+   },
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-02T17:25:34.214Z"
+   "updatedAt": "2026-12-05T10:34:02.070Z"
   },
   {
    "id": "na-mesa-do-bar",
@@ -109,9 +181,21 @@
    "isFree": false,
    "priceCents": 690,
    "storeProductId": "vira.baralho.na_mesa_do_bar",
+   "i18n": {
+    "en": {
+     "name": "At the Bar",
+     "description": "For friends at the bar table, between one beer and the next",
+     "notice": null
+    },
+    "es": {
+     "name": "En la mesa del bar",
+     "description": "Para amigos en la mesa del bar, entre una cerveza y otra",
+     "notice": null
+    }
+   },
    "cardCount": 42,
    "unlocked": false,
-   "updatedAt": "2026-12-02T17:25:34.214Z"
+   "updatedAt": "2026-12-05T10:34:02.070Z"
   },
   {
    "id": "nao-julgamos",
@@ -125,9 +209,21 @@
    "isFree": true,
    "priceCents": null,
    "storeProductId": null,
+   "i18n": {
+    "en": {
+     "name": "No Judgment",
+     "description": "For close friends to share what they've never told anyone",
+     "notice": "Nobody has to answer. If you don't want to, just pass your turn."
+    },
+    "es": {
+     "name": "Sin juzgar",
+     "description": "Para amigos cercanos que cuentan lo que nunca contaron",
+     "notice": "Nadie está obligado a responder. Quien no quiera, pasa el turno."
+    }
+   },
    "cardCount": 25,
    "unlocked": true,
-   "updatedAt": "2026-12-02T17:25:34.214Z"
+   "updatedAt": "2026-12-05T10:34:02.070Z"
   },
   {
    "id": "relacionamento-aberto",
@@ -141,9 +237,21 @@
    "isFree": false,
    "priceCents": 690,
    "storeProductId": "vira.baralho.relacionamento_aberto",
+   "i18n": {
+    "en": {
+     "name": "Open Relationship",
+     "description": "For couples to talk about opening up, calmly and honestly",
+     "notice": null
+    },
+    "es": {
+     "name": "Relación abierta",
+     "description": "Para que la pareja hable de abrir la relación, con calma y sinceridad",
+     "notice": null
+    }
+   },
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-02T17:25:34.214Z"
+   "updatedAt": "2026-12-05T10:34:02.070Z"
   },
   {
    "id": "se-conhecendo",
@@ -157,9 +265,21 @@
    "isFree": false,
    "priceCents": 690,
    "storeProductId": "vira.baralho.se_conhecendo",
+   "i18n": {
+    "en": {
+     "name": "Getting to Know You",
+     "description": "To break the ice: first dates, new people or couples",
+     "notice": null
+    },
+    "es": {
+     "name": "Conociéndonos",
+     "description": "Para romper el hielo: primera cita, gente nueva o pareja",
+     "notice": null
+    }
+   },
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-02T17:25:34.214Z"
+   "updatedAt": "2026-12-05T10:34:02.070Z"
   },
   {
    "id": "com-um-vinho",
@@ -173,9 +293,21 @@
    "isFree": false,
    "priceCents": 690,
    "storeProductId": "vira.baralho.com_um_vinho",
+   "i18n": {
+    "en": {
+     "name": "Over a Glass of Wine",
+     "description": "For quiet nights, as a couple or with friends, having real conversations",
+     "notice": null
+    },
+    "es": {
+     "name": "Con un vino",
+     "description": "Para noches tranquilas, en pareja o con amigos, conversando de verdad",
+     "notice": null
+    }
+   },
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-02T17:25:34.214Z"
+   "updatedAt": "2026-12-05T10:34:02.070Z"
   },
   {
    "id": "amizade-colorida",
@@ -189,9 +321,21 @@
    "isFree": false,
    "priceCents": 690,
    "storeProductId": "vira.baralho.amizade_colorida",
+   "i18n": {
+    "en": {
+     "name": "Friends with Benefits",
+     "description": "For friends with chemistry, when the friendship is turning into something more",
+     "notice": null
+    },
+    "es": {
+     "name": "Amigos con derechos",
+     "description": "Para amigos con química, cuando la amistad se está convirtiendo en algo más",
+     "notice": null
+    }
+   },
    "cardCount": 39,
    "unlocked": false,
-   "updatedAt": "2026-12-02T17:25:34.214Z"
+   "updatedAt": "2026-12-05T10:34:02.070Z"
   },
   {
    "id": "vai-pegar-fogo",
@@ -205,9 +349,21 @@
    "isFree": false,
    "priceCents": 690,
    "storeProductId": "vira.baralho.vai_pegar_fogo",
+   "i18n": {
+    "en": {
+     "name": "Things Get Hot",
+     "description": "For couples alone, turning up the heat little by little",
+     "notice": null
+    },
+    "es": {
+     "name": "Va a arder",
+     "description": "Para la pareja a solas, subiendo la temperatura poco a poco",
+     "notice": null
+    }
+   },
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-02T17:25:34.214Z"
+   "updatedAt": "2026-12-05T10:34:02.070Z"
   },
   {
    "id": "desafios-hardcore",
@@ -221,9 +377,21 @@
    "isFree": false,
    "priceCents": 690,
    "storeProductId": "vira.baralho.desafios_hardcore",
+   "i18n": {
+    "en": {
+     "name": "Hardcore Dares",
+     "description": "For a competitive crowd to see who can handle the toughest dares",
+     "notice": "Strength and balance dares: only do them if you feel fine and have space. You can pass anytime."
+    },
+    "es": {
+     "name": "Retos hardcore",
+     "description": "Para el grupo competitivo que quiere ver quién aguanta los retos más difíciles",
+     "notice": "Retos de fuerza y equilibrio: hazlos solo si te sientes bien y hay espacio. Puedes pasar cuando quieras."
+    }
+   },
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-02T17:25:34.214Z"
+   "updatedAt": "2026-12-05T10:34:02.070Z"
   },
   {
    "id": "voce-nao-vai-aguentar",
@@ -237,9 +405,21 @@
    "isFree": false,
    "priceCents": 690,
    "storeProductId": "vira.baralho.voce_nao_vai_aguentar",
+   "i18n": {
+    "en": {
+     "name": "You Can't Handle It",
+     "description": "For shameless friends to see how far they'll go",
+     "notice": null
+    },
+    "es": {
+     "name": "No vas a aguantar",
+     "description": "Para amigos sin nada de vergüenza que quieren ver hasta dónde llegan",
+     "notice": null
+    }
+   },
    "cardCount": 39,
    "unlocked": false,
-   "updatedAt": "2026-12-02T17:25:34.214Z"
+   "updatedAt": "2026-12-05T10:34:02.070Z"
   },
   {
    "id": "sem-filtro",
@@ -253,9 +433,21 @@
    "isFree": false,
    "priceCents": 690,
    "storeProductId": "vira.baralho.sem_filtro",
+   "i18n": {
+    "en": {
+     "name": "💦",
+     "description": "For couples alone, on a night with no limits",
+     "notice": null
+    },
+    "es": {
+     "name": "💦",
+     "description": "Para la pareja a solas, en una noche sin límites",
+     "notice": null
+    }
+   },
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-02T17:25:34.214Z"
+   "updatedAt": "2026-12-05T10:34:02.070Z"
   },
   {
    "id": "na-cama",
@@ -269,9 +461,21 @@
    "isFree": false,
    "priceCents": 690,
    "storeProductId": "vira.baralho.na_cama",
+   "i18n": {
+    "en": {
+     "name": "In Bed",
+     "description": "For couples in the bedroom, trying new positions and new things",
+     "notice": "Agree beforehand on what's okay. Either of you can veto a card, no explanation needed."
+    },
+    "es": {
+     "name": "En la cama",
+     "description": "Para la pareja en el cuarto, probando posiciones y cosas nuevas",
+     "notice": "Acuerden antes qué se vale. Cualquiera de los dos puede vetar una carta, sin explicar."
+    }
+   },
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-02T17:25:34.214Z"
+   "updatedAt": "2026-12-05T10:34:02.070Z"
   }
  ],
  "cards": {
@@ -285,7 +489,17 @@
     "intensity": "leve",
     "points": 2,
     "doses": 2,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Pop diva",
+      "text": "Give your best Poker Face performance"
+     },
+     "es": {
+      "title": "Diva pop",
+      "text": "Haz tu mejor show de Poker Face"
+     }
+    }
    },
    {
     "id": "basico-002",
@@ -296,7 +510,17 @@
     "intensity": "leve",
     "points": 3,
     "doses": 3,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "The influencer",
+      "text": "Post the last photo in your gallery to your story"
+     },
+     "es": {
+      "title": "El influencer",
+      "text": "Sube a tu historia la última foto de tu galería"
+     }
+    }
    },
    {
     "id": "basico-003",
@@ -307,7 +531,17 @@
     "intensity": "leve",
     "points": 2,
     "doses": 2,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Little chick",
+      "text": "Sing \"Old MacDonald Had a Farm\" out loud, animal noises included"
+     },
+     "es": {
+      "title": "El pollito pío",
+      "text": "Canta \"La Vaca Lola\" en voz alta"
+     }
+    }
    },
    {
     "id": "basico-006",
@@ -318,7 +552,17 @@
     "intensity": "leve",
     "points": 4,
     "doses": 3,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Blind mouse",
+      "text": "Play one round blindfolded"
+     },
+     "es": {
+      "title": "Ratón ciego",
+      "text": "Juega una ronda con los ojos vendados"
+     }
+    }
    },
    {
     "id": "basico-009",
@@ -329,7 +573,17 @@
     "intensity": "leve",
     "points": 3,
     "doses": 2,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Amateur commentator",
+      "text": "Narrate someone at the table drinking like it's a World Cup final"
+     },
+     "es": {
+      "title": "Narrador amateur",
+      "text": "Narra a alguien de la mesa tomando como si fuera una final del Mundial"
+     }
+    }
    },
    {
     "id": "basico-010",
@@ -340,7 +594,17 @@
     "intensity": "leve",
     "points": 4,
     "doses": 2,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "The Oracle",
+      "text": "Answer a question from the person on your left"
+     },
+     "es": {
+      "title": "El Oráculo",
+      "text": "Responde una pregunta de la persona a tu izquierda"
+     }
+    }
    },
    {
     "id": "basico-011",
@@ -351,7 +615,17 @@
     "intensity": "leve",
     "points": 4,
     "doses": 2,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Scissorhands",
+      "text": "Try to eat or drink something using only your elbows, no hands."
+     },
+     "es": {
+      "title": "Manos de tijera",
+      "text": "Intenta comer o tomar algo usando solo los codos, sin las manos."
+     }
+    }
    },
    {
     "id": "basico-012",
@@ -362,7 +636,17 @@
     "intensity": "leve",
     "points": 4,
     "doses": 2,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Live soundtrack",
+      "text": "Pick a friend and make sound effects for every move they make."
+     },
+     "es": {
+      "title": "Banda sonora en vivo",
+      "text": "Elige a un amigo y hazle efectos de sonido a cada movimiento que haga."
+     }
+    }
    },
    {
     "id": "basico-013",
@@ -373,7 +657,17 @@
     "intensity": "leve",
     "points": 3,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Human shadow",
+      "text": "Pick someone and copy every single gesture they make for the next minute."
+     },
+     "es": {
+      "title": "Sombra humana",
+      "text": "Elige a alguien e imita exactamente todos sus gestos durante el próximo minuto."
+     }
+    }
    },
    {
     "id": "basico-014",
@@ -384,7 +678,17 @@
     "intensity": "leve",
     "points": 5,
     "doses": 3,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Random compliment",
+      "text": "Call the third contact in your WhatsApp and give their ears an over-the-top compliment."
+     },
+     "es": {
+      "title": "Elogio al azar",
+      "text": "Llama al tercer contacto de tu WhatsApp y elogia intensamente sus orejas."
+     }
+    }
    },
    {
     "id": "basico-015",
@@ -395,7 +699,17 @@
     "intensity": "leve",
     "points": 2,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Master of ceremonies",
+      "text": "Announce someone's arrival like it's a red-carpet gala."
+     },
+     "es": {
+      "title": "Maestro de ceremonias",
+      "text": "Anuncia la llegada de alguien como si fuera una gala de alfombra roja."
+     }
+    }
    },
    {
     "id": "basico-016",
@@ -406,7 +720,17 @@
     "intensity": "leve",
     "points": 4,
     "doses": 2,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Oscar speech",
+      "text": "Stand on a chair and give a thank-you speech for winning the \"Funniest Person\" award."
+     },
+     "es": {
+      "title": "Discurso del Oscar",
+      "text": "Súbete a una silla y da un discurso de agradecimiento por ganar el premio a \"La persona más graciosa\"."
+     }
+    }
    },
    {
     "id": "basico-017",
@@ -417,7 +741,17 @@
     "intensity": "leve",
     "points": 3,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Telemarketing",
+      "text": "Try to sell someone a used napkin like it's a revolutionary luxury product."
+     },
+     "es": {
+      "title": "Telemarketing",
+      "text": "Intenta venderle a alguien una servilleta usada como si fuera un producto de lujo revolucionario."
+     }
+    }
    },
    {
     "id": "basico-018",
@@ -428,7 +762,17 @@
     "intensity": "leve",
     "points": 5,
     "doses": 3,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Number one fan",
+      "text": "Point at someone and scream: \"OH MY GOD, I LOVE YOU!\""
+     },
+     "es": {
+      "title": "Fan número uno",
+      "text": "Señala a alguien y grita: \"¡DIOS MÍO, TE AMO!\""
+     }
+    }
    },
    {
     "id": "basico-019",
@@ -439,7 +783,17 @@
     "intensity": "leve",
     "points": 5,
     "doses": 3,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "The gym physicist",
+      "text": "Explain the theory of relativity while striking bodybuilder poses"
+     },
+     "es": {
+      "title": "El físico fisicoculturista",
+      "text": "Explica la teoría de la relatividad haciendo poses de fisicoculturista"
+     }
+    }
    },
    {
     "id": "basico-020",
@@ -450,7 +804,17 @@
     "intensity": "leve",
     "points": 5,
     "doses": 3,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Prank call",
+      "text": "Prank call a friend who isn't playing"
+     },
+     "es": {
+      "title": "La broma telefónica",
+      "text": "Hazle una broma telefónica a un amigo que no esté jugando"
+     }
+    }
    },
    {
     "id": "basico-021",
@@ -461,7 +825,17 @@
     "intensity": "leve",
     "points": 5,
     "doses": 3,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Family first",
+      "text": "Send a random picture to a close relative and wait for the reply"
+     },
+     "es": {
+      "title": "La familia es primero",
+      "text": "Mándale una imagen al azar a un familiar cercano y espera la respuesta"
+     }
+    }
    },
    {
     "id": "basico-022",
@@ -472,7 +846,17 @@
     "intensity": "leve",
     "points": 5,
     "doses": 3,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Gallery roulette",
+      "text": "Show the group the last six photos in your phone's gallery."
+     },
+     "es": {
+      "title": "Ruleta de galería",
+      "text": "Muéstrale al grupo las últimas seis fotos de la galería de tu celular."
+     }
+    }
    },
    {
     "id": "basico-024",
@@ -483,7 +867,17 @@
     "intensity": "leve",
     "points": 5,
     "doses": 3,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "The social media manager",
+      "text": "Take a photo with the players and post it to your story with the caption \"Vira!\""
+     },
+     "es": {
+      "title": "El community manager",
+      "text": "Tómate una foto con los jugadores y súbela a tu historia con el texto \"Vira!\""
+     }
+    }
    },
    {
     "id": "basico-028",
@@ -494,7 +888,17 @@
     "intensity": "leve",
     "points": 2,
     "doses": 2,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Backwards names",
+      "text": "Say every player's name backwards"
+     },
+     "es": {
+      "title": "Nombres al revés",
+      "text": "Di el nombre de todos los jugadores, pero al revés"
+     }
+    }
    },
    {
     "id": "basico-030",
@@ -505,7 +909,17 @@
     "intensity": "leve",
     "points": 2,
     "doses": 2,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Suspicious comment",
+      "text": "Comment on the first photo of someone you follow on Instagram, chosen by the group (no celebrities)"
+     },
+     "es": {
+      "title": "Comentario sospechoso",
+      "text": "Comenta la primera foto de alguien que sigues en Instagram, elegido por el grupo (no valen famosos)"
+     }
+    }
    },
    {
     "id": "basico-034",
@@ -516,7 +930,17 @@
     "intensity": "leve",
     "points": 3,
     "doses": 3,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Mystery apology",
+      "text": "Call someone you know and start apologizing without saying why"
+     },
+     "es": {
+      "title": "Disculpa misteriosa",
+      "text": "Llama a alguien que conozcas y empieza a pedirle perdón sin decir por qué"
+     }
+    }
    },
    {
     "id": "basico-035",
@@ -527,7 +951,17 @@
     "intensity": "leve",
     "points": 2,
     "doses": 2,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Dance break",
+      "text": "Dance like you're the star of a reggaeton music video"
+     },
+     "es": {
+      "title": "Perreo obligatorio",
+      "text": "Baila un reguetón como si estuvieras en el video musical"
+     }
+    }
    },
    {
     "id": "basico-039",
@@ -538,7 +972,17 @@
     "intensity": "leve",
     "points": 3,
     "doses": 3,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Mystery potion",
+      "text": "Drink a mix made by the group"
+     },
+     "es": {
+      "title": "Poción misteriosa",
+      "text": "Tómate una mezcla preparada por el grupo"
+     }
+    }
    },
    {
     "id": "basico-041",
@@ -549,7 +993,17 @@
     "intensity": "leve",
     "points": 3,
     "doses": 3,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Ex message",
+      "text": "Send a friend the message \"I'm still in love with my ex\""
+     },
+     "es": {
+      "title": "Mensaje del ex",
+      "text": "Mándale a un amigo el mensaje \"todavía amo a mi ex\""
+     }
+    }
    },
    {
     "id": "basico-042",
@@ -560,7 +1014,17 @@
     "intensity": "leve",
     "points": 3,
     "doses": 3,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Self-exposed",
+      "text": "Write a message trash-talking a friend and send it to that same friend"
+     },
+     "es": {
+      "title": "Autoexpuesto",
+      "text": "Escribe un mensaje hablando mal de un amigo y mándaselo a él mismo"
+     }
+    }
    },
    {
     "id": "basico-043",
@@ -571,7 +1035,17 @@
     "intensity": "leve",
     "points": 2,
     "doses": 2,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Instant cardio",
+      "text": "Do 50 jumping jacks"
+     },
+     "es": {
+      "title": "Cardio instantáneo",
+      "text": "Haz 50 saltos de tijera"
+     }
+    }
    },
    {
     "id": "basico-044",
@@ -582,7 +1056,17 @@
     "intensity": "leve",
     "points": 2,
     "doses": 2,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Throwback choreo",
+      "text": "Dance the choreography of a song from your childhood"
+     },
+     "es": {
+      "title": "Coreografía nostálgica",
+      "text": "Baila la coreografía de una canción de tu infancia"
+     }
+    }
    },
    {
     "id": "basico-045",
@@ -593,7 +1077,17 @@
     "intensity": "leve",
     "points": 3,
     "doses": 3,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Story singer",
+      "text": "Post a video of yourself singing on your Instagram stories"
+     },
+     "es": {
+      "title": "Cantante de historias",
+      "text": "Publica un video tuyo cantando en tus historias de Instagram"
+     }
+    }
    },
    {
     "id": "basico-046",
@@ -604,7 +1098,17 @@
     "intensity": "leve",
     "points": 3,
     "doses": 3,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Stranger compliment",
+      "text": "Compliment a stranger on the street"
+     },
+     "es": {
+      "title": "Elogio a un desconocido",
+      "text": "Elogia a una persona desconocida en la calle"
+     }
+    }
    }
   ],
   "quem-e-mais-provavel": [
@@ -617,7 +1121,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Forgotten birthday",
+      "text": "forget their best friend's birthday?"
+     },
+     "es": {
+      "title": "Cumpleaños olvidado",
+      "text": "olvide el cumpleaños de su mejor amigo?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-002",
@@ -628,7 +1142,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Karaoke tears",
+      "text": "cry at karaoke?"
+     },
+     "es": {
+      "title": "Karaoke emotivo",
+      "text": "llore en el karaoke?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-003",
@@ -639,7 +1163,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 2,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Relapse",
+      "text": "text their ex tonight?"
+     },
+     "es": {
+      "title": "Recaída",
+      "text": "le escriba a su ex esta noche?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-004",
@@ -650,7 +1184,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Sleeping beauty",
+      "text": "fall asleep first at the party?"
+     },
+     "es": {
+      "title": "Bella durmiente",
+      "text": "se quede dormido primero en la fiesta?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-005",
@@ -661,7 +1205,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Viral",
+      "text": "become internet famous?"
+     },
+     "es": {
+      "title": "Viral",
+      "text": "se haga famoso en internet?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-006",
@@ -672,7 +1226,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Human GPS",
+      "text": "get lost on the way home?"
+     },
+     "es": {
+      "title": "GPS humano",
+      "text": "se pierda volviendo a casa?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-007",
@@ -683,7 +1247,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Altar",
+      "text": "get married first?"
+     },
+     "es": {
+      "title": "Altar",
+      "text": "se case primero?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-008",
@@ -694,7 +1268,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Official meme",
+      "text": "become the group's meme?"
+     },
+     "es": {
+      "title": "Meme oficial",
+      "text": "se convierta en el meme del grupo?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-009",
@@ -705,7 +1289,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Last call",
+      "text": "order one last round?"
+     },
+     "es": {
+      "title": "La última y nos vamos",
+      "text": "pida la última ronda?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-010",
@@ -716,7 +1310,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 2,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Irish goodbye",
+      "text": "disappear from the party without telling anyone?"
+     },
+     "es": {
+      "title": "Despedida a la francesa",
+      "text": "desaparezca de la fiesta sin avisar?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-011",
@@ -727,7 +1331,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Podcast",
+      "text": "reply to a voice message with a five-minute one?"
+     },
+     "es": {
+      "title": "Podcast",
+      "text": "responda un audio con otro de cinco minutos?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-012",
@@ -738,7 +1352,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Cat person",
+      "text": "adopt ten cats?"
+     },
+     "es": {
+      "title": "Gatero",
+      "text": "adopte diez gatos?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-013",
@@ -749,7 +1373,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 2,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Table stage",
+      "text": "dance on top of the table?"
+     },
+     "es": {
+      "title": "Escenario improvisado",
+      "text": "baile arriba de la mesa?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-014",
@@ -760,7 +1394,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Where's my phone",
+      "text": "leave their phone at the bar?"
+     },
+     "es": {
+      "title": "¿Y mi celular?",
+      "text": "olvide el celular en el bar?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-015",
@@ -771,7 +1415,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Fashionably late",
+      "text": "show up late to their own wedding?"
+     },
+     "es": {
+      "title": "Impuntual",
+      "text": "llegue tarde a su propia boda?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-016",
@@ -782,7 +1436,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Forever 25",
+      "text": "lie about their age?"
+     },
+     "es": {
+      "title": "Eterno 25",
+      "text": "mienta sobre su edad?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-017",
@@ -793,7 +1457,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Overnight millionaire",
+      "text": "win the lottery and blow it all in a month?"
+     },
+     "es": {
+      "title": "Millonario relámpago",
+      "text": "gane la lotería y se lo gaste todo en un mes?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-018",
@@ -804,7 +1478,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 2,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Family drama",
+      "text": "start a fight in the family group chat?"
+     },
+     "es": {
+      "title": "Drama familiar",
+      "text": "empiece una pelea en el grupo de la familia?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-019",
@@ -815,7 +1499,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Lunch thief",
+      "text": "eat someone else's food from the fridge?"
+     },
+     "es": {
+      "title": "Ladrón de comida",
+      "text": "se coma la comida de otros del refrigerador?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-020",
@@ -826,7 +1520,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Vacation romance",
+      "text": "fall in love on a trip?"
+     },
+     "es": {
+      "title": "Romance de vacaciones",
+      "text": "se enamore en un viaje?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-021",
@@ -837,7 +1541,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Life coach",
+      "text": "become a life coach?"
+     },
+     "es": {
+      "title": "Coach",
+      "text": "se vuelva coach?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-022",
@@ -848,7 +1562,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Nervous laugh",
+      "text": "laugh at a serious moment?"
+     },
+     "es": {
+      "title": "Risa nerviosa",
+      "text": "se ría en un momento serio?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-023",
@@ -859,7 +1583,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 2,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Detective",
+      "text": "look at their crush's photos from ten years ago?"
+     },
+     "es": {
+      "title": "Detective",
+      "text": "vea las fotos de su crush de hace diez años?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-024",
@@ -870,7 +1604,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Driver's buddy",
+      "text": "become friends with their rideshare driver?"
+     },
+     "es": {
+      "title": "Amigo del chofer",
+      "text": "se haga amigo del conductor del Uber?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-025",
@@ -881,7 +1625,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "3 a.m. purchase",
+      "text": "buy something useless online in the middle of the night?"
+     },
+     "es": {
+      "title": "Compra de las 3 a.m.",
+      "text": "compre algo inútil por internet de madrugada?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-026",
@@ -892,7 +1646,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "The advisor",
+      "text": "give the best advice and not follow it?"
+     },
+     "es": {
+      "title": "El consejero",
+      "text": "dé el mejor consejo y no lo siga?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-027",
@@ -903,7 +1667,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Party crasher",
+      "text": "show up to a party uninvited?"
+     },
+     "es": {
+      "title": "Invitado sorpresa",
+      "text": "llegue a una fiesta sin invitación?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-028",
@@ -914,7 +1688,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Softie",
+      "text": "cry watching an animated movie?"
+     },
+     "es": {
+      "title": "Corazón de pollo",
+      "text": "llore viendo una película animada?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-029",
@@ -925,7 +1709,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Goldfish memory",
+      "text": "forget someone's name right after meeting them?"
+     },
+     "es": {
+      "title": "Memoria de pez",
+      "text": "olvide el nombre de alguien justo después de conocerlo?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-030",
@@ -936,7 +1730,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "PR pro",
+      "text": "make friends with the club bouncer?"
+     },
+     "es": {
+      "title": "Relaciones públicas",
+      "text": "se haga amigo del guardia de la discoteca?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-031",
@@ -947,7 +1751,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 2,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Booked",
+      "text": "get arrested for something really dumb?"
+     },
+     "es": {
+      "title": "Fichado",
+      "text": "termine preso por un motivo muy tonto?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-032",
@@ -958,7 +1772,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Travel agent",
+      "text": "plan the group's next trip?"
+     },
+     "es": {
+      "title": "Agente de viajes",
+      "text": "organice el próximo viaje del grupo?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-033",
@@ -969,7 +1793,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Reality TV champ",
+      "text": "win a reality show?"
+     },
+     "es": {
+      "title": "Campeón del reality",
+      "text": "gane un reality show?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-034",
@@ -980,7 +1814,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Superfan",
+      "text": "lose their voice yelling at a game?"
+     },
+     "es": {
+      "title": "Fanático",
+      "text": "se quede sin voz de tanto gritar en un partido?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-035",
@@ -991,7 +1835,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Midnight munchies",
+      "text": "order food at four in the morning?"
+     },
+     "es": {
+      "title": "Hambre de madrugada",
+      "text": "pida comida a las cuatro de la mañana?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-036",
@@ -1002,7 +1856,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 2,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Ghost",
+      "text": "leave the group on read for a week?"
+     },
+     "es": {
+      "title": "Fantasma",
+      "text": "deje al grupo en visto por una semana?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-037",
@@ -1013,7 +1877,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Parent of the year",
+      "text": "be the proudest parent in the group?"
+     },
+     "es": {
+      "title": "Papá del año",
+      "text": "sea el papá o la mamá más orgulloso del grupo?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-038",
@@ -1024,7 +1898,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "New hair",
+      "text": "change their hair after a breakup?"
+     },
+     "es": {
+      "title": "Corte nuevo",
+      "text": "se cambie el pelo después de una ruptura?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-039",
@@ -1035,7 +1919,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Survivor",
+      "text": "survive a zombie apocalypse?"
+     },
+     "es": {
+      "title": "Sobreviviente",
+      "text": "sobreviva a un apocalipsis zombi?"
+     }
+    }
    },
    {
     "id": "quem-e-mais-provavel-040",
@@ -1046,7 +1940,17 @@
     "intensity": "leve",
     "points": 1,
     "doses": 1,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Plant whisperer",
+      "text": "talk to their houseplants?"
+     },
+     "es": {
+      "title": "Jardinero cariñoso",
+      "text": "hable con sus plantas?"
+     }
+    }
    }
   ],
   "nao-julgamos": [
@@ -1059,7 +1963,17 @@
     "intensity": "media",
     "points": 5,
     "doses": 3,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "No big deal",
+      "text": "What's the most ridiculous reason you've ever broken up with someone?"
+     },
+     "es": {
+      "title": "Nada grave",
+      "text": "¿Cuál fue la razón más ridícula por la que terminaste con alguien?"
+     }
+    }
    },
    {
     "id": "nao-julgamos-002",
@@ -1070,7 +1984,17 @@
     "intensity": "media",
     "points": 5,
     "doses": 3,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "I'm shy",
+      "text": "What's something you love but are embarrassed to admit?"
+     },
+     "es": {
+      "title": "Soy tímido",
+      "text": "¿Qué te encanta pero te da vergüenza admitir?"
+     }
+    }
    },
    {
     "id": "nao-julgamos-004",
@@ -1081,7 +2005,17 @@
     "intensity": "media",
     "points": 5,
     "doses": 3,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Body swap",
+      "text": "What's the first thing you'd do if you woke up as the opposite gender for a day?"
+     },
+     "es": {
+      "title": "Cambio de cuerpo",
+      "text": "¿Qué sería lo primero que harías si despertaras un día siendo del género opuesto?"
+     }
+    }
    },
    {
     "id": "nao-julgamos-005",
@@ -1092,7 +2026,17 @@
     "intensity": "media",
     "points": 5,
     "doses": 3,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Fragile moment",
+      "text": "When was the last time you cried, and why?"
+     },
+     "es": {
+      "title": "Momento frágil",
+      "text": "¿Cuándo fue la última vez que lloraste y por qué?"
+     }
+    }
    },
    {
     "id": "nao-julgamos-006",
@@ -1103,7 +2047,17 @@
     "intensity": "media",
     "points": 6,
     "doses": 4,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Family secret",
+      "text": "Tell us something you hope your parents never find out."
+     },
+     "es": {
+      "title": "Secreto de familia",
+      "text": "Cuenta algo que esperas que tus papás nunca descubran."
+     }
+    }
    },
    {
     "id": "nao-julgamos-009",
@@ -1114,7 +2068,17 @@
     "intensity": "media",
     "points": 4,
     "doses": 2,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Butterflies",
+      "text": "What gives you butterflies in your stomach the most?"
+     },
+     "es": {
+      "title": "Mariposas",
+      "text": "¿Qué es lo que más te hace sentir mariposas en el estómago?"
+     }
+    }
    },
    {
     "id": "nao-julgamos-011",
@@ -1125,7 +2089,17 @@
     "intensity": "media",
     "points": 7,
     "doses": 4,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Dangerous choice",
+      "text": "Of the people in this room, who would you most like to hook up with?"
+     },
+     "es": {
+      "title": "Elección peligrosa",
+      "text": "De las personas en esta sala, ¿con quién te gustaría más tener algo?"
+     }
+    }
    },
    {
     "id": "nao-julgamos-012",
@@ -1136,7 +2110,17 @@
     "intensity": "media",
     "points": 7,
     "doses": 4,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Love lie",
+      "text": "What's the biggest lie you've told a partner that was never found out?"
+     },
+     "es": {
+      "title": "Mentira de amor",
+      "text": "¿Cuál es la mentira más grande que le dijiste a una pareja y nunca se descubrió?"
+     }
+    }
    },
    {
     "id": "nao-julgamos-013",
@@ -1147,7 +2131,17 @@
     "intensity": "media",
     "points": 7,
     "doses": 4,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Caught by mom and dad",
+      "text": "What's the most embarrassing thing your parents ever caught you doing?"
+     },
+     "es": {
+      "title": "Atrapado en familia",
+      "text": "¿Qué fue lo más vergonzoso que tus papás te encontraron haciendo?"
+     }
+    }
    },
    {
     "id": "nao-julgamos-014",
@@ -1158,7 +2152,17 @@
     "intensity": "media",
     "points": 7,
     "doses": 4,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Cold heart",
+      "text": "What's the cruelest thing you've ever done to a partner?"
+     },
+     "es": {
+      "title": "Corazón frío",
+      "text": "¿Qué fue lo más cruel que le hiciste a una pareja?"
+     }
+    }
    },
    {
     "id": "nao-julgamos-015",
@@ -1169,7 +2173,17 @@
     "intensity": "media",
     "points": 5,
     "doses": 3,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Mirror, mirror",
+      "text": "What's the weirdest thing you've ever done in front of a mirror?"
+     },
+     "es": {
+      "title": "Espejito, espejito",
+      "text": "¿Qué es lo más raro que hiciste frente al espejo?"
+     }
+    }
    },
    {
     "id": "nao-julgamos-016",
@@ -1180,7 +2194,17 @@
     "intensity": "media",
     "points": 7,
     "doses": 4,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Wrong chat",
+      "text": "Have you ever sent a compromising photo to the wrong person?"
+     },
+     "es": {
+      "title": "Chat equivocado",
+      "text": "¿Alguna vez mandaste una foto comprometedora a la persona equivocada?"
+     }
+    }
    },
    {
     "id": "nao-julgamos-017",
@@ -1191,7 +2215,17 @@
     "intensity": "media",
     "points": 6,
     "doses": 4,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Strange place",
+      "text": "What's the weirdest or most unusual place you've made out with someone?"
+     },
+     "es": {
+      "title": "Lugar extraño",
+      "text": "¿Cuál fue el lugar más raro o curioso donde te besaste con alguien?"
+     }
+    }
    },
    {
     "id": "nao-julgamos-019",
@@ -1202,7 +2236,17 @@
     "intensity": "media",
     "points": 7,
     "doses": 4,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Suspicious dream",
+      "text": "Have you ever had a suggestive dream about someone here?"
+     },
+     "es": {
+      "title": "Sueño sospechoso",
+      "text": "¿Alguna vez tuviste un sueño sugerente con alguien de aquí?"
+     }
+    }
    },
    {
     "id": "nao-julgamos-020",
@@ -1213,7 +2257,17 @@
     "intensity": "media",
     "points": 5,
     "doses": 3,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Painful rejection",
+      "text": "When was the last time you got rejected, and how did you handle it?"
+     },
+     "es": {
+      "title": "Rechazo doloroso",
+      "text": "¿Cuándo fue la última vez que te rechazaron y cómo lo manejaste?"
+     }
+    }
    },
    {
     "id": "nao-julgamos-022",
@@ -1224,7 +2278,17 @@
     "intensity": "media",
     "points": 6,
     "doses": 3,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Round two",
+      "text": "Who do you really want to hook up with again?"
+     },
+     "es": {
+      "title": "Segunda vuelta",
+      "text": "¿Con quién tienes muchas ganas de volver a estar?"
+     }
+    }
    },
    {
     "id": "nao-julgamos-024",
@@ -1235,7 +2299,17 @@
     "intensity": "media",
     "points": 7,
     "doses": 4,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Caught cheating",
+      "text": "What would you do if you caught your partner with someone else?"
+     },
+     "es": {
+      "title": "Infidelidad descubierta",
+      "text": "¿Qué harías si encontraras a tu pareja con otra persona?"
+     }
+    }
    },
    {
     "id": "nao-julgamos-025",
@@ -1246,7 +2320,17 @@
     "intensity": "media",
     "points": 7,
     "doses": 4,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Forbidden ex",
+      "text": "Have you ever hooked up with a friend's ex?"
+     },
+     "es": {
+      "title": "Ex prohibido",
+      "text": "¿Alguna vez estuviste con el ex de un amigo o amiga?"
+     }
+    }
    },
    {
     "id": "nao-julgamos-027",
@@ -1257,7 +2341,17 @@
     "intensity": "media",
     "points": 7,
     "doses": 4,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Secret crush",
+      "text": "Have you ever had a crush on someone in this room?"
+     },
+     "es": {
+      "title": "Amor secreto",
+      "text": "¿Alguna vez estuviste enamorado de alguien en esta sala?"
+     }
+    }
    },
    {
     "id": "nao-julgamos-029",
@@ -1268,7 +2362,17 @@
     "intensity": "media",
     "points": 6,
     "doses": 3,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Suspicious marks",
+      "text": "Have you ever had to hide hickeys on your neck?"
+     },
+     "es": {
+      "title": "Marcas sospechosas",
+      "text": "¿Alguna vez tuviste que esconder chupetones en el cuello?"
+     }
+    }
    },
    {
     "id": "nao-julgamos-032",
@@ -1279,7 +2383,17 @@
     "intensity": "media",
     "points": 7,
     "doses": 4,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Taken",
+      "text": "Have you ever hooked up with someone knowing they were taken?"
+     },
+     "es": {
+      "title": "Comprometido",
+      "text": "¿Alguna vez estuviste con alguien sabiendo que tenía pareja?"
+     }
+    }
    },
    {
     "id": "nao-julgamos-034",
@@ -1290,7 +2404,17 @@
     "intensity": "media",
     "points": 5,
     "doses": 3,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Fatal tease",
+      "text": "What kind of flirting can you never resist?"
+     },
+     "es": {
+      "title": "Provocación fatal",
+      "text": "¿Qué tipo de provocación no puedes resistir?"
+     }
+    }
    },
    {
     "id": "nao-julgamos-035",
@@ -1301,7 +2425,17 @@
     "intensity": "media",
     "points": 5,
     "doses": 3,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Art of seduction",
+      "text": "What's your most effective flirting technique?"
+     },
+     "es": {
+      "title": "El arte de conquistar",
+      "text": "¿Cuál es tu técnica de conquista que más funciona?"
+     }
+    }
    },
    {
     "id": "nao-julgamos-036",
@@ -1312,7 +2446,17 @@
     "intensity": "media",
     "points": 8,
     "doses": 5,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Forbidden story",
+      "text": "Have you ever hooked up with a friend's mom or dad?"
+     },
+     "es": {
+      "title": "Historia prohibida",
+      "text": "¿Alguna vez estuviste con el papá o la mamá de un amigo?"
+     }
+    }
    },
    {
     "id": "nao-julgamos-039",
@@ -1323,7 +2467,17 @@
     "intensity": "media",
     "points": 7,
     "doses": 4,
-    "credit": null
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Dangerous history",
+      "text": "Which site in your browser history would embarrass you if someone saw it?"
+     },
+     "es": {
+      "title": "Historial peligroso",
+      "text": "¿Qué sitio de tu historial te daría vergüenza si alguien lo viera?"
+     }
+    }
    }
   ]
  }

@@ -17,6 +17,7 @@ import { z } from "zod";
 import { client, db, runMigrations } from "../src/db";
 import { cards, decks } from "../src/db/schema";
 import { CARD_COLUMNS, cardRow, deckEntry } from "./content-format";
+import { loadTranslations } from "./translations";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const contentDir = path.join(here, "../content");
@@ -54,6 +55,9 @@ const rows = raw.flatMap((r, i) => {
   return [parsed.data];
 });
 
+const tr = loadTranslations(contentDir, { deckIds, cardCodes: seen });
+errors.push(...tr.errors);
+
 if (errors.length) {
   console.error(`Encontrei ${errors.length} problema(s); nada foi gravado:`);
   for (const e of errors.slice(0, 50)) console.error(" - " + e);
@@ -64,7 +68,7 @@ await runMigrations();
 
 await db.transaction(async (tx) => {
   for (const d of deckList) {
-    const values = { ...d, updatedAt: new Date() };
+    const values = { ...d, i18n: tr.decks.get(d.id) ?? null, updatedAt: new Date() };
     await tx.insert(decks).values(values).onConflictDoUpdate({ target: decks.id, set: values });
   }
 
@@ -81,6 +85,7 @@ await db.transaction(async (tx) => {
       doses: r.doses,
       status: r.status,
       credit: r.credito,
+      i18n: tr.cards.get(r.codigo) ?? null,
       updatedAt: new Date(),
     }));
     await tx
@@ -98,6 +103,7 @@ await db.transaction(async (tx) => {
           doses: sql`excluded.doses`,
           status: sql`excluded.status`,
           credit: sql`excluded.credit`,
+          i18n: sql`excluded.i18n`,
           updatedAt: sql`excluded.updated_at`,
         },
       });

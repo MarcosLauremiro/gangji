@@ -1,3 +1,5 @@
+import { currentLang, tr } from "../context/LanguageContext";
+import { hasKey, StringKey } from "./i18n";
 /**
  * Conversa com a API do Vira!.
  * O endereço vem de EXPO_PUBLIC_API_URL (arquivo .env na raiz do app).
@@ -24,11 +26,18 @@ export class ApiError extends Error {
   }
 }
 
+/** Mensagem no idioma do app: usa a tradução do código de erro; sem tradução, a do servidor (em português) ou uma genérica */
+function errorText(code: string, serverMessage: string | undefined): string {
+  const key = `erros.${code}` as StringKey;
+  if (hasKey(key)) return tr(key);
+  return currentLang() === "pt" && serverMessage ? serverMessage : tr("erros.erro");
+}
+
 export async function api<T>(
   path: string,
   { method = "GET", body, token }: { method?: string; body?: unknown; token?: string | null } = {}
 ): Promise<T> {
-  if (!hasApi) throw new ApiError(0, "sem_servidor", "Servidor não configurado.");
+  if (!hasApi) throw new ApiError(0, "sem_servidor", errorText("sem_servidor", undefined));
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   let res: Response;
@@ -43,14 +52,14 @@ export async function api<T>(
       signal: controller.signal,
     });
   } catch {
-    throw new ApiError(0, "offline", "Sem conexão com o servidor.");
+    throw new ApiError(0, "offline", errorText("offline", undefined));
   } finally {
     clearTimeout(timer);
   }
   if (res.status === 204) return undefined as T;
   const json = await res.json().catch(() => ({}));
   if (!res.ok) {
-    throw new ApiError(res.status, json.error ?? "erro", json.message ?? "Algo deu errado.", json);
+    throw new ApiError(res.status, json.error ?? "erro", errorText(json.error ?? "erro", json.message), json);
   }
   return json as T;
 }

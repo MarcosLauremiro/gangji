@@ -44,6 +44,7 @@ deckRoutes.get("/", async (c) => {
       isFree: d.isFree,
       priceCents: d.priceCents,
       storeProductId: d.storeProductId,
+      i18n: d.i18n ?? null,
       cardCount: countByDeck.get(d.id) ?? 0,
       unlocked: d.status === "publicado" && (d.isFree || env.UNLOCK_ALL_DECKS || owned.has(d.id)),
       updatedAt: d.updatedAt,
@@ -82,6 +83,7 @@ deckRoutes.get("/:id/cards", async (c) => {
       points: cards.points,
       doses: cards.doses,
       credit: cards.credit,
+      i18n: cards.i18n,
     })
     .from(cards)
     .where(and(eq(cards.deckId, deck.id), eq(cards.status, "aprovada")))

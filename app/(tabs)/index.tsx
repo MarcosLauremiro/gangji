@@ -7,8 +7,10 @@ import { Mascot, MascotArms, MascotFace } from "../../components/Mascot";
 import { PurchaseSheet } from "../../components/PurchaseSheet";
 import { ScreenView } from "../../components/ScreenView";
 import { useContent } from "../../context/ContentContext";
+import { useT } from "../../context/LanguageContext";
+import { plural } from "../../lib/i18n";
 import { hasApi } from "../../lib/api";
-import { audienceLabel, DeckInfo, formatPrice } from "../../lib/types";
+import { audienceLabel, DeckInfo, formatPrice, MAX_CUSTOM_CARDS } from "../../lib/types";
 import { colors, fonts, inkOn } from "../../theme";
 
 type Slide =
@@ -62,6 +64,7 @@ function Action({ label, light }: { label: string; light?: boolean }) {
 const MASCOT_RATIO = 1.6;
 
 function SlideCard({ slide, index, compact }: { slide: Slide; index: number; compact: boolean }) {
+  const t = useT();
   const pose = POSES[index % POSES.length];
   // Espaço livre no meio da carta: o mascote cabe nele, nunca passa por cima do texto
   const [space, setSpace] = useState(0);
@@ -84,23 +87,24 @@ function SlideCard({ slide, index, compact }: { slide: Slide; index: number; com
   let action: string | null;
   if (slide.kind === "deck") {
     const d = slide.deck;
-    pill = d.unlocked ? { label: d.isFree ? `${d.cardCount} cartas · grátis` : `${d.cardCount} cartas` } : { label: formatPrice(d.priceCents), dark: true };
+    const count = plural(t, d.cardCount, "comum.carta", "comum.cartas");
+    pill = d.unlocked ? { label: d.isFree ? `${count} · ${t("inicio.gratis")}` : count } : { label: formatPrice(d.priceCents), dark: true };
     title = d.name;
-    text = d.unlocked ? d.description : `${d.description}. ${d.cardCount} cartas.`;
-    action = d.unlocked ? "Jogar" : `Desbloquear por ${formatPrice(d.priceCents)}`;
+    text = d.unlocked ? d.description : `${d.description}. ${count}.`;
+    action = d.unlocked ? t("inicio.jogar") : t("inicio.desbloquear", { preco: formatPrice(d.priceCents) });
   } else if (slide.kind === "mistura") {
-    pill = { label: `${slide.colors.length} baralhos`, dark: true };
-    title = "Misturar baralhos";
-    text = "Junte os baralhos que você tem numa partida só.";
-    action = "Escolher baralhos";
+    pill = { label: plural(t, slide.colors.length, "comum.baralho", "comum.baralhos"), dark: true };
+    title = t("inicio.misturarTitulo");
+    text = t("inicio.misturarTexto");
+    action = t("inicio.escolherBaralhos");
   } else if (slide.kind === "grupo") {
     pill = { label: slide.detail };
-    title = "Do seu grupo";
-    text = "Baralhos com as cartas que vocês mesmos escrevem.";
-    action = "Ver baralhos do grupo";
+    title = t("inicio.grupoTitulo");
+    text = t("inicio.grupoTexto");
+    action = t("inicio.verGrupo");
   } else {
-    pill = { label: `${slide.names.length} ${slide.names.length === 1 ? "baralho" : "baralhos"}`, dark: true };
-    title = "Em breve";
+    pill = { label: plural(t, slide.names.length, "comum.baralho", "comum.baralhos"), dark: true };
+    title = t("inicio.emBreve");
     text = slide.names.join(", ");
     action = null;
   }
@@ -153,6 +157,7 @@ export default function PlayTab() {
   const router = useRouter();
   const { height } = useWindowDimensions();
   const { catalog, customDecks, online } = useContent();
+  const t = useT();
   const [buying, setBuying] = useState<DeckInfo | null>(null);
 
   const published = catalog.filter((d) => d.status === "publicado");
@@ -173,8 +178,8 @@ export default function PlayTab() {
       kind: "grupo",
       key: "grupo",
       detail: customDecks.length
-        ? `${customDecks.length} ${customDecks.length === 1 ? "baralho" : "baralhos"}`
-        : "Até 25 cartas suas",
+        ? plural(t, customDecks.length, "comum.baralho", "comum.baralhos")
+        : t("inicio.ateCartas", { n: MAX_CUSTOM_CARDS }),
     },
     ...(soon.length ? [{ kind: "em-breve", key: "em-breve", names: soon.map((d) => d.name) } as Slide] : []),
   ];
@@ -192,10 +197,10 @@ export default function PlayTab() {
 
   const labelOf = (s: Slide) => {
     if (s.kind === "deck")
-      return [s.deck.name, s.deck.unlocked ? `${s.deck.cardCount} cartas` : formatPrice(s.deck.priceCents), audienceLabel(s.deck.audience)].filter(Boolean).join(". ");
-    if (s.kind === "mistura") return `Misturar baralhos. ${s.colors.length} baralhos`;
-    if (s.kind === "grupo") return `Do seu grupo. ${s.detail}`;
-    return `Em breve: ${s.names.join(", ")}`;
+      return [s.deck.name, s.deck.unlocked ? plural(t, s.deck.cardCount, "comum.carta", "comum.cartas") : formatPrice(s.deck.priceCents), audienceLabel(s.deck.audience)].filter(Boolean).join(". ");
+    if (s.kind === "mistura") return `${t("inicio.misturarTitulo")}. ${plural(t, s.colors.length, "comum.baralho", "comum.baralhos")}`;
+    if (s.kind === "grupo") return `${t("inicio.grupoTitulo")}. ${s.detail}`;
+    return `${t("inicio.emBreve")}: ${s.names.join(", ")}`;
   };
 
   // Telas baixas (iPhone SE) usam carta mais enxuta
@@ -212,11 +217,11 @@ export default function PlayTab() {
             <Mascot color={colors.rosa} face="pisca" size={36} rotate={10} />
           </View>
           <Text style={{ fontFamily: fonts.display, fontSize: 28, lineHeight: 34, color: colors.preto, marginTop: 2 }}>
-            Escolha o baralho
+            {t("inicio.titulo")}
           </Text>
           {hasApi && !online ? (
             <Text style={{ fontFamily: fonts.bodyBold, fontSize: 14, lineHeight: 19, color: colors.pretoSuave, marginTop: 2 }}>
-              Sem conexão: mostrando o que está salvo no celular.
+              {t("inicio.semConexao")}
             </Text>
           ) : null}
         </View>
@@ -237,7 +242,7 @@ export default function PlayTab() {
         onClose={() => setBuying(null)}
         title={buying?.name ?? ""}
         description={buying?.description ?? ""}
-        detail={buying ? [`${buying.cardCount} cartas`, audienceLabel(buying.audience)].filter(Boolean).join(" · ") : undefined}
+        detail={buying ? [plural(t, buying.cardCount, "comum.carta", "comum.cartas"), audienceLabel(buying.audience)].filter(Boolean).join(" · ") : undefined}
         color={buying?.color ?? colors.vermelho}
         priceCents={buying?.priceCents ?? null}
         storeProductId={buying?.storeProductId ?? null}

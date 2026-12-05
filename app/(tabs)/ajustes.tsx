@@ -6,6 +6,8 @@ import { Mascot } from "../../components/Mascot";
 import { ScreenView } from "../../components/ScreenView";
 import { useContent } from "../../context/ContentContext";
 import { useGame } from "../../context/GameContext";
+import { LangPref, tr, useLanguage } from "../../context/LanguageContext";
+import { LANG_NAMES, LANGS } from "../../lib/i18n";
 import { clearAll } from "../../lib/storage";
 import { colors, fonts } from "../../theme";
 
@@ -62,25 +64,66 @@ async function resetApp() {
 
 function confirmReset() {
   if (Platform.OS === "web") return void resetApp();
-  Alert.alert("Zerar o app?", "Apaga baralhos do grupo, ajustes e a confirmação de idade deste aparelho.", [
-    { text: "Cancelar", style: "cancel" },
-    { text: "Zerar", style: "destructive", onPress: () => void resetApp() },
+  Alert.alert(tr("ajustes.zerarPergunta"), tr("ajustes.zerarAviso"), [
+    { text: tr("ajustes.cancelar"), style: "cancel" },
+    { text: tr("ajustes.zerarBotao"), style: "destructive", onPress: () => void resetApp() },
   ]);
 }
 
-/** Aba Ajustes: som, música e contato. */
+/** Escolha do idioma: automático (o do celular) ou um fixo */
+function LanguageRow() {
+  const { pref, setPref, t } = useLanguage();
+  const options: { value: LangPref; label: string }[] = [
+    { value: "auto", label: t("ajustes.idiomaAuto") },
+    ...LANGS.map((l) => ({ value: l as LangPref, label: LANG_NAMES[l] })),
+  ];
+  return (
+    <View style={{ backgroundColor: colors.branco, borderRadius: 24, paddingHorizontal: 18, paddingVertical: 16, gap: 10 }}>
+      <Text style={{ fontFamily: fonts.display, fontSize: 20, lineHeight: 25, color: colors.preto }} accessibilityRole="header">
+        {t("ajustes.idioma")}
+      </Text>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }} accessibilityRole="radiogroup">
+        {options.map((o) => {
+          const on = pref === o.value;
+          return (
+            <Pressable
+              key={o.value}
+              onPress={() => setPref(o.value)}
+              accessibilityRole="radio"
+              accessibilityState={{ checked: on }}
+              testID={`idioma-${o.value}`}
+              style={{
+                paddingHorizontal: 14,
+                paddingVertical: 9,
+                borderRadius: 999,
+                borderWidth: 2,
+                borderColor: colors.preto,
+                backgroundColor: on ? colors.preto : "transparent",
+              }}
+            >
+              <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 14, color: on ? colors.branco : colors.preto }}>{o.label}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+    </View>
+  );
+}
+
+/** Aba Ajustes: idioma, som, música e contato. */
 export default function SettingsTab() {
   const { settings, setSettings } = useGame();
   const { storeAvailable, restorePurchases } = useContent();
   const [restoring, setRestoring] = useState(false);
   const [restoreMsg, setRestoreMsg] = useState<string | null>(null);
+  const { t } = useLanguage();
 
   const restore = async () => {
     setRestoring(true);
     setRestoreMsg(null);
     const r = await restorePurchases();
     setRestoring(false);
-    setRestoreMsg(r.ok ? "Pronto: suas compras estão liberadas neste celular." : r.message);
+    setRestoreMsg(r.ok ? t("ajustes.restaurado") : r.message);
   };
   const version = Constants.expoConfig?.version ?? "";
 
@@ -89,20 +132,21 @@ export default function SettingsTab() {
       <ScrollView contentContainerStyle={{ paddingHorizontal: 22, paddingTop: 10, paddingBottom: TAB_BAR_SPACE + 10, gap: 12 }}>
         <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
           <Text style={{ fontFamily: fonts.display, fontSize: 36, lineHeight: 44, color: colors.preto }} accessibilityRole="header">
-            Ajustes
+            {t("abas.ajustes")}
           </Text>
           <Mascot color={colors.lima} face="uau" arms="cima" size={40} rotate={-6} />
         </View>
 
+        <LanguageRow />
         <ToggleRow
-          title="Música de fundo"
-          text="Bem baixinha, pra dar clima."
+          title={t("ajustes.musica")}
+          text={t("ajustes.musicaTexto")}
           value={settings.music}
           onChange={(v) => setSettings({ ...settings, music: v })}
         />
         <ToggleRow
-          title="Som das cartas"
-          text="Barulhinho ao passar a vez. Respeita o modo silencioso."
+          title={t("ajustes.som")}
+          text={t("ajustes.somTexto")}
           value={settings.sound}
           onChange={(v) => setSettings({ ...settings, sound: v })}
         />
@@ -113,10 +157,10 @@ export default function SettingsTab() {
                 <Row>
                   <View style={{ flex: 1 }}>
                     <Text style={{ fontFamily: fonts.display, fontSize: 20, lineHeight: 25, color: colors.preto }}>
-                      {restoring ? "Restaurando…" : "Restaurar compras"}
+                      {restoring ? t("ajustes.restaurando") : t("ajustes.restaurar")}
                     </Text>
                     <Text style={{ fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: colors.pretoSuave }}>
-                      {restoreMsg ?? "Trocou de celular? Libera de novo os baralhos que você comprou."}
+                      {restoreMsg ?? t("ajustes.restaurarTexto")}
                     </Text>
                   </View>
                 </Row>
@@ -124,8 +168,8 @@ export default function SettingsTab() {
             )}
           </Pressable>
         ) : null}
-        <LinkRow title="Mandar ideia de carta" url={IDEA_FORM_URL} />
-        <LinkRow title="Contar o que achou do jogo" url={FEEDBACK_FORM_URL} />
+        <LinkRow title={t("ajustes.ideia")} url={IDEA_FORM_URL} />
+        <LinkRow title={t("ajustes.feedback")} url={FEEDBACK_FORM_URL} />
 
         {__DEV__ ? (
           <Pressable onPress={confirmReset} accessibilityRole="button" testID="zerar-app">
@@ -141,9 +185,9 @@ export default function SettingsTab() {
                   paddingVertical: 14,
                 }}
               >
-                <Text style={{ fontFamily: fonts.display, fontSize: 20, lineHeight: 25, color: colors.preto }}>Zerar o app</Text>
+                <Text style={{ fontFamily: fonts.display, fontSize: 20, lineHeight: 25, color: colors.preto }}>{t("ajustes.zerar")}</Text>
                 <Text style={{ fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: colors.pretoSuave }}>
-                  Só em desenvolvimento. Abre de novo como na primeira vez.
+                  {t("ajustes.zerarTexto")}
                 </Text>
               </View>
             )}
@@ -151,7 +195,7 @@ export default function SettingsTab() {
         ) : null}
 
         <Text style={{ fontFamily: fonts.body, fontSize: 13, color: colors.pretoSuave, textAlign: "center", marginTop: 10 }}>
-          Vira!, versão beta {version}
+          {t("ajustes.versao", { v: version })}
         </Text>
       </ScrollView>
     </ScreenView>

@@ -1,0 +1,87 @@
+{
+  "basico": {
+    "name": "Basic",
+    "description": "For a group at a party or at home: lots of laughs without going too far",
+    "notice": null
+  },
+  "esquentando": {
+    "name": "Heating Up",
+    "description": "For a flirty circle, once the party's warmed up",
+    "notice": "Physical contact only with people who are up for it. Anyone can refuse a card, no explanation needed."
+  },
+  "quem-e-mais-provavel": {
+    "name": "Who's Most Likely",
+    "description": "For friends who know each other well to vote and roast each other",
+    "notice": "Voting cards: count to 3 and everyone points at someone at the same time."
+  },
+  "na-mesa-do-bar": {
+    "name": "At the Bar",
+    "description": "For friends at the bar table, between one beer and the next",
+    "notice": null
+  },
+  "nao-julgamos": {
+    "name": "No Judgment",
+    "description": "For close friends to share what they've never told anyone",
+    "notice": "Nobody has to answer. If you don't want to, just pass your turn."
+  },
+  "relacionamento-aberto": {
+    "name": "Open Relationship",
+    "description": "For couples to talk about opening up, calmly and honestly",
+    "notice": null
+  },
+  "se-conhecendo": {
+    "name": "Getting to Know You",
+    "description": "To break the ice: first dates, new people or couples",
+    "notice": null
+  },
+  "amizade-colorida": {
+    "name": "Friends with Benefits",
+    "description": "For friends with chemistry, when the friendship is turning into something more",
+    "notice": null
+  },
+  "vai-pegar-fogo": {
+    "name": "Things Get Hot",
+    "description": "For couples alone, turning up the heat little by little",
+    "notice": null
+  },
+  "voce-nao-vai-aguentar": {
+    "name": "You Can't Handle It",
+    "description": "For shameless friends to see how far they'll go",
+    "notice": null
+  },
+  "sem-filtro": {
+    "name": "💦",
+    "description": "For couples alone, on a night with no limits",
+    "notice": null
+  },
+  "desafios-hardcore": {
+    "name": "Hardcore Dares",
+    "description": "For a competitive crowd to see who can handle the toughest dares",
+    "notice": "Strength and balance dares: only do them if you feel fine and have space. You can pass anytime."
+  },
+  "na-cama": {
+    "name": "In Bed",
+    "description": "For couples in the bedroom, trying new positions and new things",
+    "notice": "Agree beforehand on what's okay. Either of you can veto a card, no explanation needed."
+  },
+  "com-um-vinho": {
+    "name": "Over a Glass of Wine",
+    "description": "For quiet nights, as a couple or with friends, having real conversations",
+    "notice": null
+  },
+  "mais-provavel-casal": {
+    "name": "Most Likely: Couples",
+    "description": "For couples to vote on which of you does what",
+    "notice": "Voting cards: count to 3 and everyone points at someone at the same time."
+  },
+  "mais-provavel-picante": {
+    "name": "Most Likely: Spicy",
+    "description": "For the group to vote on who's the naughtiest in the circle",
+    "notice": "Voting cards: count to 3 and everyone points at someone at the same time."
+  },
+  "mais-provavel-firma": {
+    "name": "Most Likely: Work Edition",
+    "description": "For coworkers at happy hour",
+    "notice": "Voting cards: count to 3 and everyone points at someone at the same time."
+  }
+}

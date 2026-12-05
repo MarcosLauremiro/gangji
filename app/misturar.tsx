@@ -5,6 +5,8 @@ import { Button } from "../components/Button";
 import { Header } from "../components/Header";
 import { ScreenView } from "../components/ScreenView";
 import { useContent } from "../context/ContentContext";
+import { useT } from "../context/LanguageContext";
+import { plural } from "../lib/i18n";
 import { audienceLabel, customRouteId, MIX_DECK_ID } from "../lib/types";
 import { colors, fonts, inkOn } from "../theme";
 
@@ -14,6 +16,7 @@ type Option = { id: string; name: string; color: string; cardCount: number; grou
 export default function MixScreen() {
   const router = useRouter();
   const { catalog, customDecks, mixSelection, setMixSelection } = useContent();
+  const t = useT();
 
   // Tudo o que a pessoa tem e dá pra jogar: grátis, comprados e os do grupo com cartas
   const options: Option[] = [
@@ -42,7 +45,7 @@ export default function MixScreen() {
   return (
     <ScreenView background={colors.lima}>
       <ScrollView contentContainerStyle={{ paddingHorizontal: 22, paddingBottom: 16 }}>
-        <Header title="Misturar baralhos" subtitle="As cartas dos baralhos marcados entram todas no mesmo monte." backLabel="Baralhos" ink={colors.preto} />
+        <Header title={t("inicio.misturarTitulo")} subtitle={t("misturar.subtitulo")} backLabel={t("comum.baralhosVoltar")} ink={colors.preto} />
 
         <Pressable
           onPress={() => setChosen(allOn ? [] : options.map((o) => o.id))}
@@ -51,7 +54,7 @@ export default function MixScreen() {
           style={{ alignSelf: "flex-end", paddingVertical: 4, marginBottom: 8 }}
         >
           <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, lineHeight: 20, color: colors.preto, textDecorationLine: "underline" }}>
-            {allOn ? "Desmarcar todos" : "Marcar todos"}
+            {allOn ? t("misturar.desmarcarTodos") : t("misturar.marcarTodos")}
           </Text>
         </Pressable>
 
@@ -65,7 +68,7 @@ export default function MixScreen() {
                 onPress={() => toggle(o.id)}
                 accessibilityRole="checkbox"
                 accessibilityState={{ checked: on }}
-                accessibilityLabel={`${o.name}, ${o.cardCount} cartas`}
+                accessibilityLabel={`${o.name}, ${plural(t, o.cardCount, "comum.carta", "comum.cartas")}`}
                 style={({ pressed }) => ({ transform: [{ scale: pressed ? 0.98 : 1 }] })}
               >
                 <View
@@ -84,7 +87,7 @@ export default function MixScreen() {
                       {o.name}
                     </Text>
                     <Text style={{ fontFamily: fonts.bodyBold, fontSize: 14, lineHeight: 19, color: on ? ink : colors.pretoSuave, opacity: 0.9 }}>
-                      {o.cardCount} cartas{o.group ? " · do grupo" : ""}{o.who ? ` · ${o.who}` : ""}
+                      {plural(t, o.cardCount, "comum.carta", "comum.cartas")}{o.group ? ` · ${t("misturar.doGrupo")}` : ""}{o.who ? ` · ${o.who}` : ""}
                     </Text>
                   </View>
                   <View
@@ -110,7 +113,7 @@ export default function MixScreen() {
 
       <View style={{ paddingHorizontal: 22, paddingTop: 8, paddingBottom: 12 }}>
         <Button
-          label={missing > 0 ? `Marque ${missing === 2 ? "dois baralhos" : "mais um baralho"}` : `Misturar ${total} cartas`}
+          label={missing > 0 ? (missing === 2 ? t("misturar.marqueDois") : t("misturar.marqueMaisUm")) : t("misturar.misturar", { n: total })}
           size="lg"
           disabled={missing > 0}
           onPress={start}

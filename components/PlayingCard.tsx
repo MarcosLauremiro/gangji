@@ -1,5 +1,6 @@
 import { StyleProp, Text, View, ViewStyle } from "react-native";
 import { colors, fonts } from "../theme";
+import { useT } from "../context/LanguageContext";
 
 const CARD_RADIUS = 22;
 
@@ -34,6 +35,7 @@ function CornerIndex({ value, unit, accent, flipped }: { value: number; unit: st
 
 /** Frente da carta: o desafio, com pontos e doses nos cantos como num baralho. */
 export function CardFace({ title, text, points, doses, accent, credit, style }: FaceProps) {
+  const t = useT();
   return (
     <View
       style={[
@@ -53,13 +55,13 @@ export function CardFace({ title, text, points, doses, accent, credit, style }: 
         style,
       ]}
       accessible
-      accessibilityLabel={`${title}. ${text}. Vale ${points} pontos${doses ? `. Ou beba ${doses} doses` : ""}.`}
+      accessibilityLabel={`${title}. ${text}. ${t("carta.vale", { n: points })}${doses ? `. ${t("carta.ouBeba", { n: doses })}` : ""}.`}
     >
-      <CornerIndex value={points} unit="pts" accent={accent} />
+      <CornerIndex value={points} unit={t("carta.pts")} accent={accent} />
       {doses !== null ? (
-        <CornerIndex value={doses} unit={doses === 1 ? "dose" : "doses"} accent={colors.tinta} flipped />
+        <CornerIndex value={doses} unit={doses === 1 ? t("carta.dose") : t("carta.doses")} accent={colors.tinta} flipped />
       ) : (
-        <CornerIndex value={points} unit="pts" accent={accent} flipped />
+        <CornerIndex value={points} unit={t("carta.pts")} accent={accent} flipped />
       )}
 
       <Text style={{ fontFamily: fonts.display, fontSize: 30, lineHeight: 36, color: colors.tinta, marginBottom: 16 }}>
@@ -67,7 +69,7 @@ export function CardFace({ title, text, points, doses, accent, credit, style }: 
       </Text>
       <Text style={{ fontFamily: fonts.bodyBold, fontSize: 22, lineHeight: 31, color: colors.tinta }}>{text}</Text>
       {credit ? (
-        <Text style={{ fontFamily: fonts.body, fontSize: 14, color: colors.tintaSuave, marginTop: 14 }}>Carta da comunidade: {credit}</Text>
+        <Text style={{ fontFamily: fonts.body, fontSize: 14, color: colors.tintaSuave, marginTop: 14 }}>{t("carta.comunidade", { nome: credit })}</Text>
       ) : null}
     </View>
   );

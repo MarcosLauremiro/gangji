@@ -1,0 +1,87 @@
+{
+  "basico": {
+    "name": "Básico",
+    "description": "Para el grupo en una fiesta o en casa: reír mucho sin pasarse",
+    "notice": null
+  },
+  "esquentando": {
+    "name": "Subiendo la temperatura",
+    "description": "Para una ronda con ambiente de coqueteo, cuando la fiesta ya se calentó",
+    "notice": "Contacto físico solo con quien se anime. Cualquiera puede rechazar una carta, sin dar explicaciones."
+  },
+  "quem-e-mais-provavel": {
+    "name": "¿Quién es más probable?",
+    "description": "Para el grupo que se conoce bien y quiere votar y molestarse entre sí",
+    "notice": "Cartas de votación: cuenten hasta 3 y todos señalan a alguien al mismo tiempo."
+  },
+  "na-mesa-do-bar": {
+    "name": "En la mesa del bar",
+    "description": "Para amigos en la mesa del bar, entre una cerveza y otra",
+    "notice": null
+  },
+  "nao-julgamos": {
+    "name": "Sin juzgar",
+    "description": "Para amigos cercanos que cuentan lo que nunca contaron",
+    "notice": "Nadie está obligado a responder. Quien no quiera, pasa el turno."
+  },
+  "relacionamento-aberto": {
+    "name": "Relación abierta",
+    "description": "Para que la pareja hable de abrir la relación, con calma y sinceridad",
+    "notice": null
+  },
+  "se-conhecendo": {
+    "name": "Conociéndonos",
+    "description": "Para romper el hielo: primera cita, gente nueva o pareja",
+    "notice": null
+  },
+  "amizade-colorida": {
+    "name": "Amigos con derechos",
+    "description": "Para amigos con química, cuando la amistad se está convirtiendo en algo más",
+    "notice": null
+  },
+  "vai-pegar-fogo": {
+    "name": "Va a arder",
+    "description": "Para la pareja a solas, subiendo la temperatura poco a poco",
+    "notice": null
+  },
+  "voce-nao-vai-aguentar": {
+    "name": "No vas a aguantar",
+    "description": "Para amigos sin nada de vergüenza que quieren ver hasta dónde llegan",
+    "notice": null
+  },
+  "sem-filtro": {
+    "name": "💦",
+    "description": "Para la pareja a solas, en una noche sin límites",
+    "notice": null
+  },
+  "desafios-hardcore": {
+    "name": "Retos hardcore",
+    "description": "Para el grupo competitivo que quiere ver quién aguanta los retos más difíciles",
+    "notice": "Retos de fuerza y equilibrio: hazlos solo si te sientes bien y hay espacio. Puedes pasar cuando quieras."
+  },
+  "na-cama": {
+    "name": "En la cama",
+    "description": "Para la pareja en el cuarto, probando posiciones y cosas nuevas",
+    "notice": "Acuerden antes qué se vale. Cualquiera de los dos puede vetar una carta, sin explicar."
+  },
+  "com-um-vinho": {
+    "name": "Con un vino",
+    "description": "Para noches tranquilas, en pareja o con amigos, conversando de verdad",
+    "notice": null
+  },
+  "mais-provavel-casal": {
+    "name": "Más probable: pareja",
+    "description": "Para que la pareja vote quién de los dos hace cada cosa",
+    "notice": "Cartas de votación: cuenten hasta 3 y todos señalan a alguien al mismo tiempo."
+  },
+  "mais-provavel-picante": {
+    "name": "Más probable: picante",
+    "description": "Para que el grupo vote quién de la ronda es el más atrevido",
+    "notice": "Cartas de votación: cuenten hasta 3 y todos señalan a alguien al mismo tiempo."
+  },
+  "mais-provavel-firma": {
+    "name": "Más probable: la oficina",
+    "description": "Para compañeros de trabajo en el after office",
+    "notice": "Cartas de votación: cuenten hasta 3 y todos señalan a alguien al mismo tiempo."
+  }
+}

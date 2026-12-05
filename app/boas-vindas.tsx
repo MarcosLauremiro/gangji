@@ -6,15 +6,17 @@ import { Button } from "../components/Button";
 import { Mascot } from "../components/Mascot";
 import { ScreenView } from "../components/ScreenView";
 import { useGame } from "../context/GameContext";
+import { useT } from "../context/LanguageContext";
 import { colors, fonts } from "../theme";
 
 const STEPS = [colors.lima, colors.rosa, colors.roxo] as const;
 
 function Dots({ step, light }: { step: number; light?: boolean }) {
+  const t = useT();
   const on = light ? colors.branco : colors.preto;
   const off = light ? "rgba(255,255,255,0.4)" : "rgba(17,17,17,0.25)";
   return (
-    <View style={{ flexDirection: "row", gap: 6, justifyContent: "center", marginVertical: 16 }} accessibilityLabel={`Etapa ${step + 1} de 3`}>
+    <View style={{ flexDirection: "row", gap: 6, justifyContent: "center", marginVertical: 16 }} accessibilityLabel={t("boasVindas.etapa", { n: step + 1 })}>
       {STEPS.map((_, i) => (
         <View key={i} style={{ width: i === step ? 22 : 8, height: 8, borderRadius: 8, backgroundColor: i === step ? on : off }} />
       ))}
@@ -51,6 +53,7 @@ export default function Welcome() {
   const reduceMotion = useReducedMotion();
   const [step, setStep] = useState(0);
   const [isMinor, setMinor] = useState(false);
+  const t = useT();
 
   const finish = () => {
     confirmAdult();
@@ -65,7 +68,7 @@ export default function Welcome() {
       <Animated.View key={step} entering={enter} exiting={exit} style={{ flex: 1, paddingHorizontal: 24, paddingBottom: 18 }}>
         {step < 2 ? (
           <Pressable onPress={() => setStep(2)} hitSlop={12} style={{ alignSelf: "flex-end", paddingVertical: 8 }} accessibilityRole="button">
-            <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, color: colors.preto }}>Pular</Text>
+            <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, color: colors.preto }}>{t("boasVindas.pular")}</Text>
           </Pressable>
         ) : (
           <View style={{ height: 36 }} />
@@ -82,12 +85,12 @@ export default function Welcome() {
             </View>
             <Dots step={0} />
             <Text style={{ fontFamily: fonts.display, fontSize: 42, lineHeight: 50, color: colors.preto, textAlign: "center" }}>
-              Vira a carta,{"\n"}vira a noite
+              {t("boasVindas.titulo1")}
             </Text>
             <Text style={{ fontFamily: fonts.body, fontSize: 17, lineHeight: 24, color: colors.preto, textAlign: "center", marginTop: 10, marginBottom: 24 }}>
-              Desafios, verdades e votações pra jogar na roda, com quem você gosta.
+              {t("boasVindas.texto1")}
             </Text>
-            <Button label="Começar" size="lg" onPress={() => setStep(1)} testID="boas-vindas-comecar" />
+            <Button label={t("boasVindas.comecar")} size="lg" onPress={() => setStep(1)} testID="boas-vindas-comecar" />
           </>
         ) : null}
 
@@ -95,20 +98,20 @@ export default function Welcome() {
           <>
             <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
               <View style={{ marginBottom: 4, marginLeft: -70 }}>
-                <SampleCard label="Desafio, 3 pontos" text="Cante o refrão que o grupo escolher." rotate={-8} accent={colors.azul} />
+                <SampleCard label={t("boasVindas.exemploDesafio")} text={t("boasVindas.exemploDesafioTexto")} rotate={-8} accent={colors.azul} />
               </View>
               <View style={{ marginRight: -70, zIndex: 2 }}>
-                <SampleCard label="Votação" text="Quem é mais provável de casar primeiro?" rotate={6} accent={colors.roxo} />
+                <SampleCard label={t("boasVindas.exemploVotacao")} text={t("boasVindas.exemploVotacaoTexto")} rotate={6} accent={colors.roxo} />
               </View>
             </View>
             <Dots step={1} />
             <Text style={{ fontFamily: fonts.display, fontSize: 42, lineHeight: 50, color: colors.preto, textAlign: "center" }}>
-              A roda decide
+              {t("boasVindas.titulo2")}
             </Text>
             <Text style={{ fontFamily: fonts.body, fontSize: 17, lineHeight: 24, color: colors.preto, textAlign: "center", marginTop: 10, marginBottom: 24 }}>
-              Cumpriu, ganha os pontos. Passou, bebe as doses ou só passa a vez. Nas votações, todo mundo aponta pra alguém.
+              {t("boasVindas.texto2")}
             </Text>
-            <Button label="Continuar" size="lg" onPress={() => setStep(2)} testID="boas-vindas-continuar" />
+            <Button label={t("boasVindas.continuar")} size="lg" onPress={() => setStep(2)} testID="boas-vindas-continuar" />
           </>
         ) : null}
 
@@ -119,17 +122,17 @@ export default function Welcome() {
             </View>
             <Dots step={2} light />
             <Text style={{ fontFamily: fonts.display, fontSize: 40, lineHeight: 48, color: colors.branco, textAlign: "center" }}>
-              Só pra maiores{"\n"}de 18 anos
+              {t("boasVindas.titulo3")}
             </Text>
             <Text style={{ fontFamily: fonts.body, fontSize: 17, lineHeight: 24, color: colors.branco, textAlign: "center", marginTop: 10, marginBottom: 24 }}>
               {isMinor
-                ? "O Vira! tem desafios com bebida e conteúdo adulto, então ele fica fechado até você fazer 18."
-                : "O Vira! tem desafios com bebida alcoólica e conteúdo adulto. Beba com moderação e nunca dirija depois."}
+                ? t("boasVindas.texto3Menor")
+                : t("boasVindas.texto3")}
             </Text>
             {isMinor ? null : (
               <View style={{ gap: 10 }}>
-                <Button label="Tenho 18 anos ou mais" size="lg" variant="branco" onPress={finish} testID="confirmar-idade" />
-                <Button label="Sou menor de idade" variant="contorno-claro" onPress={() => setMinor(true)} />
+                <Button label={t("boasVindas.souMaior")} size="lg" variant="branco" onPress={finish} testID="confirmar-idade" />
+                <Button label={t("boasVindas.souMenor")} variant="contorno-claro" onPress={() => setMinor(true)} />
               </View>
             )}
           </>

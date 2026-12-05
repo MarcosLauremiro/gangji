@@ -7,6 +7,7 @@ import { Mascot } from "../../components/Mascot";
 import { PurchaseSheet } from "../../components/PurchaseSheet";
 import { ScreenView } from "../../components/ScreenView";
 import { useContent } from "../../context/ContentContext";
+import { useT } from "../../context/LanguageContext";
 import { CUSTOM_SLOT_STORE_ID, EXTRA_DECK_PRICE_CENTS, formatPrice } from "../../lib/types";
 import { colors, fonts } from "../../theme";
 
@@ -15,6 +16,7 @@ export default function GroupTab() {
   const router = useRouter();
   const { customDecks, quota } = useContent();
   const [buying, setBuying] = useState(false);
+  const t = useT();
   const canCreate = quota.used < quota.allowed;
 
   return (
@@ -23,10 +25,10 @@ export default function GroupTab() {
         <View style={{ flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between" }}>
           <View style={{ flex: 1 }}>
             <Text style={{ fontFamily: fonts.display, fontSize: 36, lineHeight: 44, color: colors.preto }} accessibilityRole="header">
-              Do seu grupo
+              {t("grupo.titulo")}
             </Text>
             <Text style={{ fontFamily: fonts.body, fontSize: 16, lineHeight: 22, color: colors.preto, marginTop: 2 }}>
-              Escreva as cartas com as piadas internas da turma. Até {quota.maxCardsPerDeck} cartas por baralho.
+              {t("grupo.texto", { n: quota.maxCardsPerDeck })}
             </Text>
           </View>
           <Mascot color={colors.roxo} face="topa" arms="aceno" size={46} rotate={8} />
@@ -37,15 +39,15 @@ export default function GroupTab() {
             <DeckTile
               key={d.id}
               title={d.name}
-              detail={`${d.cards.length} de ${quota.maxCardsPerDeck} cartas`}
+              detail={t("grupo.contagem", { n: d.cards.length, max: quota.maxCardsPerDeck })}
               color={d.color}
               onPress={() => router.push({ pathname: "/meus-baralhos/[id]", params: { id: d.id } })}
             />
           ))}
           <DeckTile
             dashed
-            title={customDecks.length ? "+ Criar outro" : "+ Criar baralho"}
-            detail={canCreate ? "O primeiro é grátis" : "Baralho extra"}
+            title={customDecks.length ? t("grupo.criarOutro") : t("grupo.criar")}
+            detail={canCreate ? t("grupo.primeiroGratis") : t("grupo.extra")}
             tag={canCreate ? undefined : formatPrice(EXTRA_DECK_PRICE_CENTS)}
             color={colors.preto}
             testID="criar-baralho-grupo"
@@ -57,8 +59,8 @@ export default function GroupTab() {
       <PurchaseSheet
         visible={buying}
         onClose={() => setBuying(false)}
-        title="Baralho extra"
-        description={`Mais um baralho do seu grupo, com até ${quota.maxCardsPerDeck} cartas.`}
+        title={t("grupo.extra")}
+        description={t("grupo.extraTexto", { n: quota.maxCardsPerDeck })}
         color={colors.preto}
         priceCents={EXTRA_DECK_PRICE_CENTS}
         storeProductId={CUSTOM_SLOT_STORE_ID}

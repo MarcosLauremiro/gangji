@@ -8,12 +8,15 @@ import { CardBack } from "../../components/PlayingCard";
 import { PurchaseSheet } from "../../components/PurchaseSheet";
 import { ScreenView } from "../../components/ScreenView";
 import { useContent } from "../../context/ContentContext";
+import { useT } from "../../context/LanguageContext";
+import { plural } from "../../lib/i18n";
 import { CUSTOM_SLOT_STORE_ID, EXTRA_DECK_PRICE_CENTS } from "../../lib/types";
 import { colors, fonts } from "../../theme";
 
 export default function NewCustomDeck() {
   const router = useRouter();
   const { createDeck, quota } = useContent();
+  const t = useT();
   const [name, setName] = useState("");
   const [color, setColor] = useState(DECK_COLORS[0]);
   const [saving, setSaving] = useState(false);
@@ -22,7 +25,7 @@ export default function NewCustomDeck() {
 
   const submit = async () => {
     if (!name.trim()) {
-      setError("Dê um nome pro baralho.");
+      setError(t("novo.semNome"));
       return;
     }
     setSaving(true);
@@ -42,30 +45,30 @@ export default function NewCustomDeck() {
     <ScreenView background={colors.mesa}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <ScrollView contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 24, flexGrow: 1 }} keyboardShouldPersistTaps="handled">
-          <Header title="Novo baralho do grupo" subtitle="Depois você escreve as cartas." backLabel="Baralhos" />
+          <Header title={t("novo.titulo")} subtitle={t("novo.subtitulo")} backLabel={t("comum.baralhosVoltar")} />
 
           <View style={{ alignItems: "center", marginVertical: 10 }}>
             <View style={{ width: 120, height: 166, transform: [{ rotate: "-4deg" }] }}>
               <CardBack color={color} small />
             </View>
             <Text style={{ fontFamily: fonts.display, fontSize: 22, color: colors.tinta, marginTop: 14, textAlign: "center" }} numberOfLines={1}>
-              {name.trim() || "Nome do baralho"}
+              {name.trim() || t("novo.nome")}
             </Text>
           </View>
 
-          <Text style={{ fontFamily: fonts.display, fontSize: 20, color: colors.tinta, marginTop: 14, marginBottom: 10 }}>Nome</Text>
+          <Text style={{ fontFamily: fonts.display, fontSize: 20, color: colors.tinta, marginTop: 14, marginBottom: 10 }}>{t("novo.nomeLabel")}</Text>
           <TextInput
             value={name}
             onChangeText={(t) => {
               setName(t);
               if (error) setError(null);
             }}
-            placeholder="Ex.: Turma do churrasco"
+            placeholder={t("novo.exemplo")}
             placeholderTextColor={colors.tintaSuave}
             maxLength={40}
             returnKeyType="done"
             onSubmitEditing={submit}
-            accessibilityLabel="Nome do baralho"
+            accessibilityLabel={t("novo.nome")}
             style={{
               backgroundColor: colors.louca,
               borderRadius: 16,
@@ -77,21 +80,21 @@ export default function NewCustomDeck() {
             }}
           />
 
-          <Text style={{ fontFamily: fonts.display, fontSize: 20, color: colors.tinta, marginTop: 24, marginBottom: 12 }}>Cor do verso</Text>
+          <Text style={{ fontFamily: fonts.display, fontSize: 20, color: colors.tinta, marginTop: 24, marginBottom: 12 }}>{t("novo.cor")}</Text>
           <ColorPicker value={color} onChange={setColor} />
 
           {error ? <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, color: colors.lata, marginTop: 18 }}>{error}</Text> : null}
 
           <View style={{ flex: 1, minHeight: 24 }} />
-          <Button label={saving ? "Criando…" : "Criar baralho"} size="lg" onPress={submit} disabled={saving} testID="criar-baralho" />
+          <Button label={saving ? t("novo.criando") : t("novo.criar")} size="lg" onPress={submit} disabled={saving} testID="criar-baralho" />
         </ScrollView>
       </KeyboardAvoidingView>
 
       <PurchaseSheet
         visible={needsPurchase}
         onClose={() => setNeedsPurchase(false)}
-        title="Baralho extra"
-        description={`Você já tem ${quota.used} baralho${quota.used === 1 ? "" : "s"} do grupo. Cada baralho extra libera mais um, com até ${quota.maxCardsPerDeck} cartas.`}
+        title={t("grupo.extra")}
+        description={t("novo.extraTexto", { baralhos: plural(t, quota.used, "comum.baralho", "comum.baralhos"), n: quota.maxCardsPerDeck })}
         color={color}
         priceCents={EXTRA_DECK_PRICE_CENTS}
         storeProductId={CUSTOM_SLOT_STORE_ID}

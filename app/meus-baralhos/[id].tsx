@@ -6,6 +6,8 @@ import { ColorPicker } from "../../components/ColorPicker";
 import { Header } from "../../components/Header";
 import { ScreenView } from "../../components/ScreenView";
 import { useContent } from "../../context/ContentContext";
+import { useT } from "../../context/LanguageContext";
+import { plural } from "../../lib/i18n";
 import { customRouteId, GameCard } from "../../lib/types";
 import { colors, fonts } from "../../theme";
 
@@ -74,6 +76,7 @@ function CardComposer({
   onSave: (card: { title: string; text: string; points: number; doses: number | null }) => Promise<string | null>;
   onCancel?: () => void;
 }) {
+  const t = useT();
   const [title, setTitle] = useState(initial?.title ?? "");
   const [text, setText] = useState(initial?.text ?? "");
   const [points, setPoints] = useState(initial?.points ?? 3);
@@ -83,7 +86,7 @@ function CardComposer({
 
   const save = async () => {
     if (!title.trim() || !text.trim()) {
-      setError("Preencha o título e o desafio.");
+      setError(t("editor.preencha"));
       return;
     }
     setSaving(true);
@@ -99,34 +102,34 @@ function CardComposer({
 
   return (
     <View style={{ backgroundColor: colors.louca, borderRadius: 22, padding: 18, gap: 12, borderTopWidth: 6, borderTopColor: accent }}>
-      <Text style={{ fontFamily: fonts.display, fontSize: 20, color: colors.tinta }}>{initial ? "Editar carta" : "Nova carta"}</Text>
+      <Text style={{ fontFamily: fonts.display, fontSize: 20, color: colors.tinta }}>{initial ? t("editor.editarCarta") : t("editor.novaCarta")}</Text>
       <TextInput
         value={title}
         onChangeText={setTitle}
-        placeholder="Título, ex.: Rei do karaokê"
+        placeholder={t("editor.tituloPh")}
         placeholderTextColor={colors.tintaSuave}
         maxLength={60}
-        accessibilityLabel="Título da carta"
+        accessibilityLabel={t("editor.tituloA11y")}
         style={{ ...inputStyle, height: 50 }}
       />
       <TextInput
         value={text}
         onChangeText={setText}
-        placeholder="O desafio ou a pergunta"
+        placeholder={t("editor.textoPh")}
         placeholderTextColor={colors.tintaSuave}
         maxLength={280}
         multiline
-        accessibilityLabel="Texto da carta"
+        accessibilityLabel={t("editor.textoA11y")}
         style={{ ...inputStyle, minHeight: 96, paddingTop: 14, paddingBottom: 14, textAlignVertical: "top" }}
       />
-      <Text style={{ fontFamily: fonts.bodyBold, fontSize: 14, color: colors.tintaSuave }}>Pontos se cumprir</Text>
-      <Choice options={POINT_OPTIONS} value={points} onChange={setPoints} label="Pontos" render={(v) => String(v)} />
-      <Text style={{ fontFamily: fonts.bodyBold, fontSize: 14, color: colors.tintaSuave }}>Doses se passar (modo com bebida)</Text>
-      <Choice options={DOSE_OPTIONS} value={doses} onChange={setDoses} label="Doses" render={(v) => (v === null ? "Sem" : String(v))} />
+      <Text style={{ fontFamily: fonts.bodyBold, fontSize: 14, color: colors.tintaSuave }}>{t("editor.pontos")}</Text>
+      <Choice options={POINT_OPTIONS} value={points} onChange={setPoints} label={t("editor.pontosA11y")} render={(v) => String(v)} />
+      <Text style={{ fontFamily: fonts.bodyBold, fontSize: 14, color: colors.tintaSuave }}>{t("editor.doses")}</Text>
+      <Choice options={DOSE_OPTIONS} value={doses} onChange={setDoses} label={t("editor.dosesA11y")} render={(v) => (v === null ? t("editor.sem") : String(v))} />
       {error ? <Text style={{ fontFamily: fonts.bodyBold, fontSize: 14, color: colors.lata }}>{error}</Text> : null}
       <View style={{ flexDirection: "row", gap: 10 }}>
-        {onCancel ? <Button style={{ flex: 1 }} label="Cancelar" variant="contorno" onPress={onCancel} /> : null}
-        <Button style={{ flex: 1 }} label={saving ? "Salvando…" : initial ? "Salvar" : "Adicionar"} onPress={save} disabled={saving} testID="salvar-carta" />
+        {onCancel ? <Button style={{ flex: 1 }} label={t("ajustes.cancelar")} variant="contorno" onPress={onCancel} /> : null}
+        <Button style={{ flex: 1 }} label={saving ? t("editor.salvando") : initial ? t("editor.salvar") : t("jogadores.adicionar")} onPress={save} disabled={saving} testID="salvar-carta" />
       </View>
     </View>
   );
@@ -137,6 +140,7 @@ export default function CustomDeckEditor() {
   const router = useRouter();
   const { customDecks, quota, addCard, updateCard, deleteCard, updateDeck, deleteDeck } = useContent();
   const deck = customDecks.find((d) => d.id === id);
+  const t = useT();
 
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editingDeck, setEditingDeck] = useState(false);
@@ -165,10 +169,10 @@ export default function CustomDeckEditor() {
     <ScreenView background={colors.mesa}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <ScrollView contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 32 }} keyboardShouldPersistTaps="handled">
-          <Header title={deck.name} subtitle={`${deck.cards.length} de ${quota.maxCardsPerDeck} cartas`} backLabel="Baralhos" />
+          <Header title={deck.name} subtitle={t("grupo.contagem", { n: deck.cards.length, max: quota.maxCardsPerDeck })} backLabel={t("comum.baralhosVoltar")} />
 
           <Button
-            label="Jogar com este baralho"
+            label={t("editor.jogar")}
             size="lg"
             disabled={deck.cards.length === 0}
             onPress={() => router.push({ pathname: "/baralhos/[id]/jogadores", params: { id: customRouteId(deck.id) } })}
@@ -176,7 +180,7 @@ export default function CustomDeckEditor() {
           />
           {deck.cards.length === 0 ? (
             <Text style={{ fontFamily: fonts.body, fontSize: 15, color: colors.tinta, marginTop: 8 }}>
-              Escreva pelo menos uma carta pra começar.
+              {t("editor.escrevaUma")}
             </Text>
           ) : null}
 
@@ -185,9 +189,9 @@ export default function CustomDeckEditor() {
           <View style={{ marginTop: 24 }}>
             {full ? (
               <View style={{ backgroundColor: colors.louca, borderRadius: 22, padding: 18 }}>
-                <Text style={{ fontFamily: fonts.display, fontSize: 20, color: colors.tinta }}>Baralho cheio</Text>
+                <Text style={{ fontFamily: fonts.display, fontSize: 20, color: colors.tinta }}>{t("editor.cheio")}</Text>
                 <Text style={{ fontFamily: fonts.body, fontSize: 15, lineHeight: 21, color: colors.tinta, marginTop: 6 }}>
-                  Cada baralho do grupo tem até {quota.maxCardsPerDeck} cartas. Pra escrever mais, crie um baralho extra.
+                  {t("editor.cheioTexto", { n: quota.maxCardsPerDeck })}
                 </Text>
               </View>
             ) : editingId ? null : (
@@ -201,9 +205,9 @@ export default function CustomDeckEditor() {
             )}
           </View>
 
-          <Text style={{ fontFamily: fonts.display, fontSize: 22, color: colors.tinta, marginTop: 28, marginBottom: 6 }}>Cartas</Text>
+          <Text style={{ fontFamily: fonts.display, fontSize: 22, color: colors.tinta, marginTop: 28, marginBottom: 6 }}>{t("editor.cartas")}</Text>
           {deck.cards.length === 0 ? (
-            <Text style={{ fontFamily: fonts.body, fontSize: 15, color: colors.tintaSuave }}>Nenhuma carta ainda.</Text>
+            <Text style={{ fontFamily: fonts.body, fontSize: 15, color: colors.tintaSuave }}>{t("editor.nenhuma")}</Text>
           ) : null}
 
           {deck.cards.map((card, i) =>
@@ -229,10 +233,10 @@ export default function CustomDeckEditor() {
                 <Text style={{ fontFamily: fonts.body, fontSize: 15, lineHeight: 21, color: colors.tinta }}>{card.text}</Text>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 16, marginTop: 4 }}>
                   <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 13, color: deck.color, flex: 1 }}>
-                    {card.points} pts{card.doses ? ` · ${card.doses} ${card.doses === 1 ? "dose" : "doses"}` : ""}
+                    {plural(t, card.points, "fim.pt", "fim.pts")}{card.doses ? ` · ${plural(t, card.doses, "jogo.dose", "jogo.doses")}` : ""}
                   </Text>
-                  <Pressable onPress={() => setEditingId(card.id)} hitSlop={8} accessibilityRole="button" accessibilityLabel={`Editar ${card.title}`}>
-                    <Text style={{ fontFamily: fonts.bodyBold, fontSize: 14, color: colors.tinta, textDecorationLine: "underline" }}>Editar</Text>
+                  <Pressable onPress={() => setEditingId(card.id)} hitSlop={8} accessibilityRole="button" accessibilityLabel={t("editor.editarA11y", { nome: card.title })}>
+                    <Text style={{ fontFamily: fonts.bodyBold, fontSize: 14, color: colors.tinta, textDecorationLine: "underline" }}>{t("partida.editar")}</Text>
                   </Pressable>
                   <Pressable
                     onPress={async () => {
@@ -241,9 +245,9 @@ export default function CustomDeckEditor() {
                     }}
                     hitSlop={8}
                     accessibilityRole="button"
-                    accessibilityLabel={`Apagar ${card.title}`}
+                    accessibilityLabel={t("editor.apagarA11y", { nome: card.title })}
                   >
-                    <Text style={{ fontFamily: fonts.bodyBold, fontSize: 14, color: colors.lata, textDecorationLine: "underline" }}>Apagar</Text>
+                    <Text style={{ fontFamily: fonts.bodyBold, fontSize: 14, color: colors.lata, textDecorationLine: "underline" }}>{t("editor.apagar")}</Text>
                   </Pressable>
                 </View>
               </View>
@@ -254,37 +258,37 @@ export default function CustomDeckEditor() {
           <View style={{ marginTop: 32, gap: 12 }}>
             {editingDeck ? (
               <View style={{ backgroundColor: colors.louca, borderRadius: 22, padding: 18, gap: 12 }}>
-                <Text style={{ fontFamily: fonts.display, fontSize: 20, color: colors.tinta }}>Nome e cor</Text>
+                <Text style={{ fontFamily: fonts.display, fontSize: 20, color: colors.tinta }}>{t("editor.nomeCor")}</Text>
                 <TextInput
                   value={deckName}
                   onChangeText={setDeckName}
                   maxLength={40}
-                  accessibilityLabel="Nome do baralho"
+                  accessibilityLabel={t("novo.nome")}
                   style={{ ...inputStyle, height: 50 }}
                 />
                 <ColorPicker value={deckColor} onChange={setDeckColor} />
                 <View style={{ flexDirection: "row", gap: 10 }}>
-                  <Button style={{ flex: 1 }} label="Cancelar" variant="contorno" onPress={() => setEditingDeck(false)} />
-                  <Button style={{ flex: 1 }} label="Salvar" onPress={saveDeck} />
+                  <Button style={{ flex: 1 }} label={t("ajustes.cancelar")} variant="contorno" onPress={() => setEditingDeck(false)} />
+                  <Button style={{ flex: 1 }} label={t("editor.salvar")} onPress={saveDeck} />
                 </View>
               </View>
             ) : (
-              <Button label="Mudar nome ou cor" variant="contorno" onPress={() => setEditingDeck(true)} />
+              <Button label={t("editor.mudarNomeCor")} variant="contorno" onPress={() => setEditingDeck(true)} />
             )}
 
             {confirmDelete ? (
               <View style={{ backgroundColor: colors.louca, borderRadius: 22, padding: 18, gap: 12 }}>
                 <Text style={{ fontFamily: fonts.bodyBold, fontSize: 16, lineHeight: 22, color: colors.tinta }}>
-                  Apagar “{deck.name}” e as {deck.cards.length} cartas? Não dá pra desfazer.
+                  {t("editor.confirmarApagar", { nome: deck.name, cartas: plural(t, deck.cards.length, "comum.carta", "comum.cartas") })}
                 </Text>
                 <View style={{ flexDirection: "row", gap: 10 }}>
-                  <Button style={{ flex: 1 }} label="Manter" variant="contorno" onPress={() => setConfirmDelete(false)} />
-                  <Button style={{ flex: 1 }} label="Apagar" onPress={removeDeck} />
+                  <Button style={{ flex: 1 }} label={t("editor.manter")} variant="contorno" onPress={() => setConfirmDelete(false)} />
+                  <Button style={{ flex: 1 }} label={t("editor.apagar")} onPress={removeDeck} />
                 </View>
               </View>
             ) : (
               <Pressable onPress={() => setConfirmDelete(true)} style={{ alignSelf: "center", padding: 10 }} accessibilityRole="button">
-                <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, color: colors.lata, textDecorationLine: "underline" }}>Apagar baralho</Text>
+                <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, color: colors.lata, textDecorationLine: "underline" }}>{t("editor.apagarBaralho")}</Text>
               </Pressable>
             )}
           </View>

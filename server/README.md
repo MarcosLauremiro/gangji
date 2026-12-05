@@ -46,6 +46,17 @@ Só cartas com status `aprovada` aparecem no app. Uma linha com erro (título va
 
 Pra subir o conteúdo na mão: `DATABASE_URL=<DATABASE_PUBLIC_URL do Railway> npm run content:sync`.
 
+### Inglês e espanhol
+
+O app abre no idioma do celular (português, inglês ou espanhol) e a pessoa pode trocar em Ajustes. A planilha continua sendo o texto principal, em português; as traduções ficam em arquivos ligados pelo código da carta:
+
+- `content/i18n/en/decks.json` e `content/i18n/es/decks.json`: nome, descrição e aviso de cada baralho.
+- `content/i18n/en/cards.csv` e `content/i18n/es/cards.csv`: colunas `codigo`, `titulo`, `texto`.
+
+Carta sem tradução aparece em português. Ao criar cartas novas na planilha, acrescente a linha delas nos dois CSVs antes do `content:bundle`. Código que não existe na planilha, título com mais de 60 caracteres ou texto com mais de 280 fazem a importação parar, dizendo a linha.
+
+Nas cartas de votação, a tradução completa a frase da tela: "Who's most likely to…" + "forget their best friend's birthday?" e "¿Quién es más probable que…" + "olvide el cumpleaños de su mejor amigo?".
+
 ## Rodar no computador
 
 ```bash

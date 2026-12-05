@@ -8,6 +8,8 @@ import { ScreenView } from "../../../components/ScreenView";
 import { CardSlider } from "../../../components/CardSlider";
 import { useGame } from "../../../context/GameContext";
 import { useContent, useDeckCards } from "../../../context/ContentContext";
+import { useT } from "../../../context/LanguageContext";
+import { plural } from "../../../lib/i18n";
 import { isVoteCard, MIX_DECK_ID, VOTE_DECK_ID } from "../../../lib/types";
 import { colors, fonts } from "../../../theme";
 
@@ -20,6 +22,7 @@ export default function GameSetup() {
   const router = useRouter();
   const { players, settings, setSettings } = useGame();
   const { getDeckMeta, mixSelection } = useContent();
+  const t = useT();
   const deck = getDeckMeta(id);
   const deckCards = useDeckCards(id);
   // A votação já está no monte: o próprio baralho é de votação, ou a mistura inclui um
@@ -46,27 +49,27 @@ export default function GameSetup() {
   return (
     <ScreenView background={colors.mesa}>
       <ScrollView contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 24, flexGrow: 1 }}>
-        <Header title="Como vai ser a partida?" subtitle={`Baralho ${deck.name}`} backLabel="Jogadores" />
+        <Header title={t("partida.titulo")} subtitle={t("jogadores.baralho", { nome: deck.name })} backLabel={t("partida.jogadores")} />
 
         <View style={{ marginBottom: 28 }}>
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" }}>
-            <SectionTitle>Quantas cartas</SectionTitle>
+            <SectionTitle>{t("partida.quantas")}</SectionTitle>
             <Text style={{ fontFamily: fonts.display, fontSize: 30, color: colors.tinta }}>
               {deckCards.status === "ready" ? cards : "–"}
-              <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15 }}> cartas</Text>
+              <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15 }}> {t("partida.cartasUnidade")}</Text>
             </Text>
           </View>
           {deckCards.status === "loading" ? (
-            <Text style={{ fontFamily: fonts.body, fontSize: 15, color: colors.tinta }}>Embaralhando as cartas…</Text>
+            <Text style={{ fontFamily: fonts.body, fontSize: 15, color: colors.tinta }}>{t("partida.embaralhando")}</Text>
           ) : deckCards.status === "error" ? (
             <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, lineHeight: 21, color: colors.lata }}>
               {deckCards.error?.offline
-                ? "Sem conexão, e as cartas desse baralho ainda não estão no celular. Conecte-se uma vez pra baixar."
-                : (deckCards.error?.message ?? "Não deu pra abrir esse baralho.")}
+                ? t("partida.semConexao")
+                : (deckCards.error?.message ?? t("partida.erroAbrir"))}
             </Text>
           ) : total === 0 ? (
             <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, lineHeight: 21, color: colors.lata }}>
-              Esse baralho ainda não tem cartas. Volte e escreva algumas.
+              {t("partida.vazio")}
             </Text>
           ) : (
             <>
@@ -80,7 +83,7 @@ export default function GameSetup() {
                 />
               ) : null}
               <Text style={{ fontFamily: fonts.body, fontSize: 15, lineHeight: 21, color: colors.tinta, marginTop: 6 }}>
-                {perPlayer === 1 ? "1 carta pra cada jogador." : `${perPlayer} cartas pra cada jogador.`}
+                {plural(t, perPlayer, "partida.porJogador1", "partida.porJogador")}
               </Text>
             </>
           )}
@@ -89,11 +92,11 @@ export default function GameSetup() {
         <View style={{ marginBottom: 28 }}>
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
             <View style={{ flex: 1 }}>
-              <SectionTitle>Com bebida</SectionTitle>
+              <SectionTitle>{t("partida.comBebida")}</SectionTitle>
               <Text style={{ fontFamily: fonts.body, fontSize: 15, lineHeight: 21, color: colors.tinta, marginTop: -4 }}>
                 {settings.withDrinks
-                  ? "Quem não cumprir o desafio bebe as doses da carta."
-                  : "Quem não cumprir só passa a vez, sem pontos."}
+                  ? t("partida.comBebidaSim")
+                  : t("partida.comBebidaNao")}
               </Text>
             </View>
             <Switch
@@ -101,7 +104,7 @@ export default function GameSetup() {
               onValueChange={(v) => setSettings({ ...settings, withDrinks: v })}
               trackColor={{ false: "rgba(17,17,17,0.2)", true: colors.preto }}
               thumbColor={colors.branco}
-              accessibilityLabel="Jogar com bebida"
+              accessibilityLabel={t("partida.comBebidaA11y")}
             />
           </View>
         </View>
@@ -110,9 +113,9 @@ export default function GameSetup() {
           <View style={{ marginBottom: 28 }}>
             <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
               <View style={{ flex: 1 }}>
-                <SectionTitle>Misturar votações</SectionTitle>
+                <SectionTitle>{t("partida.misturarVotacoes")}</SectionTitle>
                 <Text style={{ fontFamily: fonts.body, fontSize: 15, lineHeight: 21, color: colors.tinta, marginTop: -4 }}>
-                  Entram cartas de “Quem é mais provável” no meio do baralho, mais ou menos 1 a cada 5.
+                  {t("partida.misturarVotacoesTexto")}
                 </Text>
               </View>
               <Switch
@@ -120,7 +123,7 @@ export default function GameSetup() {
                 onValueChange={(v) => setSettings({ ...settings, mixVotes: v })}
                 trackColor={{ false: "rgba(17,17,17,0.2)", true: colors.preto }}
                 thumbColor={colors.branco}
-                accessibilityLabel="Misturar votações"
+                accessibilityLabel={t("partida.misturarVotacoes")}
                 testID="misturar-votacoes"
               />
             </View>
@@ -130,9 +133,9 @@ export default function GameSetup() {
         <View style={{ marginBottom: 28 }}>
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
             <View style={{ flex: 1 }}>
-              <SectionTitle>Som das cartas</SectionTitle>
+              <SectionTitle>{t("ajustes.som")}</SectionTitle>
               <Text style={{ fontFamily: fonts.body, fontSize: 15, lineHeight: 21, color: colors.tinta, marginTop: -4 }}>
-                Barulhinho de carta ao passar a vez. Respeita o modo silencioso.
+                {t("ajustes.somTexto")}
               </Text>
             </View>
             <Switch
@@ -140,7 +143,7 @@ export default function GameSetup() {
               onValueChange={(v) => setSettings({ ...settings, sound: v })}
               trackColor={{ false: "rgba(17,17,17,0.2)", true: colors.preto }}
               thumbColor={colors.branco}
-              accessibilityLabel="Som das cartas"
+              accessibilityLabel={t("ajustes.som")}
             />
           </View>
         </View>
@@ -148,9 +151,9 @@ export default function GameSetup() {
         <View style={{ marginBottom: 28 }}>
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
             <View style={{ flex: 1 }}>
-              <SectionTitle>Música de fundo</SectionTitle>
+              <SectionTitle>{t("ajustes.musica")}</SectionTitle>
               <Text style={{ fontFamily: fonts.body, fontSize: 15, lineHeight: 21, color: colors.tinta, marginTop: -4 }}>
-                Bem baixinha, pra dar clima. Desligue se já tiver som rolando.
+                {t("partida.musicaTexto")}
               </Text>
             </View>
             <Switch
@@ -158,17 +161,17 @@ export default function GameSetup() {
               onValueChange={(v) => setSettings({ ...settings, music: v })}
               trackColor={{ false: "rgba(17,17,17,0.2)", true: colors.preto }}
               thumbColor={colors.branco}
-              accessibilityLabel="Música de fundo"
+              accessibilityLabel={t("ajustes.musica")}
             />
           </View>
         </View>
 
         <View style={{ marginBottom: 28 }}>
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" }}>
-            <SectionTitle>{`${players.length} jogadores`}</SectionTitle>
+            <SectionTitle>{plural(t, players.length, "partida.nJogador", "partida.nJogadores")}</SectionTitle>
             <Pressable onPress={() => router.back()} hitSlop={10} accessibilityRole="button">
               <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, color: colors.tinta, textDecorationLine: "underline" }}>
-                Editar
+                {t("partida.editar")}
               </Text>
             </Pressable>
           </View>
@@ -191,7 +194,7 @@ export default function GameSetup() {
         <View style={{ flex: 1 }} />
 
         <Button
-          label="Embaralhar e começar"
+          label={t("partida.comecar")}
           size="lg"
           onPress={() => router.push({ pathname: "/baralhos/[id]/jogo", params: { id } })}
           disabled={players.length < 2 || deckCards.status !== "ready" || total === 0}

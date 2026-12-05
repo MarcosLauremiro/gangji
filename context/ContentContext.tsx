@@ -2,7 +2,9 @@ import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, 
 import bundled from "../data/bundled-content.json";
 import { api, ApiError, hasApi } from "../lib/api";
 import * as store from "../lib/purchases";
+import { localize } from "../lib/i18n";
 import { readJson, readToken, writeJson, writeToken } from "../lib/storage";
+import { tr, useLanguage } from "./LanguageContext";
 import {
   CustomDeck,
   customDeckIdFromRoute,
@@ -87,14 +89,22 @@ function userIdFromToken(token: string): string | null {
 
 function toFailure(e: unknown): { ok: false; code: string; message: string } {
   if (e instanceof ApiError) {
-    if (e.offline) return { ok: false, code: "offline", message: "Sem conexão. Conecte-se à internet pra salvar." };
+    if (e.offline) return { ok: false, code: "offline", message: tr("erros.semConexaoSalvar") };
     return { ok: false, code: e.code, message: e.message };
   }
-  return { ok: false, code: "erro", message: "Algo deu errado. Tente de novo." };
+  return { ok: false, code: "erro", message: tr("erros.erro") };
 }
 
+const DECK_FIELDS: ("name" | "description" | "notice")[] = ["name", "description", "notice"];
+const CARD_FIELDS: ("title" | "text")[] = ["title", "text"];
+
 export function ContentProvider({ children }: { children: ReactNode }) {
-  const [catalog, setCatalog] = useState<DeckInfo[]>(BUNDLED_DECKS);
+  const { lang } = useLanguage();
+  const [rawCatalog, setCatalog] = useState<DeckInfo[]>(BUNDLED_DECKS);
+  /** Catálogo com nomes e descrições no idioma do app */
+  const catalog = useMemo(() => rawCatalog.map((d) => localize(d, lang, DECK_FIELDS)), [rawCatalog, lang]);
+  /** Cartas oficiais no idioma do app (as do grupo ficam como foram escritas) */
+  const localizeCards = useCallback((cards: GameCard[]) => cards.map((c) => localize(c, lang, CARD_FIELDS)), [lang]);
   const [customDecks, setCustomDecks] = useState<CustomDeck[]>([]);
   const [quota, setQuota] = useState<CustomQuota>(DEFAULT_QUOTA);
   const [online, setOnline] = useState(false);
@@ -107,10 +117,10 @@ export function ContentProvider({ children }: { children: ReactNode }) {
 
   const token = useRef<string | null>(null);
   const memoryCards = useRef(new Map<string, GameCard[]>(Object.entries(BUNDLED_CARDS)));
-  const catalogRef = useRef(catalog);
+  const catalogRef = useRef(rawCatalog);
   useEffect(() => {
-    catalogRef.current = catalog;
-  }, [catalog]);
+    catalogRef.current = rawCatalog;
+  }, [rawCatalog]);
 
   /** Garante uma conta anônima (cria na primeira vez que houver internet). */
   const ensureSession = useCallback(async () => {
@@ -192,7 +202,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   const purchase = useCallback(
     async (storeProductId: string): Promise<store.BuyResult> => {
       const uid = await storeUserId();
-      if (!uid) return { ok: false, cancelled: false, message: "Sem conexão. Conecte-se à internet pra comprar." };
+      if (!uid) return { ok: false, cancelled: false, message: tr("erros.semConexaoComprar") };
       const result = await store.buy(uid, storeProductId);
       if (!result.ok) return result;
       // A loja já cobrou: o servidor confere e libera. Se falhar agora, "Restaurar compras" resolve depois.
@@ -204,15 +214,15 @@ export function ContentProvider({ children }: { children: ReactNode }) {
           await new Promise((r) => setTimeout(r, 1500));
         }
       }
-      return { ok: false, cancelled: false, message: "Compra feita! Falta só liberar: toque em Restaurar compras nos Ajustes daqui a pouco." };
+      return { ok: false, cancelled: false, message: tr("erros.compraPendente") };
     },
     [storeUserId, syncPurchases]
   );
 
   const restorePurchases = useCallback(async (): Promise<ActionResult<null>> => {
     const uid = await storeUserId();
-    if (!uid) return { ok: false, code: "offline", message: "Sem conexão. Conecte-se à internet pra restaurar." };
-    if (!(await store.restore(uid))) return { ok: false, code: "loja", message: "Não deu pra falar com a loja agora. Tente de novo." };
+    if (!uid) return { ok: false, code: "offline", message: tr("erros.semConexaoRestaurar") };
+    if (!(await store.restore(uid))) return { ok: false, code: "loja", message: tr("erros.lojaFora") };
     try {
       await syncPurchases();
       return { ok: true, value: null };
@@ -247,7 +257,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       if (isCustomDeckId(routeId)) {
         const d = customDecks.find((x) => x.id === customDeckIdFromRoute(routeId));
         return d
-          ? { id: routeId, name: d.name, description: "Baralho do seu grupo", color: d.color, notice: null, isCustom: true, unlocked: true, cardCount: d.cards.length }
+          ? { id: routeId, name: d.name, description: tr("comum.baralhoDoGrupo"), color: d.color, notice: null, isCustom: true, unlocked: true, cardCount: d.cards.length }
           : null;
       }
       const d = catalog.find((x) => x.id === routeId);
@@ -270,7 +280,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       if (mixParts.length < 2) return null;
       return {
         id: MIX_DECK_ID,
-        name: "Mistura",
+        name: tr("comum.mistura"),
         description: mixParts.map((m) => m.name).join(", "),
         color: MIX_COLOR,
         notice: mixParts.map((m) => m.notice).filter(Boolean).join(" ") || null,
@@ -279,7 +289,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         cardCount: mixParts.reduce((n, m) => n + m.cardCount, 0),
       };
     },
-    [metaOf, mixParts]
+    [metaOf, mixParts, lang]
   );
 
   const peekOne = useCallback(
@@ -311,13 +321,16 @@ export function ContentProvider({ children }: { children: ReactNode }) {
 
   const peekCards = useCallback(
     (routeId: string) => {
-      if (routeId !== MIX_DECK_ID) return peekOne(routeId);
+      if (routeId !== MIX_DECK_ID) {
+        const cards = peekOne(routeId);
+        return cards ? localizeCards(cards) : null;
+      }
       if (mixParts.length < 2) return null;
       const lists = mixParts.map((m) => ({ color: m.color, cards: peekOne(m.id) }));
       if (lists.some((l) => !l.cards)) return null;
-      return combine(lists as { color: string; cards: GameCard[] }[]);
+      return localizeCards(combine(lists as { color: string; cards: GameCard[] }[]));
     },
-    [peekOne, mixParts, combine]
+    [peekOne, mixParts, combine, localizeCards]
   );
 
   /**
@@ -329,7 +342,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       if (isCustomDeckId(routeId)) {
         const cards = peekOne(routeId);
         if (cards) return cards;
-        throw new ApiError(404, "baralho_nao_encontrado", "Baralho não encontrado.");
+        throw new ApiError(404, "baralho_nao_encontrado", tr("erros.baralho_nao_encontrado"));
       }
       const info = catalogRef.current.find((d) => d.id === routeId);
       const cached = await readJson<CachedCards>(`cards:${routeId}`);
@@ -353,7 +366,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
           memoryCards.current.set(routeId, fallback);
           return fallback;
         }
-        throw e instanceof ApiError ? e : new ApiError(0, "offline", "Sem conexão.");
+        throw e instanceof ApiError ? e : new ApiError(0, "offline", tr("erros.offline"));
       }
     },
     [ensureSession, peekOne]
@@ -362,8 +375,8 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   /** Na mistura, carrega cada baralho; os que falharem (ex.: sem internet) ficam de fora */
   const loadCards = useCallback(
     async (routeId: string): Promise<GameCard[]> => {
-      if (routeId !== MIX_DECK_ID) return loadOne(routeId);
-      if (mixParts.length < 2) throw new ApiError(404, "mistura_vazia", "Escolha pelo menos dois baralhos pra misturar.");
+      if (routeId !== MIX_DECK_ID) return localizeCards(await loadOne(routeId));
+      if (mixParts.length < 2) throw new ApiError(404, "mistura_vazia", tr("erros.escolhaDois"));
       const results = await Promise.allSettled(mixParts.map((m) => loadOne(m.id)));
       const lists = mixParts.flatMap((m, i) => {
         const r = results[i];
@@ -373,11 +386,11 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         const first = results.find((r) => r.status === "rejected");
         throw first && first.status === "rejected" && first.reason instanceof ApiError
           ? first.reason
-          : new ApiError(0, "offline", "Sem conexão.");
+          : new ApiError(0, "offline", tr("erros.offline"));
       }
-      return combine(lists);
+      return localizeCards(combine(lists));
     },
-    [loadOne, mixParts, combine]
+    [loadOne, mixParts, combine, localizeCards]
   );
 
   // ---- Baralhos próprios (sempre salvos no servidor, que controla os limites) ----

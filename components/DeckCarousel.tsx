@@ -12,6 +12,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
+import { useT } from "../context/LanguageContext";
 import { colors } from "../theme";
 
 /** Quanto das cartas vizinhas aparece nas laterais */
@@ -90,6 +91,7 @@ function Slide({
  */
 export function DeckCarousel<T>({ items, keyOf, renderItem, onPressItem, labelOf }: DeckCarouselProps<T>) {
   const reduceMotion = useReducedMotion();
+  const t = useT();
   const [box, setBox] = useState({ width: 0, height: 0 });
   const [active, setActive] = useState(0);
   const offset = useSharedValue(0);
@@ -186,8 +188,8 @@ export function DeckCarousel<T>({ items, keyOf, renderItem, onPressItem, labelOf
         style={{ flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 7, paddingTop: 16 }}
         accessible
         accessibilityRole="adjustable"
-        accessibilityLabel={`Baralho ${active + 1} de ${count}${items[active] ? `: ${labelOf(items[active])}` : ""}`}
-        accessibilityHint="Deslize pra cima ou pra baixo pra trocar de baralho"
+        accessibilityLabel={`${t("carrossel.posicao", { n: active + 1, total: count })}${items[active] ? `: ${labelOf(items[active])}` : ""}`}
+        accessibilityHint={t("carrossel.dica")}
         accessibilityActions={[{ name: "increment" }, { name: "decrement" }]}
         onAccessibilityAction={onAccessibilityAction}
       >

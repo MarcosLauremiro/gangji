@@ -4,12 +4,20 @@ import {
   check,
   index,
   integer,
+  jsonb,
   pgTable,
   text,
   timestamp,
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
+
+/** Idiomas além do português (o texto principal de cada coluna) */
+export const EXTRA_LANGS = ["en", "es"] as const;
+export type ExtraLang = (typeof EXTRA_LANGS)[number];
+export type ContentI18n<T> = Partial<Record<ExtraLang, T>>;
+export type DeckTexts = { name: string; description: string; notice: string | null };
+export type CardTexts = { title: string; text: string };
 
 /**
  * Pessoas que usam o app. Toda instalação ganha uma conta anônima na primeira
@@ -49,6 +57,8 @@ export const decks = pgTable("decks", {
   status: text("status", { enum: ["rascunho", "em-breve", "publicado"] }).notNull().default("rascunho"),
   notice: text("notice"),
   sortOrder: integer("sort_order").notNull().default(0),
+  /** Nome, descrição e aviso em outros idiomas: { en: {...}, es: {...} } */
+  i18n: jsonb("i18n").$type<ContentI18n<DeckTexts>>(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
@@ -72,6 +82,8 @@ export const cards = pgTable(
     status: text("status", { enum: ["rascunho", "revisada", "aprovada"] }).notNull().default("rascunho"),
     /** Crédito pra cartas sugeridas pela comunidade, ex.: "@fulano" */
     credit: text("credit"),
+    /** Título e texto em outros idiomas: { en: {...}, es: {...} } */
+    i18n: jsonb("i18n").$type<ContentI18n<CardTexts>>(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [

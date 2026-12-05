@@ -13,6 +13,7 @@ import { scheduleOnRN } from "react-native-worklets";
 import { GameCard } from "../lib/types";
 import { colors, fonts } from "../theme";
 import { CardFace } from "./PlayingCard";
+import { useT } from "../context/LanguageContext";
 
 /** Distância ou velocidade que conta como "jogar a carta pro lado" */
 const SWIPE_DISTANCE = 110;
@@ -64,6 +65,7 @@ export const SwipeCard = forwardRef<SwipeCardHandle, SwipeCardProps>(function Sw
   ref
 ) {
   const { width } = useWindowDimensions();
+  const t = useT();
   const offscreen = width * 1.3;
 
   const tx = useSharedValue(0);
@@ -148,10 +150,10 @@ export const SwipeCard = forwardRef<SwipeCardHandle, SwipeCardProps>(function Sw
       <Animated.View style={[{ flex: 1 }, cardStyle]}>
         <CardFace title={card.title} text={card.text} points={card.points} doses={doses} accent={accent} credit={card.credit ?? null} />
         <Animated.View pointerEvents="none" style={[{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }, doneStampStyle]}>
-          <Stamp label="Cumpriu" side="left" bg={colors.mesa} ink={colors.tinta} />
+          <Stamp label={t("jogo.cumpriu")} side="left" bg={colors.mesa} ink={colors.tinta} />
         </Animated.View>
         <Animated.View pointerEvents="none" style={[{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }, passStampStyle]}>
-          <Stamp label="Passou" side="right" bg={colors.tinta} ink={colors.louca} />
+          <Stamp label={t("jogo.passou")} side="right" bg={colors.tinta} ink={colors.louca} />
         </Animated.View>
       </Animated.View>
     </GestureDetector>

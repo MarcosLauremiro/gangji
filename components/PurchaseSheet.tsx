@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Modal, Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useContent } from "../context/ContentContext";
+import { useT } from "../context/LanguageContext";
 import { formatPrice } from "../lib/types";
 import { colors, fonts } from "../theme";
 import { Button } from "./Button";
@@ -26,6 +27,7 @@ type PurchaseSheetProps = {
 /** Painel de compra: compra única na loja, confirmada pelo servidor. */
 export function PurchaseSheet({ visible, onClose, title, description, detail, color, priceCents, storeProductId, onPurchased }: PurchaseSheetProps) {
   const insets = useSafeAreaInsets();
+  const t = useT();
   const { storeAvailable, priceOf, purchase } = useContent();
   const [price, setPrice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -66,7 +68,7 @@ export function PurchaseSheet({ visible, onClose, title, description, detail, co
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={close}>
-      <Pressable onPress={close} style={{ flex: 1, backgroundColor: "rgba(26,20,16,0.45)" }} accessibilityLabel="Fechar" />
+      <Pressable onPress={close} style={{ flex: 1, backgroundColor: "rgba(26,20,16,0.45)" }} accessibilityLabel={t("compra.fechar")} />
       <View
         style={{
           backgroundColor: colors.louca,
@@ -89,10 +91,10 @@ export function PurchaseSheet({ visible, onClose, title, description, detail, co
           </View>
         </View>
         <Text style={{ fontFamily: fonts.body, fontSize: 15, lineHeight: 21, color: colors.tinta }}>
-          Compra única, sem assinatura. É seu pra sempre, em qualquer celular com a mesma conta da loja.
+          {t("compra.explicacao")}
         </Text>
         <Button
-          label={busy ? "Confirmando…" : `Comprar por ${shownPrice}`}
+          label={busy ? t("compra.confirmando") : t("compra.comprarPor", { preco: shownPrice })}
           size="lg"
           onPress={buy}
           disabled={!canBuy || busy}
@@ -104,10 +106,10 @@ export function PurchaseSheet({ visible, onClose, title, description, detail, co
           </Text>
         ) : !canBuy ? (
           <Text style={{ fontFamily: fonts.bodyBold, fontSize: 13, lineHeight: 18, color: colors.tintaSuave, textAlign: "center" }}>
-            As compras funcionam no app instalado pela loja.
+            {t("compra.soNaLoja")}
           </Text>
         ) : null}
-        <Button label="Agora não" variant="contorno" onPress={close} disabled={busy} />
+        <Button label={t("compra.agoraNao")} variant="contorno" onPress={close} disabled={busy} />
       </View>
     </Modal>
   );

@@ -1,10 +1,12 @@
 import { Pressable, View } from "react-native";
+import { useT } from "../context/LanguageContext";
 import { colors } from "../theme";
 
 /** Cores que funcionam no verso da carta e no fundo amarelo */
 export const DECK_COLORS = ["#D7261E", "#1D4E9E", "#5B2A6E", "#17402E", "#E0662B", "#2BA6B5", "#E25D9A", "#1A1410"];
 
 export function ColorPicker({ value, onChange }: { value: string; onChange: (c: string) => void }) {
+  const t = useT();
   return (
     <View accessibilityRole="radiogroup" style={{ flexDirection: "row", flexWrap: "wrap", gap: 12 }}>
       {DECK_COLORS.map((c) => {
@@ -15,7 +17,7 @@ export function ColorPicker({ value, onChange }: { value: string; onChange: (c: 
             onPress={() => onChange(c)}
             accessibilityRole="radio"
             accessibilityState={{ selected }}
-            accessibilityLabel={`Cor ${c}`}
+            accessibilityLabel={t("comum.cor", { cor: c })}
             style={{
               width: 44,
               height: 44,

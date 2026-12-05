@@ -1,6 +1,8 @@
 import { Pressable, ScrollView, Share, Text, View } from "react-native";
 import Animated, { FadeInDown, useReducedMotion, ZoomIn } from "react-native-reanimated";
 import type { Player } from "../context/GameContext";
+import { useT } from "../context/LanguageContext";
+import { plural as pl } from "../lib/i18n";
 import { colors, fonts } from "../theme";
 import { Button } from "./Button";
 import { Chip } from "./Chip";
@@ -27,7 +29,6 @@ type Award = { key: string; label: string; player: Player; detail: string; vote?
 
 /** "casar primeiro?" → "casar primeiro" */
 const titleText = (text: string) => text.replace(/[?.!]+$/, "");
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /** Quem lidera um número (só se for maior que zero e sem empate) */
 function leader(players: Player[], value: (p: Player) => number): Player | null {
@@ -51,6 +52,7 @@ type GameOverProps = {
 /** Tela de fim de jogo: quem levou a noite, o placar e os prêmios. */
 export function GameOver({ players, stats, titles, withDrinks, deckName, onPlayAgain, onChangeDeck }: GameOverProps) {
   const reduceMotion = useReducedMotion();
+  const t = useT();
   const st = (p: Player) => stats[p.id];
 
   const ranked = [...players].sort((a, b) => st(b).score - st(a).score || st(b).likely - st(a).likely || st(b).done - st(a).done);
@@ -61,43 +63,43 @@ export function GameOver({ players, stats, titles, withDrinks, deckName, onPlayA
   let headline: string;
   let subline: string;
   if (topScore > 0 && winners.length === 1) {
-    headline = `${winners[0].name} levou a noite`;
-    subline = `${plural(topScore, "ponto", "pontos")} · cumpriu ${st(winners[0]).done} de ${st(winners[0]).turns}`;
+    headline = t("fim.levou", { nome: winners[0].name });
+    subline = `${pl(t, topScore, "fim.ponto", "fim.pontos")} · ${t("fim.cumpriuDe", { n: st(winners[0]).done, total: st(winners[0]).turns })}`;
   } else if (topScore > 0) {
-    headline = `Empate entre ${winners.map((p) => p.name).join(" e ")}`;
-    subline = `${plural(topScore, "ponto", "pontos")} cada. Vai ter que ter revanche.`;
+    headline = t("fim.empate", { nomes: winners.map((p) => p.name).join(t("fim.e")) });
+    subline = t("fim.empateTexto", { pontos: pl(t, topScore, "fim.ponto", "fim.pontos") });
   } else if (titles.length && !anyTurns) {
-    headline = "A roda votou";
-    subline = "Foi só votação dessa vez. Os veredictos estão aí embaixo.";
+    headline = t("fim.rodaVotou");
+    subline = t("fim.rodaVotouTexto");
   } else {
-    headline = "Ninguém pontuou";
-    subline = "Todo mundo passou as cartas. Bora de novo?";
+    headline = t("fim.ninguem");
+    subline = t("fim.ninguemTexto");
   }
   const champion = topScore > 0 && winners.length === 1 ? winners[0] : null;
 
   // Prêmios da noite: os números que chamam atenção + os títulos das votações
   const awards: Award[] = [];
   const brave = leader(players, (p) => st(p).done);
-  if (brave) awards.push({ key: "coragem", label: "Mais coragem", player: brave, detail: `cumpriu ${plural(st(brave).done, "carta", "cartas")}` });
+  if (brave) awards.push({ key: "coragem", label: t("fim.coragem"), player: brave, detail: pl(t, st(brave).done, "fim.cumpriuCarta", "fim.cumpriuCartas") });
   const runner = leader(players, (p) => st(p).turns - st(p).done);
-  if (runner) awards.push({ key: "fugiu", label: "Fugiu das cartas", player: runner, detail: `passou ${plural(st(runner).turns - st(runner).done, "vez", "vezes")}` });
+  if (runner) awards.push({ key: "fugiu", label: t("fim.fugiu"), player: runner, detail: pl(t, st(runner).turns - st(runner).done, "fim.passouVez", "fim.passouVezes") });
   if (withDrinks) {
     const drinker = leader(players, (p) => st(p).drinks);
-    if (drinker) awards.push({ key: "bebeu", label: "Mais bebeu", player: drinker, detail: plural(st(drinker).drinks, "dose", "doses") });
+    if (drinker) awards.push({ key: "bebeu", label: t("fim.bebeu"), player: drinker, detail: pl(t, st(drinker).drinks, "jogo.dose", "jogo.doses") });
   }
   const nameOf = (id: string) => players.find((p) => p.id === id);
-  titles.slice(0, 4).forEach((t, i) => {
-    const p = nameOf(t.playerId);
-    if (p) awards.push({ key: `voto-${i}`, label: `Mais provável de ${titleText(t.text)}`, player: p, detail: "a roda decidiu", vote: true });
+  titles.slice(0, 4).forEach((vt, i) => {
+    const p = nameOf(vt.playerId);
+    if (p) awards.push({ key: `voto-${i}`, label: t("fim.maisProvavel", { texto: titleText(vt.text) }), player: p, detail: t("fim.rodaDecidiu"), vote: true });
   });
 
   const share = () => {
     const lines = [
       `${headline}!`,
-      ...ranked.map((p, i) => `${i + 1}. ${p.name}: ${plural(st(p).score, "pt", "pts")}`),
+      ...ranked.map((p, i) => `${i + 1}. ${p.name}: ${pl(t, st(p).score, "fim.pt", "fim.pts")}`),
       ...(awards.length ? ["", ...awards.map((a) => `${a.label}: ${a.player.name}`)] : []),
       "",
-      `Jogamos o baralho ${deckName} no Vira!`,
+      t("fim.compartilharRodape", { nome: deckName }),
     ];
     Share.share({ message: lines.join("\n") }).catch(() => {});
   };
@@ -107,7 +109,7 @@ export function GameOver({ players, stats, titles, withDrinks, deckName, onPlayA
   return (
     <ScreenView background={colors.rosa}>
       <ScrollView contentContainerStyle={{ paddingHorizontal: 22, paddingTop: 20, paddingBottom: 20, flexGrow: 1, gap: 16 }}>
-        <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, lineHeight: 20, color: colors.preto }}>Fim de jogo · {deckName}</Text>
+        <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, lineHeight: 20, color: colors.preto }}>{t("fim.titulo", { nome: deckName })}</Text>
 
         {/* Quem levou a noite */}
         <View style={{ alignItems: "center", gap: 6 }}>
@@ -131,9 +133,9 @@ export function GameOver({ players, stats, titles, withDrinks, deckName, onPlayA
             const s = st(p);
             const top = s.score === topScore && topScore > 0;
             const details = [
-              s.turns ? `cumpriu ${s.done} de ${s.turns}` : null,
-              withDrinks && s.drinks ? plural(s.drinks, "dose", "doses") : null,
-              !withDrinks && s.likely ? `${s.likely} de mais provável` : null,
+              s.turns ? t("fim.cumpriuDe", { n: s.done, total: s.turns }) : null,
+              withDrinks && s.drinks ? pl(t, s.drinks, "jogo.dose", "jogo.doses") : null,
+              !withDrinks && s.likely ? t("fim.deMaisProvavel", { n: s.likely }) : null,
             ].filter(Boolean);
             return (
               <Animated.View
@@ -161,7 +163,7 @@ export function GameOver({ players, stats, titles, withDrinks, deckName, onPlayA
                 </View>
                 <Text style={{ fontFamily: fonts.display, fontSize: 26, lineHeight: 32, color: colors.preto }}>
                   {s.score}
-                  <Text style={{ fontFamily: fonts.bodyBold, fontSize: 13 }}> pts</Text>
+                  <Text style={{ fontFamily: fonts.bodyBold, fontSize: 13 }}> {t("carta.pts")}</Text>
                 </Text>
               </Animated.View>
             );
@@ -171,7 +173,7 @@ export function GameOver({ players, stats, titles, withDrinks, deckName, onPlayA
         {/* Prêmios da noite */}
         {awards.length ? (
           <View style={{ gap: 10 }}>
-            <Text style={{ fontFamily: fonts.display, fontSize: 24, lineHeight: 30, color: colors.preto }}>Prêmios da noite</Text>
+            <Text style={{ fontFamily: fonts.display, fontSize: 24, lineHeight: 30, color: colors.preto }}>{t("fim.premios")}</Text>
             {awards.map((a, i) => (
               <Animated.View
                 key={a.key}
@@ -200,11 +202,11 @@ export function GameOver({ players, stats, titles, withDrinks, deckName, onPlayA
 
         <View style={{ flex: 1, minHeight: 8 }} />
         <View style={{ gap: 10 }}>
-          <Button label="Jogar de novo" size="lg" onPress={onPlayAgain} testID="jogar-de-novo" />
-          <Button label="Compartilhar resultado" variant="branco" onPress={share} />
+          <Button label={t("fim.jogarDeNovo")} size="lg" onPress={onPlayAgain} testID="jogar-de-novo" />
+          <Button label={t("fim.compartilhar")} variant="branco" onPress={share} />
           <Pressable onPress={onChangeDeck} style={{ alignSelf: "center", padding: 10 }} accessibilityRole="button">
             <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, lineHeight: 20, color: colors.preto, textDecorationLine: "underline" }}>
-              Trocar baralho
+              {t("fim.trocar")}
             </Text>
           </Pressable>
         </View>
