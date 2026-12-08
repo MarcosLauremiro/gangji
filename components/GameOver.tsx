@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Pressable, ScrollView, Share, Text, View } from "react-native";
 import Animated, { FadeInDown, useReducedMotion, ZoomIn } from "react-native-reanimated";
 import type { Player } from "../context/GameContext";
@@ -8,6 +9,7 @@ import { Button } from "./Button";
 import { Chip } from "./Chip";
 import { Mascot } from "./Mascot";
 import { ScreenView } from "./ScreenView";
+import { StoryShare } from "./StoryShare";
 
 export interface PlayerStats {
   score: number;
@@ -53,6 +55,7 @@ type GameOverProps = {
 export function GameOver({ players, stats, titles, withDrinks, deckName, onPlayAgain, onChangeDeck }: GameOverProps) {
   const reduceMotion = useReducedMotion();
   const t = useT();
+  const [storyOpen, setStoryOpen] = useState(false);
   const st = (p: Player) => stats[p.id];
 
   const ranked = [...players].sort((a, b) => st(b).score - st(a).score || st(b).likely - st(a).likely || st(b).done - st(a).done);
@@ -203,7 +206,12 @@ export function GameOver({ players, stats, titles, withDrinks, deckName, onPlayA
         <View style={{ flex: 1, minHeight: 8 }} />
         <View style={{ gap: 10 }}>
           <Button label={t("fim.jogarDeNovo")} size="lg" onPress={onPlayAgain} testID="jogar-de-novo" />
-          <Button label={t("fim.compartilhar")} variant="branco" onPress={share} />
+          <Button label={t("story.botao")} variant="branco" onPress={() => setStoryOpen(true)} testID="postar-story" />
+          <Pressable onPress={share} style={{ alignSelf: "center", padding: 6 }} accessibilityRole="button">
+            <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, lineHeight: 20, color: colors.preto, textDecorationLine: "underline" }}>
+              {t("fim.compartilhar")}
+            </Text>
+          </Pressable>
           <Pressable onPress={onChangeDeck} style={{ alignSelf: "center", padding: 10 }} accessibilityRole="button">
             <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, lineHeight: 20, color: colors.preto, textDecorationLine: "underline" }}>
               {t("fim.trocar")}
@@ -211,6 +219,16 @@ export function GameOver({ players, stats, titles, withDrinks, deckName, onPlayA
           </Pressable>
         </View>
       </ScrollView>
+      <StoryShare
+        visible={storyOpen}
+        onClose={() => setStoryOpen(false)}
+        headline={headline}
+        subline={subline}
+        ranked={ranked.map((p) => ({ id: p.id, name: p.name, color: p.color, score: st(p).score }))}
+        champion={champion ? { id: champion.id, name: champion.name, color: champion.color, score: st(champion).score } : null}
+        deckName={deckName}
+        ptsLabel={(n) => pl(t, n, "fim.pt", "fim.pts")}
+      />
     </ScreenView>
   );
 }

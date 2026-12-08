@@ -37,7 +37,15 @@
         }
       ],
       "expo-web-browser",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "O Vira! usa suas fotos só pra montar o story do fim de jogo. Nada sai do celular.",
+          "cameraPermission": "O Vira! usa a câmera pra tirar a foto da galera no story do fim de jogo. A foto fica só no seu celular.",
+          "microphonePermission": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
