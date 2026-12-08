@@ -83,5 +83,10 @@
     "name": "Most Likely: Work Edition",
     "description": "For coworkers at happy hour",
     "notice": "Voting cards: count to 3 and everyone points at someone at the same time."
+  },
+  "quebra-gelo": {
+    "name": "Icebreaker",
+    "description": "To kick off the night: as a couple or in a group, anywhere",
+    "notice": null
   }
 }

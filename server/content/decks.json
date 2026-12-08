@@ -236,5 +236,19 @@
     "storeProductId": "vira.baralho.mais_provavel_firma",
     "status": "publicado",
     "notice": "Cartas de votação: contem até 3 e todo mundo aponta pra alguém ao mesmo tempo."
+  },
+  {
+    "id": "quebra-gelo",
+    "name": "Quebra-gelo",
+    "description": "Pra começar a noite: a dois ou em grupo, em qualquer lugar",
+    "color": "#9BEA3B",
+    "audience": "quebra-gelo",
+    "intensity": "leve",
+    "isFree": true,
+    "priceCents": null,
+    "storeProductId": null,
+    "status": "publicado",
+    "notice": null,
+    "sortOrder": 15
   }
 ]

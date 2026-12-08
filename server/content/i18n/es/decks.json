@@ -83,5 +83,10 @@
     "name": "Más probable: la oficina",
     "description": "Para compañeros de trabajo en el after office",
     "notice": "Cartas de votación: cuenten hasta 3 y todos señalan a alguien al mismo tiempo."
+  },
+  "quebra-gelo": {
+    "name": "Rompehielos",
+    "description": "Para empezar la noche: de a dos o en grupo, en cualquier lugar",
+    "notice": null
   }
 }

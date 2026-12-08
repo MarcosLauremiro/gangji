@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T10:34:02.070Z",
+ "generatedAt": "2026-12-08T02:36:36.003Z",
  "decks": [
   {
    "id": "basico",
@@ -27,7 +27,35 @@
    },
    "cardCount": 30,
    "unlocked": true,
-   "updatedAt": "2026-12-05T10:34:02.070Z"
+   "updatedAt": "2026-12-08T02:36:36.003Z"
+  },
+  {
+   "id": "quebra-gelo",
+   "name": "Quebra-gelo",
+   "description": "Pra começar a noite: a dois ou em grupo, em qualquer lugar",
+   "color": "#9BEA3B",
+   "audience": "quebra-gelo",
+   "intensity": "leve",
+   "status": "publicado",
+   "notice": null,
+   "isFree": true,
+   "priceCents": null,
+   "storeProductId": null,
+   "i18n": {
+    "en": {
+     "name": "Icebreaker",
+     "description": "To kick off the night: as a couple or in a group, anywhere",
+     "notice": null
+    },
+    "es": {
+     "name": "Rompehielos",
+     "description": "Para empezar la noche: de a dos o en grupo, en cualquier lugar",
+     "notice": null
+    }
+   },
+   "cardCount": 25,
+   "unlocked": true,
+   "updatedAt": "2026-12-08T02:36:36.003Z"
   },
   {
    "id": "esquentando",
@@ -55,7 +83,7 @@
    },
    "cardCount": 63,
    "unlocked": false,
-   "updatedAt": "2026-12-05T10:34:02.070Z"
+   "updatedAt": "2026-12-08T02:36:36.003Z"
   },
   {
    "id": "quem-e-mais-provavel",
@@ -83,7 +111,7 @@
    },
    "cardCount": 40,
    "unlocked": true,
-   "updatedAt": "2026-12-05T10:34:02.070Z"
+   "updatedAt": "2026-12-08T02:36:36.003Z"
   },
   {
    "id": "mais-provavel-casal",
@@ -111,7 +139,7 @@
    },
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-05T10:34:02.070Z"
+   "updatedAt": "2026-12-08T02:36:36.003Z"
   },
   {
    "id": "mais-provavel-picante",
@@ -139,7 +167,7 @@
    },
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-05T10:34:02.070Z"
+   "updatedAt": "2026-12-08T02:36:36.003Z"
   },
   {
    "id": "mais-provavel-firma",
@@ -167,7 +195,7 @@
    },
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-05T10:34:02.070Z"
+   "updatedAt": "2026-12-08T02:36:36.003Z"
   },
   {
    "id": "na-mesa-do-bar",
@@ -195,7 +223,7 @@
    },
    "cardCount": 42,
    "unlocked": false,
-   "updatedAt": "2026-12-05T10:34:02.070Z"
+   "updatedAt": "2026-12-08T02:36:36.003Z"
   },
   {
    "id": "nao-julgamos",
@@ -223,7 +251,7 @@
    },
    "cardCount": 25,
    "unlocked": true,
-   "updatedAt": "2026-12-05T10:34:02.070Z"
+   "updatedAt": "2026-12-08T02:36:36.003Z"
   },
   {
    "id": "relacionamento-aberto",
@@ -251,7 +279,7 @@
    },
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-05T10:34:02.070Z"
+   "updatedAt": "2026-12-08T02:36:36.003Z"
   },
   {
    "id": "se-conhecendo",
@@ -279,7 +307,7 @@
    },
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-05T10:34:02.070Z"
+   "updatedAt": "2026-12-08T02:36:36.003Z"
   },
   {
    "id": "com-um-vinho",
@@ -307,7 +335,7 @@
    },
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-05T10:34:02.070Z"
+   "updatedAt": "2026-12-08T02:36:36.003Z"
   },
   {
    "id": "amizade-colorida",
@@ -335,7 +363,7 @@
    },
    "cardCount": 39,
    "unlocked": false,
-   "updatedAt": "2026-12-05T10:34:02.070Z"
+   "updatedAt": "2026-12-08T02:36:36.003Z"
   },
   {
    "id": "vai-pegar-fogo",
@@ -363,7 +391,7 @@
    },
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-05T10:34:02.070Z"
+   "updatedAt": "2026-12-08T02:36:36.003Z"
   },
   {
    "id": "desafios-hardcore",
@@ -391,7 +419,7 @@
    },
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-05T10:34:02.070Z"
+   "updatedAt": "2026-12-08T02:36:36.003Z"
   },
   {
    "id": "voce-nao-vai-aguentar",
@@ -419,7 +447,7 @@
    },
    "cardCount": 39,
    "unlocked": false,
-   "updatedAt": "2026-12-05T10:34:02.070Z"
+   "updatedAt": "2026-12-08T02:36:36.003Z"
   },
   {
    "id": "sem-filtro",
@@ -447,7 +475,7 @@
    },
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-05T10:34:02.070Z"
+   "updatedAt": "2026-12-08T02:36:36.003Z"
   },
   {
    "id": "na-cama",
@@ -475,7 +503,7 @@
    },
    "cardCount": 40,
    "unlocked": false,
-   "updatedAt": "2026-12-05T10:34:02.070Z"
+   "updatedAt": "2026-12-08T02:36:36.003Z"
   }
  ],
  "cards": {
@@ -1107,6 +1135,533 @@
      "es": {
       "title": "Elogio a un desconocido",
       "text": "Elogia a una persona desconocida en la calle"
+     }
+    }
+   }
+  ],
+  "quebra-gelo": [
+   {
+    "id": "quebra-gelo-001",
+    "code": "quebra-gelo-001",
+    "title": "Primeiro brinde",
+    "text": "Proponha um brinde pra noite que está começando, em uma frase só",
+    "kind": "desafio",
+    "intensity": "leve",
+    "points": 2,
+    "doses": 1,
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "First toast",
+      "text": "Raise a toast to the night that's just getting started, in a single sentence"
+     },
+     "es": {
+      "title": "Primer brindis",
+      "text": "Propón un brindis por la noche que está empezando, en una sola frase"
+     }
+    }
+   },
+   {
+    "id": "quebra-gelo-002",
+    "code": "quebra-gelo-002",
+    "title": "Nota da semana",
+    "text": "De 0 a 10, como foi a sua semana? Conte o melhor e o pior momento",
+    "kind": "pergunta",
+    "intensity": "leve",
+    "points": 2,
+    "doses": 1,
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Week rating",
+      "text": "From 0 to 10, how was your week? Share the best and the worst moment"
+     },
+     "es": {
+      "title": "Nota de la semana",
+      "text": "Del 0 al 10, ¿cómo estuvo tu semana? Cuenta el mejor y el peor momento"
+     }
+    }
+   },
+   {
+    "id": "quebra-gelo-003",
+    "code": "quebra-gelo-003",
+    "title": "Pequena vitória",
+    "text": "Conte uma pequena vitória sua dos últimos dias. Quem estiver jogando aplaude",
+    "kind": "pergunta",
+    "intensity": "leve",
+    "points": 2,
+    "doses": 1,
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Small win",
+      "text": "Share a small win from the last few days. Everyone playing claps"
+     },
+     "es": {
+      "title": "Pequeña victoria",
+      "text": "Cuenta una pequeña victoria tuya de los últimos días. Quienes están jugando aplauden"
+     }
+    }
+   },
+   {
+    "id": "quebra-gelo-004",
+    "code": "quebra-gelo-004",
+    "title": "Trilha de hoje",
+    "text": "Escolha a próxima música que vai tocar e diga por que ela combina com hoje",
+    "kind": "desafio",
+    "intensity": "leve",
+    "points": 2,
+    "doses": 1,
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Tonight's soundtrack",
+      "text": "Pick the next song to play and say why it fits tonight"
+     },
+     "es": {
+      "title": "Banda sonora de hoy",
+      "text": "Elige la próxima canción que va a sonar y di por qué combina con hoy"
+     }
+    }
+   },
+   {
+    "id": "quebra-gelo-005",
+    "code": "quebra-gelo-005",
+    "title": "Lado bom",
+    "text": "Qual foi a coisa mais legal que te aconteceu este mês?",
+    "kind": "pergunta",
+    "intensity": "leve",
+    "points": 2,
+    "doses": 1,
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Bright side",
+      "text": "What's the coolest thing that happened to you this month?"
+     },
+     "es": {
+      "title": "Lado bueno",
+      "text": "¿Qué fue lo mejor que te pasó este mes?"
+     }
+    }
+   },
+   {
+    "id": "quebra-gelo-006",
+    "code": "quebra-gelo-006",
+    "title": "Três palavras",
+    "text": "Descreva quem está à sua esquerda em três palavras, só coisas boas",
+    "kind": "desafio",
+    "intensity": "leve",
+    "points": 2,
+    "doses": 1,
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Three words",
+      "text": "Describe the person on your left in three words, only good things"
+     },
+     "es": {
+      "title": "Tres palabras",
+      "text": "Describe a quien está a tu izquierda en tres palabras, solo cosas buenas"
+     }
+    }
+   },
+   {
+    "id": "quebra-gelo-007",
+    "code": "quebra-gelo-007",
+    "title": "Comida que salva",
+    "text": "Qual comida salva o seu dia quando tudo dá errado?",
+    "kind": "pergunta",
+    "intensity": "leve",
+    "points": 2,
+    "doses": 1,
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Comfort food",
+      "text": "What food saves your day when everything goes wrong?"
+     },
+     "es": {
+      "title": "Comida que salva",
+      "text": "¿Qué comida te salva el día cuando todo sale mal?"
+     }
+    }
+   },
+   {
+    "id": "quebra-gelo-008",
+    "code": "quebra-gelo-008",
+    "title": "Melhor viagem",
+    "text": "Qual foi a sua melhor viagem e o que ela teve de especial?",
+    "kind": "pergunta",
+    "intensity": "leve",
+    "points": 2,
+    "doses": 1,
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Best trip",
+      "text": "What was your best trip, and what made it special?"
+     },
+     "es": {
+      "title": "Mejor viaje",
+      "text": "¿Cuál fue tu mejor viaje y qué tuvo de especial?"
+     }
+    }
+   },
+   {
+    "id": "quebra-gelo-009",
+    "code": "quebra-gelo-009",
+    "title": "Mímica de filme",
+    "text": "Faça a mímica de um filme famoso. Quem estiver jogando tem 30 segundos pra adivinhar",
+    "kind": "desafio",
+    "intensity": "leve",
+    "points": 3,
+    "doses": 1,
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Movie charades",
+      "text": "Act out a famous movie. Everyone playing has 30 seconds to guess"
+     },
+     "es": {
+      "title": "Mímica de película",
+      "text": "Haz la mímica de una película famosa. Quienes están jugando tienen 30 segundos para adivinar"
+     }
+    }
+   },
+   {
+    "id": "quebra-gelo-010",
+    "code": "quebra-gelo-010",
+    "title": "Que bicho é esse",
+    "text": "Imite um bicho, sem falar, até alguém adivinhar qual é",
+    "kind": "desafio",
+    "intensity": "leve",
+    "points": 2,
+    "doses": 1,
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "What animal is it",
+      "text": "Imitate an animal, without talking, until someone guesses which one"
+     },
+     "es": {
+      "title": "¿Qué animal es?",
+      "text": "Imita un animal, sin hablar, hasta que alguien adivine cuál es"
+     }
+    }
+   },
+   {
+    "id": "quebra-gelo-011",
+    "code": "quebra-gelo-011",
+    "title": "Mania do momento",
+    "text": "Qual série, jogo ou mania anda roubando o seu tempo ultimamente?",
+    "kind": "pergunta",
+    "intensity": "leve",
+    "points": 2,
+    "doses": 1,
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Current obsession",
+      "text": "What show, game or obsession has been eating up your time lately?"
+     },
+     "es": {
+      "title": "Obsesión del momento",
+      "text": "¿Qué serie, juego u obsesión te está robando el tiempo últimamente?"
+     }
+    }
+   },
+   {
+    "id": "quebra-gelo-012",
+    "code": "quebra-gelo-012",
+    "title": "Brincadeira de criança",
+    "text": "Qual brincadeira de infância você jogaria de novo hoje, sem vergonha nenhuma?",
+    "kind": "pergunta",
+    "intensity": "leve",
+    "points": 2,
+    "doses": 1,
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Childhood game",
+      "text": "What childhood game would you play again today, no shame at all?"
+     },
+     "es": {
+      "title": "Juego de infancia",
+      "text": "¿Qué juego de tu infancia volverías a jugar hoy, sin nada de vergüenza?"
+     }
+    }
+   },
+   {
+    "id": "quebra-gelo-013",
+    "code": "quebra-gelo-013",
+    "title": "Obrigado",
+    "text": "Agradeça alguém que está jogando por algo que essa pessoa já fez por você, mesmo que pequeno",
+    "kind": "desafio",
+    "intensity": "leve",
+    "points": 2,
+    "doses": 1,
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Thank you",
+      "text": "Thank someone who's playing for something they've done for you, even something small"
+     },
+     "es": {
+      "title": "Gracias",
+      "text": "Agradécele a alguien que está jugando por algo que hizo por ti, aunque sea pequeño"
+     }
+    }
+   },
+   {
+    "id": "quebra-gelo-014",
+    "code": "quebra-gelo-014",
+    "title": "Narrador da noite",
+    "text": "Narre os últimos 30 segundos da conversa como um narrador de futebol",
+    "kind": "desafio",
+    "intensity": "leve",
+    "points": 3,
+    "doses": 1,
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Play-by-play",
+      "text": "Narrate the last 30 seconds of conversation like a sports commentator"
+     },
+     "es": {
+      "title": "Narrador de la noche",
+      "text": "Narra los últimos 30 segundos de la conversación como un narrador de fútbol"
+     }
+    }
+   },
+   {
+    "id": "quebra-gelo-015",
+    "code": "quebra-gelo-015",
+    "title": "Isso ou aquilo",
+    "text": "Praia ou montanha? Café ou chá? Dia ou noite? Responda rápido e defenda uma das escolhas",
+    "kind": "pergunta",
+    "intensity": "leve",
+    "points": 2,
+    "doses": 1,
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "This or that",
+      "text": "Beach or mountains? Coffee or tea? Day or night? Answer fast and defend one of your picks"
+     },
+     "es": {
+      "title": "Esto o aquello",
+      "text": "¿Playa o montaña? ¿Café o té? ¿Día o noche? Responde rápido y defiende una de tus elecciones"
+     }
+    }
+   },
+   {
+    "id": "quebra-gelo-016",
+    "code": "quebra-gelo-016",
+    "title": "Primeiro show",
+    "text": "Qual foi o primeiro show ou a primeira festa que você foi? Como foi?",
+    "kind": "pergunta",
+    "intensity": "leve",
+    "points": 2,
+    "doses": 1,
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "First concert",
+      "text": "What was the first concert or party you ever went to? How was it?"
+     },
+     "es": {
+      "title": "Primer concierto",
+      "text": "¿Cuál fue el primer concierto o la primera fiesta a la que fuiste? ¿Cómo estuvo?"
+     }
+    }
+   },
+   {
+    "id": "quebra-gelo-017",
+    "code": "quebra-gelo-017",
+    "title": "Papo na fila",
+    "text": "puxar papo com um desconhecido?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Small talk",
+      "text": "strike up a conversation with a stranger?"
+     },
+     "es": {
+      "title": "Charla con extraños",
+      "text": "le saque conversación a un desconocido?"
+     }
+    }
+   },
+   {
+    "id": "quebra-gelo-018",
+    "code": "quebra-gelo-018",
+    "title": "Saída à francesa",
+    "text": "ser o primeiro a ir embora hoje?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Irish goodbye",
+      "text": "be the first to leave tonight?"
+     },
+     "es": {
+      "title": "Despedida a la francesa",
+      "text": "sea el primero en irse hoy?"
+     }
+    }
+   },
+   {
+    "id": "quebra-gelo-019",
+    "code": "quebra-gelo-019",
+    "title": "Comediante",
+    "text": "rir da própria piada antes de terminar de contar?",
+    "kind": "votacao",
+    "intensity": "leve",
+    "points": 1,
+    "doses": 1,
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Comedian",
+      "text": "laugh at their own joke before finishing it?"
+     },
+     "es": {
+      "title": "Comediante",
+      "text": "se ría de su propio chiste antes de terminar de contarlo?"
+     }
+    }
+   },
+   {
+    "id": "quebra-gelo-020",
+    "code": "quebra-gelo-020",
+    "title": "Foto oficial",
+    "text": "Tire uma selfie com todo mundo que está jogando pra registrar o começo da noite",
+    "kind": "desafio",
+    "intensity": "leve",
+    "points": 2,
+    "doses": 1,
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Official photo",
+      "text": "Take a selfie with everyone playing to remember the start of the night"
+     },
+     "es": {
+      "title": "Foto oficial",
+      "text": "Tómate una selfie con todos los que están jugando para recordar el comienzo de la noche"
+     }
+    }
+   },
+   {
+    "id": "quebra-gelo-021",
+    "code": "quebra-gelo-021",
+    "title": "Noite perfeita",
+    "text": "Como seria a noite perfeita de hoje, do começo ao fim?",
+    "kind": "pergunta",
+    "intensity": "leve",
+    "points": 2,
+    "doses": 1,
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Perfect night",
+      "text": "What would the perfect night tonight look like, from start to finish?"
+     },
+     "es": {
+      "title": "Noche perfecta",
+      "text": "¿Cómo sería la noche perfecta de hoy, de principio a fin?"
+     }
+    }
+   },
+   {
+    "id": "quebra-gelo-022",
+    "code": "quebra-gelo-022",
+    "title": "Curiosidade inútil",
+    "text": "Conte um fato curioso que você sabe e quase ninguém conhece",
+    "kind": "pergunta",
+    "intensity": "leve",
+    "points": 2,
+    "doses": 1,
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Useless fact",
+      "text": "Share a fun fact you know that almost nobody else does"
+     },
+     "es": {
+      "title": "Dato inútil",
+      "text": "Cuenta un dato curioso que sepas y que casi nadie conozca"
+     }
+    }
+   },
+   {
+    "id": "quebra-gelo-023",
+    "code": "quebra-gelo-023",
+    "title": "Dez segundos",
+    "text": "Dance 10 segundos da música que estiver tocando, do seu jeito",
+    "kind": "desafio",
+    "intensity": "leve",
+    "points": 2,
+    "doses": 1,
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Ten seconds",
+      "text": "Dance for 10 seconds to whatever song is playing, your way"
+     },
+     "es": {
+      "title": "Diez segundos",
+      "text": "Baila 10 segundos de la canción que esté sonando, a tu manera"
+     }
+    }
+   },
+   {
+    "id": "quebra-gelo-024",
+    "code": "quebra-gelo-024",
+    "title": "Proibido o não",
+    "text": "Responda perguntas de quem estiver jogando por 30 segundos sem dizer \"não\"",
+    "kind": "desafio",
+    "intensity": "leve",
+    "points": 3,
+    "doses": 1,
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "No saying no",
+      "text": "Answer questions from the other players for 30 seconds without saying \"no\""
+     },
+     "es": {
+      "title": "Prohibido el no",
+      "text": "Responde preguntas de quienes están jugando durante 30 segundos sin decir \"no\""
+     }
+    }
+   },
+   {
+    "id": "quebra-gelo-025",
+    "code": "quebra-gelo-025",
+    "title": "Desejo pra hoje",
+    "text": "Diga uma coisa boa que você quer que aconteça hoje à noite",
+    "kind": "pergunta",
+    "intensity": "leve",
+    "points": 2,
+    "doses": 1,
+    "credit": null,
+    "i18n": {
+     "en": {
+      "title": "Wish for tonight",
+      "text": "Say one good thing you want to happen tonight"
+     },
+     "es": {
+      "title": "Deseo para hoy",
+      "text": "Di algo bueno que quieras que pase esta noche"
      }
     }
    }
