@@ -56,13 +56,13 @@ export function CardFace({ title, text, points, doses, accent, credit, style }: 
         style,
       ]}
       accessible
-      accessibilityLabel={`${title}. ${text}. ${t("carta.vale", { n: points })}${doses ? `. ${t("carta.ouBeba", { n: doses })}` : ""}.`}
+      accessibilityLabel={`${title}. ${text}. ${t(points === 1 ? "carta.vale1" : "carta.vale", { n: points })}${doses ? `. ${t(doses === 1 ? "carta.ouBeba1" : "carta.ouBeba", { n: doses })}` : ""}.`}
     >
-      <CornerIndex value={points} unit={t("carta.pts")} accent={accent} />
+      <CornerIndex value={points} unit={points === 1 ? t("carta.pt") : t("carta.pts")} accent={accent} />
       {doses !== null ? (
         <CornerIndex value={doses} unit={doses === 1 ? t("carta.dose") : t("carta.doses")} accent={colors.tinta} flipped />
       ) : (
-        <CornerIndex value={points} unit={t("carta.pts")} accent={accent} flipped />
+        <CornerIndex value={points} unit={points === 1 ? t("carta.pt") : t("carta.pts")} accent={accent} flipped />
       )}
 
       <Text style={{ fontFamily: fonts.display, fontSize: 30, lineHeight: 36, color: colors.tinta, marginBottom: 16 }}>

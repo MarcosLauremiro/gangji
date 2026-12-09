@@ -31,20 +31,23 @@ export default function GameSetup() {
     (id === MIX_DECK_ID && mixSelection.includes(VOTE_DECK_ID)) ||
     (deckCards.cards.length > 0 && deckCards.cards.every(isVoteCard));
 
-  // Mínimo: duas cartas por jogador. Máximo: o baralho todo.
+  // Todo mundo recebe a mesma quantidade de cartas. As de votação não contam (não gastam a vez),
+  // a não ser num baralho só de votação.
   const total = deckCards.cards.length;
-  const minCards = Math.min(total, Math.max(1, players.length * 2));
-  const maxCards = total;
-  const cards = Math.min(maxCards, Math.max(minCards, settings.rounds));
+  const challenges = deckCards.cards.filter((c) => !isVoteCard(c)).length || total;
+  const n = Math.max(1, players.length);
+  const maxCards = Math.floor(challenges / n);
+  const minCards = Math.min(maxCards, 2);
+  const cards = Math.min(maxCards, Math.max(minCards, settings.perPlayer));
 
   // Mantém a configuração dentro do intervalo quando muda o baralho ou o número de jogadores
   useEffect(() => {
-    if (deckCards.status === "ready" && total > 0 && cards !== settings.rounds) setSettings({ ...settings, rounds: cards });
-  }, [deckCards.status, total, cards, settings, setSettings]);
+    if (deckCards.status === "ready" && maxCards > 0 && cards !== settings.perPlayer) setSettings({ ...settings, perPlayer: cards });
+  }, [deckCards.status, maxCards, cards, settings, setSettings]);
 
   if (!deck) return <Redirect href="/" />;
 
-  const perPlayer = players.length ? Math.floor(cards / players.length) : 0;
+  const totalCards = cards * players.length;
 
   return (
     <ScreenView background={colors.mesa}>
@@ -67,9 +70,9 @@ export default function GameSetup() {
                 ? t("partida.semConexao")
                 : (deckCards.error?.message ?? t("partida.erroAbrir"))}
             </Text>
-          ) : total === 0 ? (
+          ) : maxCards === 0 ? (
             <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, lineHeight: 21, color: colors.lata }}>
-              {t("partida.vazio")}
+              {total === 0 ? t("partida.vazio") : t("partida.poucas")}
             </Text>
           ) : (
             <>
@@ -78,12 +81,12 @@ export default function GameSetup() {
                   min={minCards}
                   max={maxCards}
                   value={cards}
-                  onChange={(v) => setSettings({ ...settings, rounds: v })}
+                  onChange={(v) => setSettings({ ...settings, perPlayer: v })}
                   accent={deck.color}
                 />
               ) : null}
               <Text style={{ fontFamily: fonts.body, fontSize: 15, lineHeight: 21, color: colors.tinta, marginTop: 6 }}>
-                {plural(t, perPlayer, "partida.porJogador1", "partida.porJogador")}
+                {plural(t, totalCards, "partida.total1", "partida.total")}
               </Text>
             </>
           )}
@@ -197,7 +200,7 @@ export default function GameSetup() {
           label={t("partida.comecar")}
           size="lg"
           onPress={() => router.push({ pathname: "/baralhos/[id]/jogo", params: { id } })}
-          disabled={players.length < 2 || deckCards.status !== "ready" || total === 0}
+          disabled={players.length < 2 || deckCards.status !== "ready" || maxCards === 0}
           testID="comecar"
         />
       </ScrollView>

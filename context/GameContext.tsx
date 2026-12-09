@@ -9,8 +9,8 @@ export interface Player {
 
 export interface GameSettings {
   withDrinks: boolean;
-  /** Quantas cartas a partida usa (ajustado entre 2× jogadores e o baralho todo) */
-  rounds: number;
+  /** Cartas por jogador: todo mundo recebe a mesma quantidade (as votações vêm por fora) */
+  perPlayer: number;
   /** Som de carta ao passar a vez */
   sound: boolean;
   /** Misturar cartas de votação no baralho escolhido */
@@ -44,7 +44,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
     });
   }, []);
   const [players, setPlayers] = useState<Player[]>([]);
-  const [settings, setSettings] = useState<GameSettings>({ withDrinks: true, rounds: 20, sound: true, music: true, mixVotes: false });
+  const [settings, setSettings] = useState<GameSettings>({ withDrinks: true, perPlayer: 5, sound: true, music: true, mixVotes: false });
 
   const value = useMemo(
     () => ({

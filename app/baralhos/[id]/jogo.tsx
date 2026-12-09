@@ -1,5 +1,5 @@
 import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
-import { ComponentRef, useEffect, useRef, useState } from "react";
+import { ComponentRef, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { useReducedMotion } from "react-native-reanimated";
 import { Button } from "../../../components/Button";
@@ -45,15 +45,23 @@ export default function GameScreen() {
   const reduceMotion = useReducedMotion();
   const playFeedback = useCardFeedback(settings.sound);
 
-  /** Embaralha e corta no tamanho escolhido; com "misturar votações", troca ~1 a cada 5 por votação */
+  /**
+   * Embaralha e dá a mesma quantidade de cartas pra cada jogador. As de votação vêm por fora
+   * (~1 a cada 5) e não gastam a vez de ninguém, então ninguém fica com menos desafios.
+   */
   const deal = (source: GameCard[], votes: GameCard[]): GameCard[] => {
-    const total = Math.max(1, settings.rounds);
-    const k = mixing ? Math.min(voteShare(total), votes.length) : 0;
-    // Na mistura, o baralho de votação pode já estar dentro: não repete carta
+    const n = Math.max(1, players.length);
+    const challenges = source.filter((c) => !isVoteCard(c));
+    const ownVotes = source.filter(isVoteCard);
+    // Baralho só de votação: todas as cartas são votações
+    if (!challenges.length) return shuffle(ownVotes).slice(0, Math.max(1, settings.perPlayer) * n);
+    const per = Math.max(1, Math.min(settings.perPlayer, Math.floor(challenges.length / n)));
+    const picked = shuffle(challenges).slice(0, per * n);
+    // Votações: as que já estão na mistura, ou as do "Quem é mais provável" se "misturar votações" estiver ligado
     const inSource = new Set(source.map((c) => c.id));
-    const extraVotes = votes.filter((c) => !inSource.has(c.id));
-    const k2 = Math.min(k, extraVotes.length);
-    return shuffle([...shuffle(source).slice(0, total - k2), ...shuffle(extraVotes).slice(0, k2)]);
+    const pool = ownVotes.length ? ownVotes : mixing ? votes.filter((c) => !inSource.has(c.id)) : [];
+    const k = Math.min(voteShare(picked.length), pool.length);
+    return shuffle([...picked, ...shuffle(pool).slice(0, k)]);
   };
   const ready = deckCards.status === "ready" && (!mixing || voteCards.status !== "loading");
   const emptyStats = () => Object.fromEntries(players.map((p) => [p.id, { score: 0, done: 0, turns: 0, likely: 0, drinks: 0 }]));
@@ -68,7 +76,13 @@ export default function GameScreen() {
 
   const cardRef = useRef<SwipeCardHandle>(null);
   const chipsRef = useRef<ComponentRef<typeof ScrollView>>(null);
-  const turnIndex = players.length ? index % players.length : 0;
+  /** De quem é a vez: só cartas de desafio/pergunta gastam a vez (votação é de todo mundo) */
+  const turnIndex = useMemo(() => {
+    if (!players.length) return 0;
+    let turns = 0;
+    for (let i = 0; i < index && i < cards.length; i++) if (!isVoteCard(cards[i])) turns++;
+    return turns % players.length;
+  }, [cards, index, players.length]);
   const player = players[turnIndex];
   const card = cards[index];
   const isVote = !!card && isVoteCard(card);
