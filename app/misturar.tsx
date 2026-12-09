@@ -9,6 +9,7 @@ import { useT } from "../context/LanguageContext";
 import { plural } from "../lib/i18n";
 import { audienceLabel, customRouteId, MIX_DECK_ID } from "../lib/types";
 import { colors, fonts, inkOn } from "../theme";
+import { FIT_ONE } from "../lib/text";
 
 type Option = { id: string; name: string; color: string; cardCount: number; group: boolean; who: string | null };
 
@@ -83,7 +84,7 @@ export default function MixScreen() {
                   }}
                 >
                   <View style={{ flex: 1 }}>
-                    <Text style={{ fontFamily: fonts.display, fontSize: 21, lineHeight: 26, color: on ? ink : colors.preto }} numberOfLines={1}>
+                    <Text {...FIT_ONE} style={{ fontFamily: fonts.display, fontSize: 21, lineHeight: 26, color: on ? ink : colors.preto }}>
                       {o.name}
                     </Text>
                     <Text style={{ fontFamily: fonts.bodyBold, fontSize: 14, lineHeight: 19, color: on ? ink : colors.pretoSuave, opacity: 0.9 }}>

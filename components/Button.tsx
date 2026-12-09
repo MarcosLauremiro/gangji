@@ -1,5 +1,6 @@
 import { Pressable, StyleProp, Text, View, ViewStyle } from "react-native";
 import { colors, fonts } from "../theme";
+import { CAPPED, FIT_ONE } from "../lib/text";
 
 type Variant = "preto" | "branco" | "contorno" | "contorno-claro" | "vidro";
 
@@ -60,16 +61,16 @@ export function Button({ label, detail, onPress, variant = "preto", size = "md",
             flexDirection: "row",
             alignItems: "center",
             justifyContent: "center",
-            paddingHorizontal: 18,
-            gap: 8,
+            paddingHorizontal: 16,
+            gap: 6,
             transform: [{ scale: pressed && !disabled ? 0.97 : 1 }],
           }}
         >
-          <Text style={{ fontFamily: fonts.display, fontSize: size === "lg" ? 22 : 19, lineHeight: size === "lg" ? 30 : 26, color: v.ink }}>
+          <Text {...FIT_ONE} style={{ flexShrink: 1, fontFamily: fonts.display, fontSize: size === "lg" ? 22 : 19, lineHeight: size === "lg" ? 30 : 26, color: v.ink }}>
             {label}
           </Text>
           {detail ? (
-            <Text numberOfLines={1} style={{ fontFamily: fonts.bodyBlack, fontSize: 14, color: v.ink, opacity: 0.75 }}>
+            <Text numberOfLines={1} {...CAPPED} style={{ flexShrink: 0, fontFamily: fonts.bodyBlack, fontSize: 14, color: v.ink, opacity: 0.75 }}>
               {detail}
             </Text>
           ) : null}

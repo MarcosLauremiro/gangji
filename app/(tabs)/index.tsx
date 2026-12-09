@@ -12,6 +12,7 @@ import { plural } from "../../lib/i18n";
 import { hasApi } from "../../lib/api";
 import { audienceLabel, DeckInfo, formatPrice, MAX_CUSTOM_CARDS } from "../../lib/types";
 import { colors, fonts, inkOn } from "../../theme";
+import { FIT_ONE } from "../../lib/text";
 
 type Slide =
   | { kind: "deck"; key: string; deck: DeckInfo }
@@ -37,7 +38,7 @@ function Pill({ label, dark }: { label: string; dark?: boolean }) {
         paddingVertical: 6,
       }}
     >
-      <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 13, lineHeight: 17, color: dark ? colors.branco : colors.preto }}>{label}</Text>
+      <Text {...FIT_ONE} style={{ fontFamily: fonts.bodyBlack, fontSize: 13, lineHeight: 17, color: dark ? colors.branco : colors.preto }}>{label}</Text>
     </View>
   );
 }
@@ -53,9 +54,10 @@ function Action({ label, light }: { label: string; light?: boolean }) {
         justifyContent: "center",
         backgroundColor: light ? colors.branco : colors.preto,
         marginTop: 18,
+        paddingHorizontal: 18,
       }}
     >
-      <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 17, lineHeight: 22, color: light ? colors.preto : colors.branco }}>{label}</Text>
+      <Text {...FIT_ONE} style={{ fontFamily: fonts.bodyBlack, fontSize: 17, lineHeight: 22, color: light ? colors.preto : colors.branco }}>{label}</Text>
     </View>
   );
 }

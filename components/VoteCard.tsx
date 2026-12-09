@@ -8,6 +8,7 @@ import { Button } from "./Button";
 import { Mascot } from "./Mascot";
 import { useT } from "../context/LanguageContext";
 import { plural } from "../lib/i18n";
+import { FIT_ONE } from "../lib/text";
 
 type VoteCardProps = {
   card: GameCard;
@@ -79,6 +80,7 @@ export function VoteCard({ card, players, withDrinks, onChosen }: VoteCardProps)
                 flexBasis: "47%",
                 flexGrow: 1,
                 height: 50,
+                paddingHorizontal: 14,
                 borderRadius: 999,
                 alignItems: "center",
                 justifyContent: "center",
@@ -87,7 +89,7 @@ export function VoteCard({ card, players, withDrinks, onChosen }: VoteCardProps)
                 borderColor: colors.preto,
               }}
             >
-              <Text numberOfLines={1} style={{ fontFamily: fonts.display, fontSize: 18, lineHeight: 24, color: selected ? colors.preto : colors.branco }}>
+              <Text {...FIT_ONE} style={{ fontFamily: fonts.display, fontSize: 18, lineHeight: 24, color: selected ? colors.preto : colors.branco }}>
                 {p.name}
                 {selected ? " ✓" : ""}
               </Text>

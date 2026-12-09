@@ -48,11 +48,12 @@ type GameOverProps = {
   withDrinks: boolean;
   deckName: string;
   onPlayAgain: () => void;
-  onChangeDeck: () => void;
+  /** Volta pra tela do baralho (ajustes da partida) */
+  onBack: () => void;
 };
 
 /** Tela de fim de jogo: quem levou a noite, o placar e os prêmios. */
-export function GameOver({ players, stats, titles, withDrinks, deckName, onPlayAgain, onChangeDeck }: GameOverProps) {
+export function GameOver({ players, stats, titles, withDrinks, deckName, onPlayAgain, onBack }: GameOverProps) {
   const reduceMotion = useReducedMotion();
   const t = useT();
   const [storyOpen, setStoryOpen] = useState(false);
@@ -112,7 +113,12 @@ export function GameOver({ players, stats, titles, withDrinks, deckName, onPlayA
   return (
     <ScreenView background={colors.rosa}>
       <ScrollView contentContainerStyle={{ paddingHorizontal: 22, paddingTop: 20, paddingBottom: 20, flexGrow: 1, gap: 16 }}>
-        <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, lineHeight: 20, color: colors.preto }}>{t("fim.titulo", { nome: deckName })}</Text>
+        <View style={{ gap: 6 }}>
+          <Pressable onPress={onBack} accessibilityRole="button" hitSlop={12} style={{ alignSelf: "flex-start", paddingVertical: 4 }} testID="fim-voltar">
+            <Text style={{ fontFamily: fonts.bodyBold, fontSize: 16, color: colors.preto }}>‹ {t("comum.voltar")}</Text>
+          </Pressable>
+          <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, lineHeight: 20, color: colors.preto }}>{t("fim.titulo", { nome: deckName })}</Text>
+        </View>
 
         {/* Quem levou a noite */}
         <View style={{ alignItems: "center", gap: 6 }}>
@@ -210,11 +216,6 @@ export function GameOver({ players, stats, titles, withDrinks, deckName, onPlayA
           <Pressable onPress={share} style={{ alignSelf: "center", padding: 6 }} accessibilityRole="button">
             <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, lineHeight: 20, color: colors.preto, textDecorationLine: "underline" }}>
               {t("fim.compartilhar")}
-            </Text>
-          </Pressable>
-          <Pressable onPress={onChangeDeck} style={{ alignSelf: "center", padding: 10 }} accessibilityRole="button">
-            <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, lineHeight: 20, color: colors.preto, textDecorationLine: "underline" }}>
-              {t("fim.trocar")}
             </Text>
           </Pressable>
         </View>

@@ -61,9 +61,9 @@ function StoryArt({ photo, headline, subline, ranked, champion, deckName, ptsLab
   return (
     <View style={{ width: W, height: H, backgroundColor: colors.rosa, padding: 16, overflow: "hidden" }}>
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-        <Text style={{ fontFamily: fonts.display, fontSize: 22, lineHeight: 28, color: colors.preto }}>Vira!</Text>
+        <Text allowFontScaling={false} style={{ fontFamily: fonts.display, fontSize: 22, lineHeight: 28, color: colors.preto }}>Vira!</Text>
         <View style={{ backgroundColor: colors.preto, borderRadius: 999, paddingHorizontal: 9, paddingVertical: 3 }}>
-          <Text style={{ fontFamily: fonts.bodyBold, fontSize: 9, lineHeight: 12, color: colors.branco }}>{t("story.fimDeJogo")}</Text>
+          <Text allowFontScaling={false} style={{ fontFamily: fonts.bodyBold, fontSize: 9, lineHeight: 12, color: colors.branco }}>{t("story.fimDeJogo")}</Text>
         </View>
       </View>
 
@@ -93,10 +93,10 @@ function StoryArt({ photo, headline, subline, ranked, champion, deckName, ptsLab
         )}
       </View>
 
-      <Text style={{ fontFamily: fonts.display, fontSize: 25, lineHeight: 30, color: colors.preto, textAlign: "center", marginTop: 6 }} numberOfLines={2}>
+      <Text allowFontScaling={false} style={{ fontFamily: fonts.display, fontSize: 25, lineHeight: 30, color: colors.preto, textAlign: "center", marginTop: 6 }} numberOfLines={2}>
         {headline}
       </Text>
-      <Text style={{ fontFamily: fonts.bodyBold, fontSize: 11, lineHeight: 15, color: colors.preto, textAlign: "center", opacity: 0.8 }} numberOfLines={2}>
+      <Text allowFontScaling={false} style={{ fontFamily: fonts.bodyBold, fontSize: 11, lineHeight: 15, color: colors.preto, textAlign: "center", opacity: 0.8 }} numberOfLines={2}>
         {subline}
       </Text>
 
@@ -116,18 +116,18 @@ function StoryArt({ photo, headline, subline, ranked, champion, deckName, ptsLab
               paddingVertical: 5,
             }}
           >
-            <Text style={{ fontFamily: fonts.display, fontSize: 14, lineHeight: 18, width: 14, color: colors.preto }}>{i + 1}</Text>
+            <Text allowFontScaling={false} style={{ fontFamily: fonts.display, fontSize: 14, lineHeight: 18, width: 14, color: colors.preto }}>{i + 1}</Text>
             <Chip color={p.color} label={p.name[0]?.toUpperCase() ?? "?"} size={20} />
-            <Text style={{ flex: 1, fontFamily: fonts.bodyBlack, fontSize: 12, lineHeight: 16, color: colors.preto }} numberOfLines={1}>
+            <Text allowFontScaling={false} style={{ flex: 1, fontFamily: fonts.bodyBlack, fontSize: 12, lineHeight: 16, color: colors.preto }} numberOfLines={1}>
               {p.name}
             </Text>
-            <Text style={{ fontFamily: fonts.display, fontSize: 13, lineHeight: 17, color: colors.preto }}>{ptsLabel(p.score)}</Text>
+            <Text allowFontScaling={false} style={{ fontFamily: fonts.display, fontSize: 13, lineHeight: 17, color: colors.preto }}>{ptsLabel(p.score)}</Text>
           </View>
         ))}
       </View>
 
       <View style={{ position: "absolute", left: 16, right: 16, bottom: 12, alignItems: "center" }}>
-        <Text style={{ fontFamily: fonts.bodyBold, fontSize: 9, lineHeight: 12, color: colors.preto, opacity: 0.85 }} numberOfLines={1}>
+        <Text allowFontScaling={false} style={{ fontFamily: fonts.bodyBold, fontSize: 9, lineHeight: 12, color: colors.preto, opacity: 0.85 }} numberOfLines={1}>
           {t("story.rodape", { nome: deckName })}
         </Text>
       </View>

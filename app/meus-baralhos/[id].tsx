@@ -10,6 +10,7 @@ import { useT } from "../../context/LanguageContext";
 import { plural } from "../../lib/i18n";
 import { customRouteId, GameCard } from "../../lib/types";
 import { colors, fonts } from "../../theme";
+import { FIT_ONE } from "../../lib/text";
 
 const POINT_OPTIONS = [1, 2, 3, 4, 5];
 const DOSE_OPTIONS: (number | null)[] = [null, 1, 2, 3];
@@ -56,7 +57,7 @@ function Choice<T>({
               backgroundColor: selected ? colors.tinta : "rgba(26,20,16,0.08)",
             }}
           >
-            <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 15, color: selected ? colors.louca : colors.tinta }}>{render(o)}</Text>
+            <Text {...FIT_ONE} style={{ fontFamily: fonts.bodyBlack, fontSize: 15, color: selected ? colors.louca : colors.tinta }}>{render(o)}</Text>
           </Pressable>
         );
       })}

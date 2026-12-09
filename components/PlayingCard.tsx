@@ -1,6 +1,7 @@
 import { StyleProp, Text, View, ViewStyle } from "react-native";
 import { colors, fonts } from "../theme";
 import { useT } from "../context/LanguageContext";
+import { CAPPED } from "../lib/text";
 
 const CARD_RADIUS = 22;
 
@@ -23,12 +24,12 @@ function CornerIndex({ value, unit, accent, flipped }: { value: number; unit: st
         position: "absolute",
         alignItems: "center",
         ...(flipped
-          ? { bottom: 14, right: 16, transform: [{ rotate: "180deg" }] }
+          ? { bottom: 14, right: 16 }
           : { top: 14, left: 16 }),
       }}
     >
-      <Text style={{ fontFamily: fonts.display, fontSize: 34, lineHeight: 41, color: accent }}>{value}</Text>
-      <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 12, color: accent, marginTop: -2 }}>{unit}</Text>
+      <Text {...CAPPED} style={{ fontFamily: fonts.display, fontSize: 34, lineHeight: 41, color: accent }}>{value}</Text>
+      <Text {...CAPPED} style={{ fontFamily: fonts.bodyBlack, fontSize: 12, color: accent, marginTop: -2 }}>{unit}</Text>
     </View>
   );
 }

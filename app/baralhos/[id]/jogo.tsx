@@ -142,14 +142,6 @@ export default function GameScreen() {
     next();
   };
 
-  const restart = () => {
-    setCards(deal(deckCards.cards, voteCards.cards));
-    setIndex(0);
-    setStats(emptyStats());
-    setTitles([]);
-    setGameOver(false);
-  };
-
   if (gameOver) {
     return (
       <GameOver
@@ -158,8 +150,8 @@ export default function GameScreen() {
         titles={titles}
         withDrinks={settings.withDrinks}
         deckName={deck.name}
-        onPlayAgain={restart}
-        onChangeDeck={() => router.dismissTo("/")}
+        onPlayAgain={() => router.dismissTo("/")}
+        onBack={() => router.back()}
       />
     );
   }
@@ -264,7 +256,7 @@ export default function GameScreen() {
               />
             </View>
             {index === 0 ? (
-              <Text style={{ fontFamily: fonts.body, fontSize: 13, color: ink, opacity: 0.8, textAlign: "center", marginTop: 8 }}>
+              <Text maxFontSizeMultiplier={1.2} style={{ fontFamily: fonts.body, fontSize: 11, lineHeight: 15, color: ink, opacity: 0.5, textAlign: "center", marginTop: 6 }}>
                 {t("jogo.dicaArrastar")}
               </Text>
             ) : null}

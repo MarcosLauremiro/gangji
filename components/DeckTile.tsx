@@ -1,5 +1,6 @@
 import { Pressable, Text, View } from "react-native";
 import { colors, fonts, inkOn } from "../theme";
+import { FIT_ONE } from "../lib/text";
 
 type DeckTileProps = {
   title: string;
@@ -42,7 +43,7 @@ export function DeckTile({ title, detail, color, tag, faded, dashed, onPress, te
         <Text style={{ fontFamily: fonts.bodyBold, fontSize: 13, color: ink, opacity: 0.9, flexShrink: 1 }}>{detail}</Text>
         {tag ? (
           <View style={{ backgroundColor: colors.preto, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 5 }}>
-            <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 12, color: colors.branco }}>{tag}</Text>
+            <Text {...FIT_ONE} style={{ fontFamily: fonts.bodyBlack, fontSize: 12, color: colors.branco }}>{tag}</Text>
           </View>
         ) : null}
       </View>

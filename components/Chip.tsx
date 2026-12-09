@@ -1,5 +1,6 @@
 import { Text, View } from "react-native";
 import { chipInk, fonts } from "../theme";
+import { FIT_ONE } from "../lib/text";
 
 type ChipProps = {
   color: string;
@@ -43,7 +44,7 @@ export function Chip({ color, label, size = 44, active }: ChipProps) {
           opacity: 0.35,
         }}
       />
-      <Text style={{ fontFamily: fonts.display, fontSize: size * 0.38, color: ink }}>{label}</Text>
+      <Text {...FIT_ONE} style={{ fontFamily: fonts.display, fontSize: size * 0.38, color: ink }}>{label}</Text>
     </View>
   );
 }

@@ -2,6 +2,7 @@ import type { BottomTabBarProps } from "expo-router/tabs";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors, fonts } from "../theme";
+import { FIT_ONE } from "../lib/text";
 
 /** Altura que as telas das abas reservam embaixo pra barra não cobrir conteúdo */
 export const TAB_BAR_SPACE = 104;
@@ -52,9 +53,10 @@ export function FloatingTabBar({ state, descriptors, navigateToTab }: BottomTabB
                 alignItems: "center",
                 justifyContent: "center",
                 backgroundColor: focused ? colors.branco : "transparent",
+                paddingHorizontal: 8,
               }}
             >
-              <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 14, color: focused ? colors.preto : "rgba(255,255,255,0.72)" }}>
+              <Text {...FIT_ONE} style={{ fontFamily: fonts.bodyBlack, fontSize: 14, color: focused ? colors.preto : "rgba(255,255,255,0.72)" }}>
                 {label}
               </Text>
             </Pressable>

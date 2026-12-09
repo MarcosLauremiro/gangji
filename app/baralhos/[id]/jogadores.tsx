@@ -11,6 +11,7 @@ import { useT } from "../../../context/LanguageContext";
 import { plural } from "../../../lib/i18n";
 import { audienceLabel, playersFit } from "../../../lib/types";
 import { CHIP_COLORS, colors, fonts } from "../../../theme";
+import { FIT_ONE } from "../../../lib/text";
 
 const MAX_PLAYERS = 10;
 const MIN_PLAYERS = 2;
@@ -115,7 +116,7 @@ export default function Players() {
                     opacity: pressed ? 0.75 : 1,
                   })}
                 >
-                  <Text style={{ fontFamily: fonts.bodyBlack, fontSize: 16, color: colors.louca }}>{t("jogadores.adicionar")}</Text>
+                  <Text {...FIT_ONE} style={{ fontFamily: fonts.bodyBlack, fontSize: 16, color: colors.louca }}>{t("jogadores.adicionar")}</Text>
                 </Pressable>
               </View>
               <Text
