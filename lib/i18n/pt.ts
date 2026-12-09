@@ -238,7 +238,7 @@ export const pt = {
     semConexaoComprar: "Sem conexão. Conecte-se à internet pra comprar.",
     semConexaoRestaurar: "Sem conexão. Conecte-se à internet pra restaurar.",
     lojaFora: "Não deu pra falar com a loja agora. Tente de novo.",
-    compraPendente: "Compra feita! Falta só liberar: toque em Restaurar compras nos Ajustes daqui a pouco.",
+    compraPendente: "Pagamento em análise pela loja. O baralho abre sozinho assim que for confirmado.",
     escolhaDois: "Escolha pelo menos dois baralhos pra misturar.",
   },
   ajustes: {

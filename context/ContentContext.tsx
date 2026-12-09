@@ -2,6 +2,7 @@ import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, 
 import bundled from "../data/bundled-content.json";
 import { api, ApiError, hasApi } from "../lib/api";
 import * as store from "../lib/purchases";
+import { openSealed, SealedDeck } from "../lib/lockedContent";
 import { localize } from "../lib/i18n";
 import { readJson, readToken, writeJson, writeToken } from "../lib/storage";
 import { tr, useLanguage } from "./LanguageContext";
@@ -19,6 +20,8 @@ import {
 
 const BUNDLED_DECKS = bundled.decks as DeckInfo[];
 const BUNDLED_CARDS = bundled.cards as Record<string, GameCard[]>;
+/** Cartas dos baralhos pagos, cifradas: só abrem depois da compra */
+const SEALED = (bundled as { locked?: Record<string, SealedDeck> }).locked ?? {};
 const DEFAULT_QUOTA: CustomQuota = { allowed: 1, used: 0, maxCardsPerDeck: MAX_CUSTOM_CARDS };
 
 type CachedCards = { updatedAt: string; cards: GameCard[] };
@@ -68,24 +71,13 @@ interface ContentValue {
   storeAvailable: boolean;
   /** Preço da loja, ex.: "R$ 6,90" (null enquanto não sabe) */
   priceOf: (storeProductId: string) => Promise<string | null>;
-  /** Compra na loja e libera no servidor */
+  /** Compra na loja; o RevenueCat confirma e o baralho abre */
   purchase: (storeProductId: string) => Promise<store.BuyResult>;
   /** Busca de novo o que essa conta da loja já comprou */
   restorePurchases: () => Promise<ActionResult<null>>;
 }
 
 const ContentContext = createContext<ContentValue | null>(null);
-
-/** O id do usuário vem dentro do token de sessão (campo "sub") */
-function userIdFromToken(token: string): string | null {
-  try {
-    const part = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
-    const json = JSON.parse(globalThis.atob(part.padEnd(part.length + ((4 - (part.length % 4)) % 4), "=")));
-    return typeof json.sub === "string" ? json.sub : null;
-  } catch {
-    return null;
-  }
-}
 
 function toFailure(e: unknown): { ok: false; code: string; message: string } {
   if (e instanceof ApiError) {
@@ -101,8 +93,21 @@ const CARD_FIELDS: ("title" | "text")[] = ["title", "text"];
 export function ContentProvider({ children }: { children: ReactNode }) {
   const { lang } = useLanguage();
   const [rawCatalog, setCatalog] = useState<DeckInfo[]>(BUNDLED_DECKS);
-  /** Catálogo com nomes e descrições no idioma do app */
-  const catalog = useMemo(() => rawCatalog.map((d) => localize(d, lang, DECK_FIELDS)), [rawCatalog, lang]);
+  /** Produtos que essa conta comprou, segundo o RevenueCat (nunca salvo pelo app) */
+  const [owned, setOwned] = useState<Set<string>>(() => new Set());
+  const ownedRef = useRef(owned);
+  useEffect(() => {
+    ownedRef.current = owned;
+  }, [owned]);
+  /** Catálogo com nomes e descrições no idioma do app, e liberado se foi comprado */
+  const catalog = useMemo(
+    () =>
+      rawCatalog.map((d) => {
+        const bought = !!d.storeProductId && owned.has(d.storeProductId);
+        return localize(bought && !d.unlocked ? { ...d, unlocked: true } : d, lang, DECK_FIELDS);
+      }),
+    [rawCatalog, lang, owned]
+  );
   /** Cartas oficiais no idioma do app (as do grupo ficam como foram escritas) */
   const localizeCards = useCallback((cards: GameCard[]) => cards.map((c) => localize(c, lang, CARD_FIELDS)), [lang]);
   const [customDecks, setCustomDecks] = useState<CustomDeck[]>([]);
@@ -177,59 +182,47 @@ export function ContentProvider({ children }: { children: ReactNode }) {
 
   // ---- Compras na loja ----
 
-  /** Id do usuário pra loja: precisa de sessão no servidor (é por ele que o servidor confere a compra) */
-  const storeUserId = useCallback(async () => {
-    const t = await ensureSession().catch(() => null);
-    return t ? userIdFromToken(t) : null;
-  }, [ensureSession]);
-
-  /** Pede pro servidor conferir as compras no RevenueCat e atualiza o que está liberado */
+  /** Se houver servidor, ele também registra as compras (pros baralhos próprios). Sem servidor, nada a fazer. */
   const syncPurchases = useCallback(async () => {
-    const res = await authed<{ quota: CustomQuota }>("/v1/me/purchases/sync", { method: "POST" });
-    setQuota(res.quota);
-    writeJson("custom-quota", res.quota);
-    await refresh();
+    if (!hasApi) return;
+    try {
+      const res = await authed<{ quota: CustomQuota }>("/v1/me/purchases/sync", { method: "POST" });
+      setQuota(res.quota);
+      writeJson("custom-quota", res.quota);
+      await refresh();
+    } catch {
+      // O baralho já abriu pelo RevenueCat; o servidor tenta de novo na próxima vez
+    }
   }, [authed, refresh]);
 
-  const priceOf = useCallback(
-    async (storeProductId: string) => {
-      const uid = await storeUserId();
-      return uid ? store.storePrice(uid, storeProductId) : null;
-    },
-    [storeUserId]
-  );
+  // O que essa conta já comprou: pergunta ao RevenueCat ao abrir e escuta mudanças
+  useEffect(() => {
+    if (!store.storeAvailable) return;
+    store.ownedProducts().then((o) => o && setOwned(o));
+    return store.onOwnedChange(setOwned);
+  }, []);
+
+  const priceOf = useCallback(async (storeProductId: string) => store.storePrice(storeProductId), []);
 
   const purchase = useCallback(
     async (storeProductId: string): Promise<store.BuyResult> => {
-      const uid = await storeUserId();
-      if (!uid) return { ok: false, cancelled: false, message: tr("erros.semConexaoComprar") };
-      const result = await store.buy(uid, storeProductId);
-      if (!result.ok) return result;
-      // A loja já cobrou: o servidor confere e libera. Se falhar agora, "Restaurar compras" resolve depois.
-      for (let attempt = 0; attempt < 3; attempt++) {
-        try {
-          await syncPurchases();
-          return { ok: true };
-        } catch {
-          await new Promise((r) => setTimeout(r, 1500));
-        }
+      const result = await store.buy(storeProductId);
+      if (result.ok && result.owned) {
+        setOwned(result.owned);
+        syncPurchases();
       }
-      return { ok: false, cancelled: false, message: tr("erros.compraPendente") };
+      return result;
     },
-    [storeUserId, syncPurchases]
+    [syncPurchases]
   );
 
   const restorePurchases = useCallback(async (): Promise<ActionResult<null>> => {
-    const uid = await storeUserId();
-    if (!uid) return { ok: false, code: "offline", message: tr("erros.semConexaoRestaurar") };
-    if (!(await store.restore(uid))) return { ok: false, code: "loja", message: tr("erros.lojaFora") };
-    try {
-      await syncPurchases();
-      return { ok: true, value: null };
-    } catch (e) {
-      return toFailure(e);
-    }
-  }, [storeUserId, syncPurchases]);
+    const restored = await store.restore();
+    if (!restored) return { ok: false, code: "loja", message: tr("erros.lojaFora") };
+    setOwned(restored);
+    syncPurchases();
+    return { ok: true, value: null };
+  }, [syncPurchases]);
 
   // Primeira abertura: lê o cache do aparelho e depois tenta atualizar pelo servidor
   useEffect(() => {
@@ -345,6 +338,21 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         throw new ApiError(404, "baralho_nao_encontrado", tr("erros.baralho_nao_encontrado"));
       }
       const info = catalogRef.current.find((d) => d.id === routeId);
+      const fromBundle = () => {
+        if (BUNDLED_CARDS[routeId]) return BUNDLED_CARDS[routeId];
+        const sealed = SEALED[routeId];
+        const bought = !!info?.storeProductId && ownedRef.current.has(info.storeProductId);
+        return sealed && (bought || info?.unlocked) ? openSealed(routeId, sealed) : null;
+      };
+      // Sem servidor: tudo sai do que veio no app (sem gastar requisição)
+      if (!hasApi) {
+        const cards = fromBundle();
+        if (cards) {
+          memoryCards.current.set(routeId, cards);
+          return cards;
+        }
+        throw new ApiError(403, "baralho_bloqueado", tr("erros.baralho_bloqueado"));
+      }
       const cached = await readJson<CachedCards>(`cards:${routeId}`);
       if (cached && info && cached.updatedAt === info.updatedAt) {
         memoryCards.current.set(routeId, cached.cards);
@@ -361,7 +369,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       } catch (e) {
         if (e instanceof ApiError && !e.offline) throw e; // ex.: baralho bloqueado
         setOnline(false);
-        const fallback = cached?.cards ?? BUNDLED_CARDS[routeId];
+        const fallback = cached?.cards ?? fromBundle();
         if (fallback) {
           memoryCards.current.set(routeId, fallback);
           return fallback;

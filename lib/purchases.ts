@@ -19,8 +19,9 @@ export const storeAvailable =
   Boolean(KEY) && Platform.OS !== "web" && Constants.executionEnvironment !== ExecutionEnvironment.StoreClient;
 
 type PurchasesModule = typeof import("react-native-purchases");
+type CustomerInfo = import("react-native-purchases").CustomerInfo;
 let mod: PurchasesModule | null = null;
-let configuredFor: string | null = null;
+let configured = false;
 
 function sdk(): PurchasesModule {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -28,23 +29,51 @@ function sdk(): PurchasesModule {
   return mod;
 }
 
-/** Liga o RevenueCat com o id do usuário do Vira! (o servidor confere as compras por ele). */
-async function ensureConfigured(userId: string) {
-  const Purchases = sdk().default;
-  if (configuredFor === userId) return;
-  if (configuredFor === null) {
-    Purchases.configure({ apiKey: KEY as string, appUserID: userId });
-  } else {
-    await Purchases.logIn(userId);
+/**
+ * Liga o RevenueCat. A pessoa fica com um id anônimo do próprio RevenueCat, e as
+ * compras ficam presas à conta Google dela (Restaurar compras traz de volta).
+ */
+function ensureConfigured() {
+  if (configured) return;
+  sdk().default.configure({ apiKey: KEY as string });
+  configured = true;
+}
+
+/** Ids dos produtos que essa conta comprou, segundo o RevenueCat (que confere com o Google). */
+function ownedFrom(info: CustomerInfo): Set<string> {
+  const ids = new Set<string>();
+  for (const t of info.nonSubscriptionTransactions) ids.add(t.productIdentifier);
+  for (const e of Object.values(info.entitlements.active)) ids.add(e.productIdentifier);
+  return ids;
+}
+
+/** O que já foi comprado. null se não der pra saber agora (sem internet e sem cache). */
+export async function ownedProducts(): Promise<Set<string> | null> {
+  if (!storeAvailable) return null;
+  try {
+    ensureConfigured();
+    return ownedFrom(await sdk().default.getCustomerInfo());
+  } catch {
+    return null;
   }
-  configuredFor = userId;
+}
+
+/** Avisa quando as compras mudam (compra concluída, reembolso, pendente que caiu). */
+export function onOwnedChange(cb: (owned: Set<string>) => void): () => void {
+  if (!storeAvailable) return () => {};
+  ensureConfigured();
+  const listener = (info: CustomerInfo) => cb(ownedFrom(info));
+  sdk().default.addCustomerInfoUpdateListener(listener);
+  return () => {
+    sdk().default.removeCustomerInfoUpdateListener(listener);
+  };
 }
 
 const productCache = new Map<string, PurchasesStoreProduct>();
 
-async function product(userId: string, storeProductId: string): Promise<PurchasesStoreProduct | null> {
+async function product(storeProductId: string): Promise<PurchasesStoreProduct | null> {
   if (productCache.has(storeProductId)) return productCache.get(storeProductId)!;
-  await ensureConfigured(userId);
+  ensureConfigured();
   const { default: Purchases, PRODUCT_CATEGORY } = sdk();
   const [found] = await Purchases.getProducts([storeProductId], PRODUCT_CATEGORY.NON_SUBSCRIPTION);
   if (found) productCache.set(storeProductId, found);
@@ -52,24 +81,27 @@ async function product(userId: string, storeProductId: string): Promise<Purchase
 }
 
 /** Preço formatado pela loja, ex.: "R$ 6,90". null se não der pra saber. */
-export async function storePrice(userId: string, storeProductId: string): Promise<string | null> {
+export async function storePrice(storeProductId: string): Promise<string | null> {
   if (!storeAvailable) return null;
   try {
-    return (await product(userId, storeProductId))?.priceString ?? null;
+    return (await product(storeProductId))?.priceString ?? null;
   } catch {
     return null;
   }
 }
 
-export type BuyResult = { ok: true } | { ok: false; cancelled: boolean; message: string };
+export type BuyResult = { ok: true; owned?: Set<string> } | { ok: false; cancelled: boolean; message: string };
 
-export async function buy(userId: string, storeProductId: string): Promise<BuyResult> {
+export async function buy(storeProductId: string): Promise<BuyResult> {
   if (!storeAvailable) return { ok: false, cancelled: false, message: tr("compra.soNaLoja") };
   try {
-    const p = await product(userId, storeProductId);
+    const p = await product(storeProductId);
     if (!p) return { ok: false, cancelled: false, message: tr("compra.indisponivel") };
-    await sdk().default.purchaseStoreProduct(p);
-    return { ok: true };
+    const { customerInfo } = await sdk().default.purchaseStoreProduct(p);
+    const owned = ownedFrom(customerInfo);
+    // Pagamento pendente (ex.: boleto): a loja ainda não liberou
+    if (!owned.has(storeProductId)) return { ok: false, cancelled: false, message: tr("erros.compraPendente") };
+    return { ok: true, owned };
   } catch (e) {
     const err = e as { userCancelled?: boolean; message?: string };
     if (err.userCancelled) return { ok: false, cancelled: true, message: "" };
@@ -77,14 +109,13 @@ export async function buy(userId: string, storeProductId: string): Promise<BuyRe
   }
 }
 
-/** Busca na loja o que essa conta já comprou (troca de celular, reinstalação). */
-export async function restore(userId: string): Promise<boolean> {
-  if (!storeAvailable) return false;
+/** Busca na loja o que essa conta Google já comprou (troca de celular, reinstalação). */
+export async function restore(): Promise<Set<string> | null> {
+  if (!storeAvailable) return null;
   try {
-    await ensureConfigured(userId);
-    await sdk().default.restorePurchases();
-    return true;
+    ensureConfigured();
+    return ownedFrom(await sdk().default.restorePurchases());
   } catch {
-    return false;
+    return null;
   }
 }

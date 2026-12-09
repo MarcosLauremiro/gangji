@@ -240,7 +240,7 @@ export const es: Strings = {
     semConexaoComprar: "Sin conexión. Conéctate a internet para comprar.",
     semConexaoRestaurar: "Sin conexión. Conéctate a internet para restaurar.",
     lojaFora: "No se pudo conectar con la tienda ahora. Inténtalo de nuevo.",
-    compraPendente: "¡Compra hecha! Solo falta desbloquear: toca Restaurar compras en Ajustes en un rato.",
+    compraPendente: "La tienda está procesando tu pago. La baraja se desbloquea en cuanto se confirme.",
     escolhaDois: "Elige al menos dos mazos para mezclar.",
   },
   ajustes: {

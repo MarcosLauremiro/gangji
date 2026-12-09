@@ -240,7 +240,7 @@ export const en: Strings = {
     semConexaoComprar: "No connection. Connect to the internet to buy.",
     semConexaoRestaurar: "No connection. Connect to the internet to restore.",
     lojaFora: "Couldn't reach the store right now. Try again.",
-    compraPendente: "Purchase complete! Just one more step: tap Restore purchases in Settings in a little while.",
+    compraPendente: "Your payment is being processed by the store. The deck unlocks as soon as it's confirmed.",
     escolhaDois: "Choose at least two decks to mix.",
   },
   ajustes: {
