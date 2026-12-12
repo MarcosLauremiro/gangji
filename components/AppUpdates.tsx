@@ -16,7 +16,7 @@ const ASK_AGAIN_MS = 2 * 24 * 60 * 60 * 1000;
 const ASKED_KEY = "loja-atualizacao-pedida-em";
 
 /** Telas onde recarregar o app perderia algo: partida em andamento, baralho sendo editado */
-const busy = (path: string) => path.startsWith("/baralhos") || path.startsWith("/meus-baralhos") || path === "/misturar";
+const busy = (path: string) => path.startsWith("/baralhos") || path.startsWith("/meus-baralhos") || path.startsWith("/sala") || path === "/misturar";
 
 async function askStoreUpdate() {
   if (Platform.OS !== "android") return;

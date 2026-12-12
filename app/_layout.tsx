@@ -13,6 +13,7 @@ import { BackgroundMusic } from "../components/BackgroundMusic";
 import { ContentProvider } from "../context/ContentContext";
 import { GameProvider } from "../context/GameContext";
 import { LanguageProvider } from "../context/LanguageContext";
+import { RoomProvider } from "../context/RoomContext";
 import { runDevResetOnce } from "../lib/storage";
 
 SplashScreen.preventAutoHideAsync();
@@ -45,9 +46,11 @@ export default function RootLayout() {
       <LanguageProvider>
       <ContentProvider>
         <GameProvider>
-          <BackgroundMusic />
-          <AppUpdates />
-          <Stack screenOptions={{ headerShown: false, animation: "slide_from_right" }} />
+          <RoomProvider>
+            <BackgroundMusic />
+            <AppUpdates />
+            <Stack screenOptions={{ headerShown: false, animation: "slide_from_right" }} />
+          </RoomProvider>
         </GameProvider>
       </ContentProvider>
       </LanguageProvider>

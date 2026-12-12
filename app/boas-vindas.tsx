@@ -1,4 +1,4 @@
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import Animated, { FadeIn, FadeOut, useReducedMotion } from "react-native-reanimated";
@@ -49,6 +49,8 @@ function SampleCard({ label, text, rotate, accent }: { label: string; text: stri
 
 export default function Welcome() {
   const router = useRouter();
+  /** Veio de um convite de sala: depois da confirmação, segue pra entrar nela */
+  const { sala } = useLocalSearchParams<{ sala?: string }>();
   const { confirmAdult } = useGame();
   const reduceMotion = useReducedMotion();
   const [step, setStep] = useState(0);
@@ -57,7 +59,8 @@ export default function Welcome() {
 
   const finish = () => {
     confirmAdult();
-    router.replace("/");
+    if (sala) router.replace({ pathname: "/sala", params: { c: sala } });
+    else router.replace("/");
   };
 
   const enter = reduceMotion ? undefined : FadeIn.duration(260);

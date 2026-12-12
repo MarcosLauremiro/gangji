@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Text, useWindowDimensions, View } from "react-native";
+import { Pressable, Text, useWindowDimensions, View } from "react-native";
 import { DeckCarousel } from "../../components/DeckCarousel";
 import { TAB_BAR_SPACE } from "../../components/FloatingTabBar";
 import { Mascot, MascotArms, MascotFace } from "../../components/Mascot";
@@ -8,6 +8,7 @@ import { PurchaseSheet } from "../../components/PurchaseSheet";
 import { ScreenView } from "../../components/ScreenView";
 import { useContent } from "../../context/ContentContext";
 import { useT } from "../../context/LanguageContext";
+import { useRoom } from "../../context/RoomContext";
 import { plural } from "../../lib/i18n";
 import { hasApi } from "../../lib/api";
 import { audienceLabel, DeckInfo, formatPrice, MAX_CUSTOM_CARDS } from "../../lib/types";
@@ -159,6 +160,7 @@ export default function PlayTab() {
   const router = useRouter();
   const { height } = useWindowDimensions();
   const { catalog, customDecks, online } = useContent();
+  const room = useRoom();
   const t = useT();
   const [buying, setBuying] = useState<DeckInfo | null>(null);
 
@@ -221,6 +223,11 @@ export default function PlayTab() {
           <Text style={{ fontFamily: fonts.display, fontSize: 28, lineHeight: 34, color: colors.preto, marginTop: 2 }}>
             {t("inicio.titulo")}
           </Text>
+          {room.available ? (
+            <Pressable onPress={() => router.push("/sala")} accessibilityRole="button" hitSlop={8} style={{ alignSelf: "flex-start", marginTop: 6 }} testID="entrar-sala">
+              <Text style={{ fontFamily: fonts.bodyBold, fontSize: 15, color: colors.preto, textDecorationLine: "underline" }}>{t("sala.entrarTitulo")}</Text>
+            </Pressable>
+          ) : null}
           {hasApi && !online ? (
             <Text style={{ fontFamily: fonts.bodyBold, fontSize: 14, lineHeight: 19, color: colors.pretoSuave, marginTop: 2 }}>
               {t("inicio.semConexao")}

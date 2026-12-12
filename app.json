@@ -18,7 +18,15 @@
         "backgroundColor": "#F4B400"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.lauremiro.vira"
+      "package": "com.lauremiro.vira",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [{ "scheme": "https", "host": "vira.app.br", "pathPrefix": "/sala" }],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
     },
     "web": {
       "bundler": "metro",

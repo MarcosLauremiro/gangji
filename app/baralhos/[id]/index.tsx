@@ -1,5 +1,5 @@
 import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Pressable, ScrollView, Switch, Text, View } from "react-native";
 import { Button } from "../../../components/Button";
 import { Chip } from "../../../components/Chip";
@@ -9,6 +9,8 @@ import { CardSlider } from "../../../components/CardSlider";
 import { useGame } from "../../../context/GameContext";
 import { useContent, useDeckCards } from "../../../context/ContentContext";
 import { useT } from "../../../context/LanguageContext";
+import { useRoom } from "../../../context/RoomContext";
+import { deal } from "../../../lib/game";
 import { plural } from "../../../lib/i18n";
 import { isVoteCard, MIX_DECK_ID, VOTE_DECK_ID } from "../../../lib/types";
 import { colors, fonts } from "../../../theme";
@@ -20,7 +22,13 @@ function SectionTitle({ children }: { children: string }) {
 export default function GameSetup() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
-  const { players, settings, setSettings } = useGame();
+  const game = useGame();
+  const { settings, setSettings } = game;
+  const room = useRoom();
+  /** Partida em vários celulares: quem criou a sala escolhe as cartas aqui */
+  const online = !!room.code && room.isHost && room.room?.status === "lobby";
+  const players = online ? room.players.filter((p) => p.online) : game.players;
+  const [starting, setStarting] = useState(false);
   const { getDeckMeta, mixSelection } = useContent();
   const t = useT();
   const deck = getDeckMeta(id);
@@ -30,6 +38,8 @@ export default function GameSetup() {
     id === VOTE_DECK_ID ||
     (id === MIX_DECK_ID && mixSelection.includes(VOTE_DECK_ID)) ||
     (deckCards.cards.length > 0 && deckCards.cards.every(isVoteCard));
+  const mixVotes = settings.mixVotes && !hasVotes;
+  const voteCards = useDeckCards(online && mixVotes ? VOTE_DECK_ID : undefined);
 
   // Todo mundo recebe a mesma quantidade de cartas. As de votação não contam (não gastam a vez),
   // a não ser num baralho só de votação.
@@ -199,8 +209,21 @@ export default function GameSetup() {
         <Button
           label={t("partida.comecar")}
           size="lg"
-          onPress={() => router.push({ pathname: "/baralhos/[id]/jogo", params: { id } })}
-          disabled={players.length < 2 || deckCards.status !== "ready" || maxCards === 0}
+          onPress={async () => {
+            if (!online) {
+              router.push({ pathname: "/baralhos/[id]/jogo", params: { id } });
+              return;
+            }
+            setStarting(true);
+            const cards = deal(deckCards.cards, mixVotes ? voteCards.cards : [], players.length, settings.perPlayer);
+            try {
+              await room.startGame(cards, settings.withDrinks);
+              router.replace("/sala/jogo");
+            } finally {
+              setStarting(false);
+            }
+          }}
+          disabled={players.length < 2 || deckCards.status !== "ready" || maxCards === 0 || starting || (online && mixVotes && voteCards.status === "loading")}
           testID="comecar"
         />
       </ScrollView>

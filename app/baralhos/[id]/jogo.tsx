@@ -14,19 +14,11 @@ import { useGame } from "../../../context/GameContext";
 import { useT } from "../../../context/LanguageContext";
 import { plural } from "../../../lib/i18n";
 import { useCardFeedback } from "../../../hooks/useCardFeedback";
-import { GameCard, isVoteCard, MIX_DECK_ID, VOTE_DECK_ID, voteShare } from "../../../lib/types";
+import { GameCard, isVoteCard, MIX_DECK_ID, VOTE_DECK_ID } from "../../../lib/types";
+import { deal as dealCards, turnIndexAt } from "../../../lib/game";
 import { colors, fonts, inkOn } from "../../../theme";
 
 const CHIP_SLOT = 50;
-
-function shuffle<T>(items: T[]): T[] {
-  const out = [...items];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-}
 
 export default function GameScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -45,24 +37,8 @@ export default function GameScreen() {
   const reduceMotion = useReducedMotion();
   const playFeedback = useCardFeedback(settings.sound);
 
-  /**
-   * Embaralha e dá a mesma quantidade de cartas pra cada jogador. As de votação vêm por fora
-   * (~1 a cada 5) e não gastam a vez de ninguém, então ninguém fica com menos desafios.
-   */
-  const deal = (source: GameCard[], votes: GameCard[]): GameCard[] => {
-    const n = Math.max(1, players.length);
-    const challenges = source.filter((c) => !isVoteCard(c));
-    const ownVotes = source.filter(isVoteCard);
-    // Baralho só de votação: todas as cartas são votações
-    if (!challenges.length) return shuffle(ownVotes).slice(0, Math.max(1, settings.perPlayer) * n);
-    const per = Math.max(1, Math.min(settings.perPlayer, Math.floor(challenges.length / n)));
-    const picked = shuffle(challenges).slice(0, per * n);
-    // Votações: as que já estão na mistura, ou as do "Quem é mais provável" se "misturar votações" estiver ligado
-    const inSource = new Set(source.map((c) => c.id));
-    const pool = ownVotes.length ? ownVotes : mixing ? votes.filter((c) => !inSource.has(c.id)) : [];
-    const k = Math.min(voteShare(picked.length), pool.length);
-    return shuffle([...picked, ...shuffle(pool).slice(0, k)]);
-  };
+  const deal = (source: GameCard[], votes: GameCard[]): GameCard[] =>
+    dealCards(source, mixing ? votes : [], players.length, settings.perPlayer);
   const ready = deckCards.status === "ready" && (!mixing || voteCards.status !== "loading");
   const emptyStats = () => Object.fromEntries(players.map((p) => [p.id, { score: 0, done: 0, turns: 0, likely: 0, drinks: 0 }]));
 
@@ -76,13 +52,7 @@ export default function GameScreen() {
 
   const cardRef = useRef<SwipeCardHandle>(null);
   const chipsRef = useRef<ComponentRef<typeof ScrollView>>(null);
-  /** De quem é a vez: só cartas de desafio/pergunta gastam a vez (votação é de todo mundo) */
-  const turnIndex = useMemo(() => {
-    if (!players.length) return 0;
-    let turns = 0;
-    for (let i = 0; i < index && i < cards.length; i++) if (!isVoteCard(cards[i])) turns++;
-    return turns % players.length;
-  }, [cards, index, players.length]);
+  const turnIndex = useMemo(() => turnIndexAt(cards, index, players.length), [cards, index, players.length]);
   const player = players[turnIndex];
   const card = cards[index];
   const isVote = !!card && isVoteCard(card);

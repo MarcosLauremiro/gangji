@@ -12,6 +12,39 @@ import { plural } from "../../../lib/i18n";
 import { audienceLabel, playersFit } from "../../../lib/types";
 import { CHIP_COLORS, colors, fonts } from "../../../theme";
 import { FIT_ONE } from "../../../lib/text";
+import { useRoom } from "../../../context/RoomContext";
+
+/** Escolha entre jogar passando um celular ou cada um no seu */
+function ModeSwitch({ online, onChange }: { online: boolean; onChange: (online: boolean) => void }) {
+  const t = useT();
+  const option = (value: boolean, label: string) => (
+    <Pressable
+      onPress={() => onChange(value)}
+      accessibilityRole="radio"
+      accessibilityState={{ selected: online === value }}
+      testID={value ? "modo-varios" : "modo-um"}
+      style={{
+        flex: 1,
+        height: 44,
+        borderRadius: 999,
+        alignItems: "center",
+        justifyContent: "center",
+        paddingHorizontal: 10,
+        backgroundColor: online === value ? colors.preto : "transparent",
+      }}
+    >
+      <Text {...FIT_ONE} style={{ fontFamily: fonts.bodyBlack, fontSize: 15, color: online === value ? colors.branco : colors.preto }}>
+        {label}
+      </Text>
+    </Pressable>
+  );
+  return (
+    <View accessibilityRole="radiogroup" style={{ flexDirection: "row", backgroundColor: "rgba(17,17,17,0.08)", borderRadius: 999, padding: 4, marginBottom: 12 }}>
+      {option(false, t("sala.modoUm"))}
+      {option(true, t("sala.modoVarios"))}
+    </View>
+  );
+}
 
 const MAX_PLAYERS = 10;
 const MIN_PLAYERS = 2;
@@ -23,6 +56,9 @@ export default function Players() {
   const deck = getDeckMeta(id);
   const { players, setPlayers } = useGame();
   const t = useT();
+  const room = useRoom();
+  const [online, setOnline] = useState(false);
+  const [busy, setBusy] = useState(false);
 
   const [name, setName] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -55,6 +91,23 @@ export default function Players() {
 
   const missing = MIN_PLAYERS - players.length;
 
+  /** Vários celulares: cria a sala com o nome de quem está segurando este celular */
+  const createRoom = async () => {
+    const trimmed = name.trim();
+    if (!trimmed || !deck || busy) return;
+    setBusy(true);
+    setError(null);
+    const res = await room.createRoom(trimmed);
+    if (res.ok) {
+      await room.setDeck({ id: deck.id, name: deck.name, color: deck.color }).catch(() => {});
+      setName("");
+      router.push("/sala/lobby");
+    } else {
+      setError(t(`sala.erros.${res.error}`));
+    }
+    setBusy(false);
+  };
+
   // Aviso quando o número de pessoas não combina com o baralho
   const fit = playersFit(deck?.audience);
   const fitHint =
@@ -69,13 +122,17 @@ export default function Players() {
     <ScreenView background={colors.mesa}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <FlatList
-          data={players}
+          data={online ? [] : players}
           keyExtractor={(p) => p.id}
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 24 }}
           ListHeaderComponent={
             <View>
               <Header title={t("jogadores.titulo")} subtitle={deck ? `${t("jogadores.baralho", { nome: deck.name })}${who ? ` · ${who}` : ""}` : undefined} backLabel={t("comum.baralhosVoltar")} />
+              {room.available ? <ModeSwitch online={online} onChange={(v) => { setOnline(v); setError(null); }} /> : null}
+              {online ? (
+                <Text style={{ fontFamily: fonts.body, fontSize: 15, lineHeight: 21, color: colors.tinta, marginBottom: 12 }}>{t("sala.modoTexto")}</Text>
+              ) : null}
               <View
                 style={{
                   flexDirection: "row",
@@ -94,8 +151,8 @@ export default function Players() {
                     setName(v);
                     if (error) setError(null);
                   }}
-                  onSubmitEditing={addPlayer}
-                  placeholder={t("jogadores.placeholder")}
+                  onSubmitEditing={online ? createRoom : addPlayer}
+                  placeholder={online ? t("sala.seuNome") : t("jogadores.placeholder")}
                   placeholderTextColor={colors.tintaSuave}
                   returnKeyType="done"
                   submitBehavior="submit"
@@ -103,6 +160,7 @@ export default function Players() {
                   accessibilityLabel={t("jogadores.nomeA11y")}
                   style={{ flex: 1, height: 48, fontFamily: fonts.bodyBold, fontSize: 18, color: colors.tinta }}
                 />
+                {online ? null : (
                 <Pressable
                   onPress={addPlayer}
                   accessibilityRole="button"
@@ -118,6 +176,7 @@ export default function Players() {
                 >
                   <Text {...FIT_ONE} style={{ fontFamily: fonts.bodyBlack, fontSize: 16, color: colors.louca }}>{t("jogadores.adicionar")}</Text>
                 </Pressable>
+                )}
               </View>
               <Text
                 style={{
@@ -128,7 +187,7 @@ export default function Players() {
                   minHeight: 20,
                 }}
               >
-                {error ?? t("jogadores.contagem", { n: players.length, max: MAX_PLAYERS })}
+                {error ?? (online ? "" : t("jogadores.contagem", { n: players.length, max: MAX_PLAYERS }))}
               </Text>
               {fitHint ? (
                 <View style={{ backgroundColor: colors.branco, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 10, marginBottom: 12 }}>
@@ -138,7 +197,7 @@ export default function Players() {
             </View>
           }
           ListEmptyComponent={
-            <Text style={{ fontFamily: fonts.body, fontSize: 16, lineHeight: 23, color: colors.tinta, marginTop: 8 }}>
+            online ? undefined : <Text style={{ fontFamily: fonts.body, fontSize: 16, lineHeight: 23, color: colors.tinta, marginTop: 8 }}>
               {t("jogadores.vazio")}
             </Text>
           }
@@ -163,6 +222,15 @@ export default function Players() {
         />
 
         <View style={{ paddingHorizontal: 24, paddingTop: 8, paddingBottom: 12 }}>
+          {online ? (
+            <Button
+              label={busy ? t("sala.criando") : t("sala.criar")}
+              size="lg"
+              disabled={!name.trim() || busy}
+              onPress={createRoom}
+              testID="criar-sala"
+            />
+          ) : (
           <Button
             label={missing > 0 ? plural(t, missing, "jogadores.falta1", "jogadores.faltam") : t("boasVindas.continuar")}
             size="lg"
@@ -170,6 +238,7 @@ export default function Players() {
             onPress={() => router.push({ pathname: "/baralhos/[id]", params: { id } })}
             testID="continuar"
           />
+          )}
         </View>
       </KeyboardAvoidingView>
     </ScreenView>
